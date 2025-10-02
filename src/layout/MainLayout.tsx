@@ -5,11 +5,11 @@ type props = {
 };
 function MainLayout({ children }: props) {
   return (
-    <div>
-      <div>
+    <div className="flex">
+      <div className="dark:bg-[var(--color-black)]">
         <Navbar />
       </div>
-      <div className="flex justify-center">{children}</div>
+      <div className=" w-full h-screen  bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] dark:text-white">{children}</div>
     </div>
   );
 }

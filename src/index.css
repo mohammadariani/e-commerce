@@ -2,10 +2,11 @@
 
 @layer base {
   :root {
-    --color-pink-primary: #db2777;
+    --color-pink-primary: #e99cbf;
     --color-pink-secondry: #831747;
     --color-white: #fff;
     --color-black: #000;
+    --color-bg-dark : #161616;
     --color-gray: #d4d4d4;
   }
 }
