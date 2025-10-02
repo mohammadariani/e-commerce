@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@layer base {
+  :root {
+    --color-pink-primary: #db2777;
+    --color-pink-secondry: #831747;
+    --color-white: #fff;
+    --color-black: #000;
+    --color-gray: #d4d4d4;
+  }
+}
+
+@font-face {
+  font-family: 'Yekan';
+  src: url('../src/assets/fonts/IRANYekanX-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Vazir';
+  src: url('../src/assets/fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  font-family: 'Yekan';
+}
