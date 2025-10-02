@@ -1,10 +1,17 @@
-
-function MainLayout() {
+import type { ReactNode } from "react";
+import Navbar from "../components/Navbar";
+type props = {
+  children: ReactNode;
+};
+function MainLayout({ children }: props) {
   return (
-    <div>
-      
+    <div className="flex">
+      <div className="dark:bg-[var(--color-black)]">
+        <Navbar />
+      </div>
+      <div className=" w-full h-screen  bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] dark:text-white">{children}</div>
     </div>
-  )
+  );
 }
 
-export default MainLayout
+export default MainLayout;
