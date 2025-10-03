@@ -9,7 +9,9 @@ function MainLayout({ children }: props) {
       <div className="dark:bg-[var(--color-black)]">
         <Navbar />
       </div>
-      <div className=" w-full h-screen  bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] dark:text-white">{children}</div>
+      <div className=" w-full h-screen  bg-[#EEEFF1] dark:bg-[var(--color-bg-dark)] dark:text-white">
+        {children}
+      </div>
     </div>
   );
 }

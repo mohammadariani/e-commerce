@@ -1,7 +1,15 @@
-
 import { useState } from "react";
 
-export default function Input({ type = "text", label, name, value, onChange, placeholder, ...rest }) {
+export default function Input({
+  type = "text",
+  label,
+  name,
+  value,
+  onChange,
+  placeholder,
+  className = "",
+  ...rest
+}) {
   const [showPassword, setShowPassword] = useState(false);
 
   let inputType = type;
@@ -11,18 +19,22 @@ export default function Input({ type = "text", label, name, value, onChange, pla
   }
   return (
     <div className="mb-4">
-      {label && <label className="block mb-1 font-medium" htmlFor={name}>{label}</label>}
+      {label && (
+        <label className="block mb-1 font-medium" htmlFor={name}>
+          {label}
+        </label>
+      )}
 
       <div className="relative">
         <input
           id={name}
-          name={name}      
+          name={name}
           type={inputType}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          {...rest}  
+          className={`w-full bg-white border border-[#CED2D7] rounded-[8px] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`}
+          {...rest}
         />
 
         {type === "password" && (
