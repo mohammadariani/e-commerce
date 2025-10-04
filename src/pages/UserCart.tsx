@@ -1,6 +1,7 @@
 import { useState } from "react";
-import CartItem from "./CartItem";
-import Button from "./Button";
+import CartItem from "../components/CartItem";
+import Button from './../components/UI/Button';
+
 
 export const UserCard = () => {
   const cards = [
