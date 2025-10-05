@@ -1,10 +1,12 @@
 import MainLayout from "./layout/MainLayout";
-import ShoppingProgress from "./pages/shoppingProgress";
+// import ShoppingProgress from "./pages/shoppingProgress";
+import UserShopPage from "./pages/UserShopPage";
 function App() {
   return (
     <>
       <MainLayout>
-        <ShoppingProgress />
+        {/* <ShoppingProgress /> */}
+        <UserShopPage/>
       </MainLayout>
     </>
   );
