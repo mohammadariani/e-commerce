@@ -8,16 +8,34 @@ interface CartItemProps {
   count: number;
   onIncrement: () => void;
   onDecrement: () => void;
+  onDelete: () => void;
 }
 
-const CartItem = ({ card, count, onIncrement, onDecrement }: CartItemProps) => {
+const CartItem = ({
+  card,
+  count,
+  onIncrement,
+  onDecrement,
+  onDelete,
+}: CartItemProps) => {
   const { src, title, cost, brand } = card;
 
   return (
     <div className="flex items-center justify-between gap-[32px]">
-      <div className="flex gap-[16px]">
-        <img src="../assets/images/Vector.png" alt="trash" className="inline" />
-        <span className="flex items-center gap-1 dark:text-[--color-white] p-3">
+      <div className="flex items-center justify-center gap-2">
+        <img
+          src={src}
+          alt={title}
+          className="w-full max-w-[88px] h-auto rounded"
+        />
+        <div>
+          <div className="text-[var(--color-pink-secondry)]">{title}</div>
+          <div>{brand}</div>
+          <div>{cost}</div>
+        </div>
+      </div>
+      <div className="flex items-center gap-[16px]">
+        <span className="flex items-center gap-1 bg-[Base/Text Field] dark:text-[--color-white] p-3">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
@@ -42,17 +60,11 @@ const CartItem = ({ card, count, onIncrement, onDecrement }: CartItemProps) => {
             <polygon points="6,10 18,10 12,18" />
           </svg>
         </span>
-      </div>
-      <div className="flex items-center justify-center gap-2">
-        <div>
-          <div>{title}</div>
-          <div>{brand}</div>
-          <div>{cost}</div>
-        </div>
         <img
-          src={src}
-          alt={title}
-          className="w-full max-w-[88px] h-auto rounded"
+          src="/public/Vector.png"
+          alt="trash"
+          className="inline cursor-pointer h-[16px] w-[14px]"
+          onClick={onDelete}
         />
       </div>
     </div>
