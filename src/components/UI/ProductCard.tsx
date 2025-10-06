@@ -24,7 +24,7 @@ const ProductCard = (props: ProductCardProps) => {
         <h3 className="text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           {productName}{' '}
         </h3>
-        <p className="bg-[var(--color-pink-secondry)] rounded-xl text-[var(--color-bg-dark] dark:text-[(var(--color-white)] text-center py-1 px-2 my-1 text-[0.5rem]  ">
+        <p className="bg-[var(--color-pink-secondry)] rounded-xl text-[var(--color-bg-dark] dark:text-[(var(--color-white)] text-center py-1 px-2 my-1   ">
           {productPrice.toLocaleString()} تومان
         </p>
       </div>
