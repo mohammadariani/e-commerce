@@ -1,31 +1,3 @@
-// // import iphonePng from "../assets/images/product-test-image.jpg"
-// import Button from "../components/ui/Button";
-
-// const ProductsPageProductCard = () => {
-//   return (
-//     <div className="flex flex-row ">
-//       {/* <div>{iphonePng}</div> */}
-//       {products.map((product) => {
-//         return (
-//           <div>
-//             {/* description */}
-//             <div className="flex flex-row gap-12">
-//               <h2>{product.title}</h2>
-//               <p>{product.price}</p>
-//             </div>
-//             <p>{product.description}</p>
-//             <div>
-
-//             </div>
-//           </div>
-//         );
-//       })}
-//     </div>
-//   );
-// };
-
-// export default ProductsPageProductCard;
-
 type ProductCardProps = {
   image: string;
   title: string;
@@ -45,7 +17,9 @@ const ProductsPageProductCard = ({
   description,
 }: ProductCardProps) => {
   return (
-    <div className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit">
+    <div className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit
+    
+    ">
       <div className="relative">
         <img src={image} alt={title} className="w-full h-37 object-cover" />
         <span className="absolute bottom-2 right-2 bg-[var(--color-pink-secondry)] text-white text-xs px-2 py-1 rounded-full">
