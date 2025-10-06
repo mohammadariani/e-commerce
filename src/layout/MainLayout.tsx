@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import Navbar from "../components/Navbar";
+import { Toaster } from "react-hot-toast";
 type props = {
   children: ReactNode;
 };
 function MainLayout({ children }: props) {
   return (
     <div className="flex">
+      <Toaster position="top-right" />
       <div className="dark:bg-[var(--color-black)]">
         <Navbar />
       </div>
