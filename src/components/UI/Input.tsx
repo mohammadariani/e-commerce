@@ -29,7 +29,7 @@ export default function Input({
     inputType = showPassword ? "text" : "password";
   }
   return (
-    <div className="mb-4">
+    <div className="mb-4 text-black dark:text-white">
       {label && (
         <label className="block mb-1 font-medium" htmlFor={name}>
           {label}
@@ -44,7 +44,7 @@ export default function Input({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className={`w-full bg-white border border-[#CED2D7] rounded-[8px] px-3 py-2 focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] ${className}`}
+          className={`w-full bg-white dark:bg-[#141516] border border-[#CED2D7] dark:border-[#3F4043] rounded-[8px] px-3 py-2 focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] ${className}`}
           {...rest}
         />
 
