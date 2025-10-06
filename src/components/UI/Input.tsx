@@ -1,4 +1,5 @@
 import { useState, ChangeEvent, InputHTMLAttributes } from "react";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   type?: string;
@@ -43,7 +44,7 @@ export default function Input({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className={`w-full bg-white border border-[#CED2D7] rounded-[8px] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`}
+          className={`w-full bg-white border border-[#CED2D7] rounded-[8px] px-3 py-2 focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] ${className}`}
           {...rest}
         />
 
@@ -53,7 +54,7 @@ export default function Input({
             onClick={() => setShowPassword(!showPassword)}
             className="absolute left-2 top-1/2 -translate-y-1/2 text-sm text-blue-600"
           >
-            {showPassword ? "Hide" : "Show"}
+            {showPassword ? <FiEye size={20}/> : <FiEyeOff size={20} />}
           </button>
         )}
       </div>
