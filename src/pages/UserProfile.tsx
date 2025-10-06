@@ -10,11 +10,11 @@ type ProfileFormData = {
   confirmPassword: string;
 };
 
-const Profile = () => {
+const UserProfile = () => {
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
     reset,
     watch,
   } = useForm<ProfileFormData>({
@@ -46,10 +46,10 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center mt-12 p-4">
+    <div className="min-h-screen flex flex-col text-black dark:text-white  items-center mt-12 p-4">
       <form
         onSubmit={handleSubmit(onSubmit, onInvalid)}
-        className="w-full max-w-md  flex flex-col items-start gap-4"
+        className="w-full max-w-lg   gap-4"
       >
         <h2 className="text-xl font-semibold mb-4">به‌روزرسانی پروفایل</h2>
 
@@ -63,18 +63,16 @@ const Profile = () => {
           }}
           render={({ field }) => (
             <Input
+              {...field}
               type="text"
               label="نام"
-              placeholder="نام خود را وارد نمایید"
-              className=" bg-[var(--color-white)] dark:bg-[#141516] border border-gray-300 dark:border-[#3F4043] p-[10px] rounded focus:ring-pink-500"
-              {...field}
+              placeholder="نام"
+              className=""
             />
           )}
         />
 
-        {errors.name && (
-          <p className="text-red-500 text-sm">{errors.name.message}</p>
-        )}
+
 
         {/* ایمیل  :name@example.com*/}
         <Controller
@@ -92,14 +90,11 @@ const Profile = () => {
               type="email"
               label="ایمیل"
               placeholder="ایمیل خود را وارد نمایید"
-              className=" bg-[var(--color-white)] dark:bg-[#141516] border border-gray-300 dark:border-[#3F4043] p-[10px] rounded focus:ring-pink-500"
               {...field}
             />
           )}
         />
-        {errors.email && (
-          <p className="text-red-500 text-sm">{errors.email.message}</p>
-        )}
+
 
         {/* رمز عبور */}
         <Controller
@@ -117,14 +112,11 @@ const Profile = () => {
               type="password"
               label="رمز عبور"
               placeholder="رمز عبور خود را وارد نمایید"
-              className=" bg-[var(--color-white)] dark:bg-[#141516] border border-gray-300 dark:border-[#3F4043] p-[10px] rounded focus:ring-pink-500"
               {...field}
             />
           )}
         />
-        {errors.password && (
-          <p className="text-red-500 text-sm">{errors.password.message}</p>
-        )}
+
 
         {/* تکرار رمز عبور */}
         <Controller
@@ -140,18 +132,13 @@ const Profile = () => {
               type="password"
               label="تکرار رمز عبور"
               placeholder="تکرار رمز عبور خود را وارد نمایید"
-              className=" bg-[var(--color-white)] dark:bg-[#141516] border border-gray-300 dark:border-[#3F4043]  p-[10px] rounded focus:ring-pink-500"
               {...field}
             />
           )}
         />
-        {errors.confirmPassword && (
-          <p className="text-red-500 text-sm">
-            {errors.confirmPassword.message}
-          </p>
-        )}
 
-        <div className="flex justify-between items-center w-[640px]">
+
+        <div className="flex justify-between items-center">
           <Button
             type="button"
             className="text-white bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-[8px] px-[12px] h-[48px] rounded-full mt-2"
@@ -171,4 +158,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default UserProfile;

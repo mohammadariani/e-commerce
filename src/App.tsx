@@ -1,5 +1,5 @@
 import MainLayout from "./layout/MainLayout";
-import UserProfile from "./pages/userProfile";
+import UserProfile from "./pages/UserProfile";
 
 function App() {
   return (
