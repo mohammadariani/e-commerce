@@ -27,7 +27,7 @@ export default function App() {
         }}
         navigation={true}
         modules={[Pagination, Navigation]}
-        className="mySwiper"
+        className="mySwiper text-[var(--color-bg-dark)] dark:text-[var(--color-white)]"
       >
         {Array.isArray(productData) &&
           productData.slice(0, 4).map((p) => (
@@ -36,16 +36,17 @@ export default function App() {
                 href={`/product/${p.id}`}
                 key={p.id}
               >
-                <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x]">
-                  <div className="bg-white dark:bg-[var(--color-bg-dark)] rounded-lg shadow  flex flex-col overflow-hidden p-4">
+                <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x] bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]">
+                  <div className="bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)] rounded-lg flex flex-col overflow-hidden p-4">
                     <div className="w-xl bg-gray-100 flex justify-center items-center">
+                      {/* image swiper slider */}
                       <img
                         src={p.sourceImage}
                         alt={p.productName}
-                        className="w-[800px] max-h-[480px] object-contain mx-auto py-4 "
+                        className="max-w-[480px] max-h-[480px] mx-auto overflow-hidden"
                       />
                     </div>
-                    <div className=" text-right text-sm gap-2 flex flex-col">
+                    <div className=" text-right text-sm gap-2 flex flex-col mt-4">
                       <h3 className="text-base font-bold">{p.productName}</h3>
                       <p className="text-sm font-semibold">
                         {p.price.toLocaleString()} تومان
@@ -53,7 +54,7 @@ export default function App() {
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                         <div className="flex flex-row gap-2 items-center">
                           <svg
-                            className="w-4 h-4 dark:fill-white"
+                            className="w-4 h-4 dark:fill-[var(--color-white)] fill-[var(var(--color-bg-dark)]"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 576 512"
                           >
@@ -66,7 +67,7 @@ export default function App() {
 
                         <div className="flex flex-row items-center gap-2">
                           <svg
-                            className="w-4 h-4 dark:fill-white"
+                            className="w-4 h-4 dark:fill-[var(--color-white)] fill-[var(var(--color-bg-dark)]"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 576 512"
                           >
@@ -76,7 +77,7 @@ export default function App() {
                         </div>
                         <div className="flex flex-row gap-2">
                           <svg
-                            className="w-4 h-4 dark:fill-white"
+                            className="w-4 h-4 dark:fill-[var(--color-white)] fill-[var(var(--color-bg-dark)]"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 640 512"
                           >
@@ -88,7 +89,7 @@ export default function App() {
 
                         <div className="flex flex-row gap-2">
                           <svg
-                            className="w-4 h-4 dark:fill-white"
+                            className="w-4 h-4 dark:fill-[var(--color-white)] fill-[var(var(--color-bg-dark)]"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 576 512"
                           >
@@ -98,7 +99,7 @@ export default function App() {
                         </div>
                         <div className="flex flex-row gap-2">
                           <svg
-                            className="w-4 h-4 dark:fill-white"
+                            className="w-4 h-4 dark:fill-[var(--color-white)] fill-[var(var(--color-bg-dark)]"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 512 512"
                           >

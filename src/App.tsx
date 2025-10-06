@@ -5,7 +5,6 @@ function App() {
   return (
     <>
       <MainLayout>
-        <div>hello</div>
         <HomePageUser />
       </MainLayout>
     </>
