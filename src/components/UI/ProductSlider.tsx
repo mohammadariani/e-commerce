@@ -36,9 +36,9 @@ export default function App() {
                 href={`/product/${p.id}`}
                 key={p.id}
               >
-                <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x] bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]">
-                  <div className="bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)] rounded-lg flex flex-col overflow-hidden p-4">
-                    <div className="w-xl bg-gray-100 flex justify-center items-center">
+                <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x] bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)]">
+                  <div className="bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-lg flex flex-col overflow-hidden p-4">
+                    <div className="w-xl bg-[var(--color-gray-lite)] dark:bg-[(var(--color-bg-dark))] flex justify-center items-center">
                       {/* image swiper slider point */}
                       <img
                         src={p.sourceImage}

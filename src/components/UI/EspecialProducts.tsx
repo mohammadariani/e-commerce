@@ -11,7 +11,7 @@ const HomePageUserEspecialGrid = ({
   productData,
 }: HomePageUserEspecialGridProps) => {
   return (
-    <div className="mt-16 px-8 mb-16 pb-8">
+    <div className="mt-16 px-8 mb-16 pb-8 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-xl">
       <div className="flex justify-between gap-x-8">
         <h1 className="font-bold text-2xl text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           محصولات ویژه
