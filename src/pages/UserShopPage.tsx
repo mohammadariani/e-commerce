@@ -1,20 +1,5 @@
 // import ProductsPageProductCard from "../components/ProductsPageProductCard";
 import FilterUserShop from "../components/FilterUserShop";
-
-// const UserShopPage = () => {
-//   return <div className="flex flex-row justify-between text-white mr-[10%] w-[70%]">
-//     {/* filter */}
-//     <FilterUserShop/>
-//     {/* <p>card</p> */}
-//     <ProductsPageProductCard/>
-    
-//   </div>;
-// };
-
-// export default UserShopPage;
-
-
-// import FilterUserShop from "../components/FilterProduct";
 import ProductsPageProductCard from "../components/ProductsPageProductCard";
 
 export default function AllProducts() {
@@ -82,9 +67,9 @@ export default function AllProducts() {
   ];
 
   return (
-    <div className="h-screen flex justify-center">
+    <div className="h-[78%] flex justify-center gap-2 ">
       <FilterUserShop />
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 mt-4 gap-y-4 h-fit">
         {products.map((product) => (
           <ProductsPageProductCard
             key={product.id}

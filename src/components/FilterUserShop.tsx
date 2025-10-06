@@ -10,7 +10,7 @@ const filterOption: filterOption[] = [
 
 const FilterUserShop = () => {
   return (
-    <div className=" bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)]  ml-8 mt-4  flex flex-col gap-3  items-center  w-[20%] h-screen " >
+    <div className=" bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)]  ml-15 mt-4  flex flex-col gap-3  items-center  w-[15%] h-screen " >
       <div className="w-[90%]  flex flex-col gap-2 ">
         <div className=" mt-4 px-2 py-3 rounded-full  bg-[var(--color-white)] dark:bg-[var(--color-black)]">
           <p className="text-center text-black dark:text-[var(--color-whit)]">فیلتر برند</p>
