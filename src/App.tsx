@@ -1,9 +1,12 @@
-import MainLayout from "./layout/MainLayout";
+import MainLayout from './layout/MainLayout';
+import HomePageUser from './pages/HomePageUser';
+
 function App() {
   return (
     <>
       <MainLayout>
-        <div> hello</div>
+        <div>hello</div>
+        <HomePageUser />
       </MainLayout>
     </>
   );

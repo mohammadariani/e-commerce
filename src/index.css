@@ -6,8 +6,10 @@
     --color-pink-secondry: #831747;
     --color-white: #fff;
     --color-black: #000;
-    --color-bg-dark : #161616;
+    --color-bg-dark: #0f0f10;
     --color-gray: #d4d4d4;
+    --color-gray-card: #566066;
+    --button-primary: #db2777;
   }
 }
 
@@ -25,5 +27,92 @@
 }
 
 * {
+  /* z-index: 100; */
+  /* margin: 0; */
+  /* padding: 0; */
+  padding-top: 0;
+  padding-bottom: 0;
+  box-sizing: border-box;
   font-family: 'Yekan';
+}
+
+.mySwiper {
+  width: 100%;
+  max-width: 800px; /* Or your desired width */
+  margin: auto;
+}
+
+.product-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f9f9f9;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-slide img {
+  width: 100%;
+  height: 300px; /* Adjust as needed */
+  object-fit: cover;
+}
+
+.product-details {
+  padding: 20px;
+  text-align: center;
+}
+
+.product-details h2 {
+  margin: 0 0 10px;
+}
+
+.product-details p {
+  margin: 5px 0;
+  color: #555;
+}
+#app {
+  height: 100%;
+}
+html,
+body {
+  position: relative;
+  height: 100%;
+}
+
+body {
+  background: #000;
+  /* font-family: Helvetica Neue, Helvetica, Arial, sans-serif; */
+  font-size: 14px;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #444;
+
+  /* Center slide text vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swiper {
+  margin-left: auto;
+  margin-right: auto;
 }
