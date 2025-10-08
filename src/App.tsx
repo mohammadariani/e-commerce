@@ -4,7 +4,9 @@ import HomePageUser from "./pages/HomePageUser";
 import ShoppingProgress from "./pages/shoppingProgress";
 import UserProfile from "./pages/UserProfile";
 import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+
+
 function App() {
   return (
     <>
@@ -14,7 +16,7 @@ function App() {
         <Route path="shopping-progress" element={<ShoppingProgress />} />
         <Route path="user-profile" element={<UserProfile />} />
         <Route path="login" element={<Login />} />
-        <Route path="dashboard" element={<Dashboard />}/>
+        <Route path="admin/dashboard" element={<AdminDashboard />}/>
       </Route>
     </Routes>
       
