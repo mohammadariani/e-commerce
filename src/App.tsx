@@ -9,6 +9,8 @@ import Register from "./pages/Register";
 import UserShopPage from "./pages/UserShopPage";
 import { UserCard } from "./pages/UserCart";
 import FavoritePage from "./pages/FavoritePage";
+import UserOrders from "./pages/UserOrders";
+
 function App() {
   return (
     <>
@@ -21,9 +23,10 @@ function App() {
           <Route path="products" element={<UserShopPage />} />
           <Route path="user/basket" element={<UserCard />} />
           <Route path="user/profile" element={<UserProfile />} />
+          <Route path="/user/orders" element={<UserOrders />} />
           <Route path="user/favorites" element={<FavoritePage />} />
           <Route path="shopping-progress" element={<ShoppingProgress />} />
-          <Route path="admin/dashboard" element={<AdminDashboard />}/>
+          <Route path="admin/dashboard" element={<AdminDashboard />} />
         </Route>
       </Routes>
     </>
