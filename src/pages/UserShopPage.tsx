@@ -2,7 +2,7 @@
 import FilterUserShop from "../components/FilterUserShop";
 import ProductsPageProductCard from "../components/ProductsPageProductCard";
 
-export default function AllProducts() {
+export default function UserShopPage() {
   const products = [
     {
       id: 1,
