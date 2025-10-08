@@ -3,24 +3,32 @@ import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
 import Button from "../components/UI/Button";
 
-interface LoginFormData {
+interface RegisterFormData {
   username: string;
+  email: string;
   password: string;
+  repassword: string;
 }
-
 const Login = () => {
   const {
     control,
     handleSubmit,
     formState: { isSubmitting },
-  } = useForm<LoginFormData>({
+  } = useForm<RegisterFormData>({
     defaultValues: {
       username: "",
+      email: "",
       password: "",
+      repassword: "",
     },
   });
 
-  const onSubmit = async (data: LoginFormData) => {
+  const onSubmit = async (data: RegisterFormData) => {
+    if (data.password !== data.repassword) {
+      toast.error("رمز عبور و تکرار آن یکسان نیست!");
+      return;
+    }
+
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
@@ -50,7 +58,6 @@ const Login = () => {
         </h2>
 
         <div className="mb-5">
-
           <Controller
             name="username"
             control={control}
@@ -73,17 +80,12 @@ const Login = () => {
           />
         </div>
 
-         <div className="mb-5">
-
+        <div className="mb-5">
           <Controller
             name="email"
             control={control}
             rules={{
-              required: "نام کاربری الزامی است",
-              minLength: {
-                value: 3,
-                message: "نام کاربری باید حداقل 3 کاراکتر باشد",
-              },
+              required: " ایمیل الزامی است",
             }}
             render={({ field }) => (
               <Input
@@ -97,10 +99,7 @@ const Login = () => {
           />
         </div>
 
-
-            <div className="mb-4">
-
-
+        <div className="mb-4">
           <Controller
             name="password"
             control={control}
@@ -123,19 +122,15 @@ const Login = () => {
           />
         </div>
 
-
-
         <div className="mb-4">
-
-
           <Controller
             name="repassword"
             control={control}
             rules={{
-              required: "رمز عبور الزامی است",
+              required: "تکرار رمز عبور الزامی است",
               minLength: {
                 value: 6,
-                message: "رمز عبور باید حداقل 6 کاراکتر باشد",
+                message: "تکرار رمز عبور باید حداقل 6 کاراکتر باشد",
               },
             }}
             render={({ field }) => (
@@ -149,23 +144,6 @@ const Login = () => {
             )}
           />
         </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         <Button
           className="w-full rounded-lg bg-gradient-to-r bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-3 text-white transition-all hover:from-pink-600 hover:to-pink-700"
@@ -181,7 +159,7 @@ const Login = () => {
             to="/login"
             className="font-medium text-pink-500 hover:text-pink-600"
           >
-          ورود 
+            ورود
           </Button>
         </p>
       </form>
