@@ -41,8 +41,6 @@ export default function UserOrders() {
       }}
     >
       <div className="w-full max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-right">سفارشات من</h2>
-
         <div
           className="overflow-x-auto rounded-lg shadow-xl"
           style={{ backgroundColor: "var(--color-table-bg)" }}
