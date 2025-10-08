@@ -4,6 +4,7 @@ import HomePageUser from "./pages/HomePageUser";
 import ShoppingProgress from "./pages/shoppingProgress";
 import UserProfile from "./pages/UserProfile";
 import Login from "./pages/Login";
+import AdminDashboard from "./pages/AdminDashboard";
 import Register from "./pages/Register";
 import UserShopPage from "./pages/UserShopPage";
 import { UserCard } from "./pages/UserCart";
@@ -22,6 +23,7 @@ function App() {
           <Route path="user/profile" element={<UserProfile />} />
           <Route path="user/favorites" element={<FavoritePage />} />
           <Route path="shopping-progress" element={<ShoppingProgress />} />
+          <Route path="admin/dashboard" element={<AdminDashboard />}/>
         </Route>
       </Routes>
     </>

@@ -102,12 +102,13 @@ const Login = () => {
           className="w-full rounded-lg bg-gradient-to-r bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-3 text-white transition-all hover:from-pink-600 hover:to-pink-700"
           type="submit"
           disabled={isSubmitting}
+          
         >
           {isSubmitting ? "در حال ارسال..." : "ورود"}
         </Button>
 
         <p className="mt-6 text-sm text-gray-600">
-          عضو نیستید؟{" "}
+          عضو یستید؟{" "}
           <Button
             to="/register"
             className="font-medium text-pink-500 hover:text-pink-600"
