@@ -178,7 +178,7 @@ const Login = () => {
         <p className="mt-6 text-sm text-gray-600">
           عضو هستید؟{" "}
           <Button
-            to="../pages/Login.tsx"
+            to="/login"
             className="font-medium text-pink-500 hover:text-pink-600"
           >
           ورود 
