@@ -1,13 +1,15 @@
+import { BrowserRouter } from "react-router-dom";
 import MainLayout from "./layout/MainLayout";
-import UserProfile from "./pages/UserProfile";
+import Login from "./pages/Login";
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <MainLayout>
-        <UserProfile />
+        <Login />
+        
       </MainLayout>
-    </>
+    </BrowserRouter>
   );
 }
 
