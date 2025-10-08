@@ -23,7 +23,7 @@ function App() {
           <Route path="products" element={<UserShopPage />} />
           <Route path="user/basket" element={<UserCard />} />
           <Route path="user/profile" element={<UserProfile />} />
-          <Route path="/user/orders" element={<UserOrders />} />
+          <Route path="user/orders" element={<UserOrders />} />
           <Route path="user/favorites" element={<FavoritePage />} />
           <Route path="shopping-progress" element={<ShoppingProgress />} />
           <Route path="admin/dashboard" element={<AdminDashboard />} />

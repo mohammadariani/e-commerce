@@ -1,7 +1,5 @@
 /////create by mohammad ariani asl///
 
-import React from "react";
-
 const OrdersTableRow = ({ order }) => {
   const getPaymentStatusClasses = (status) => {
     switch (status) {
@@ -29,7 +27,7 @@ const OrdersTableRow = ({ order }) => {
 
   return (
     <tr
-      className="border-b border-[var(--color-table-border)] transition-colors 
+      className=" border-[var(--color-table-border)] transition-colors 
                    hover:bg-[var(--color-gray-card)] dark:hover:bg-gray-700"
     >
       <td className="py-4 px-2">

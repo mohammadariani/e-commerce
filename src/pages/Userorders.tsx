@@ -47,7 +47,7 @@ export default function UserOrders() {
         >
           <table className="w-full text-center border-collapse">
             <thead>
-              <tr className="text-sm border-b border-[var(--color-table-border)]">
+              <tr className="text-sm  border-[var(--color-table-border)]">
                 <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
                   عکس
                 </th>
