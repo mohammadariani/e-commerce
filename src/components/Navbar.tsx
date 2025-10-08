@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { Link } from "react-router";
 export default function Navbar() {
   const [isNavOpen, setisNavOpen] = useState<boolean>(false);
   return (
@@ -11,7 +11,7 @@ export default function Navbar() {
           className="flex flex-col w-[210px]  h-full sticky top-0 right-0 justify-between py-2 dark:bg-[var(--color-black)] dark:text-white"
         >
           <div className="h-[296px] flex flex-col justify-around items-start px-[8px]">
-            <div className="flex items-center gap-2 cursor-pointer w-full justify-start p-2 rounded hover:font-semibold hover:bg-[var(--color-pink-secondry)] hover:text-[var(--color-pink-primary)]">
+            <Link to="/dashboard" className="flex items-center gap-2 cursor-pointer w-full justify-start p-2 rounded hover:font-semibold hover:bg-[var(--color-pink-secondry)] hover:text-[var(--color-pink-primary)]">
               
               <div className="flex items-center">
                 <svg
@@ -28,8 +28,8 @@ export default function Navbar() {
                 </svg>
               </div>
               <p>داشبورد</p>
-            </div>
-            <div className="flex items-center gap-2 cursor-pointer w-full justify-start p-2 rounded hover:font-semibold hover:bg-[var(--color-pink-secondry)] hover:text-[var(--color-pink-primary)]">
+            </Link>
+            <Link to="/HomePageUser" className="flex items-center gap-2 cursor-pointer w-full justify-start p-2 rounded hover:font-semibold hover:bg-[var(--color-pink-secondry)] hover:text-[var(--color-pink-primary)]">
               
               <svg
                 width="24"
@@ -44,7 +44,7 @@ export default function Navbar() {
                 />
               </svg>
               <p>فروشگاه</p>
-            </div>
+            </Link>
             <div className="flex items-center gap-2 cursor-pointer w-full justify-start p-2 rounded hover:font-semibold hover:bg-[var(--color-pink-secondry)] hover:text-[var(--color-pink-primary)]">
               
               <svg
@@ -73,7 +73,7 @@ export default function Navbar() {
                 <a href="https://www.figma.com/design/PRDldKFYVkUsxAowgBlRJ6/Quera-Front-React--Bootcamp---Summer-1404-%F0%9F%8F%95%EF%B8%8F?node-id=25-2186">
                   <rect
                     fill="black"
-                    fill-opacity="0"
+                    fillOpacity="0"
                     y="-4.36364"
                     width="3.25091"
                     height="20.7273"
@@ -100,7 +100,7 @@ export default function Navbar() {
             </div>
           </div>
           <div className=" flex flex-col items-center self-start justify-center gap-2 px-[4px] mr-3 pb-3">
-            <div className="flex items-center self-end justify-center gap-1 px-[4px] cursor-pointer hover:text-[var(--color-pink-primary)]">
+            <Link to="/login" className="flex items-center self-end justify-center gap-1 px-[4px] cursor-pointer hover:text-[var(--color-pink-primary)]">
               
               <svg
                 width="24"
@@ -115,7 +115,7 @@ export default function Navbar() {
                 />
               </svg>
               <p>ورود</p>
-            </div>
+            </Link>
             <div className="flex items-center self-end justify-center  px-[4px] mt-3 cursor-pointer hover:text-[var(--color-pink-primary)]">
              
               <svg
@@ -197,7 +197,7 @@ export default function Navbar() {
                 <a href="https://www.figma.com/design/PRDldKFYVkUsxAowgBlRJ6/Quera-Front-React--Bootcamp---Summer-1404-%F0%9F%8F%95%EF%B8%8F?node-id=25-2186">
                   <rect
                     fill="black"
-                    fill-opacity="0"
+                    fillOpacity="0"
                     y="-4.36364"
                     width="3.25091"
                     height="20.7273"
