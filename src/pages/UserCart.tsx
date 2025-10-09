@@ -1,6 +1,6 @@
 import { useState } from "react";
 import CartItem from "../components/CartItem";
-import Button from './../components/UI/Button';
+import Button from '../components/UI/Button';
 
 
 
