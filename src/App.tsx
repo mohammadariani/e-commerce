@@ -30,8 +30,6 @@ function App() {
           <Route path="shopping-progress" element={<ShoppingProgress />} />
           <Route path="admin/dashboard" element={<AdminDashboard />}/>
           <Route path="admin/users" element={<AdminUsersTable />} />
-          <Route path="admin/dashboard" element={<AdminDashboard />} />
-
         </Route>
       </Routes>
     </>
