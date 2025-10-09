@@ -39,34 +39,49 @@ const AdminUsersTable = () => {
   };
 
   return (
-    <div>
-      <div className="mt-[12px] ml-[8px] flex justify-start">
-        <CiMenuBurger className="text-black" />
+    <div className="w-screen h-screen flex items-start justify-center mt-[50px] relative">
+      <div className="w-[1200px]">
+        <div className=" flex justify-end ">
+          <CiMenuBurger className="text-black dark:text-[var(--color-white)] bg-[#E6E8EB] dark:bg-[#151515] w-[40px] h-[40px] p-2 rounded-xl cursor-pointer" />
+        </div>
+        <table
+          className="min-w-full mt-[100px]  border-separate border-spacing-y-4 text-[var(--color-black)] dark:text-[var(--color-white)]"
+          dir="rtl"
+        >
+          <thead>
+            <tr>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
+                ID
+              </th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
+                نام
+              </th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
+                ایمیل
+              </th>
+              <th className="text-center border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
+                ادمین
+              </th>
+              <th className="text-center border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
+                عملیات
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map((user) => (
+              <AdminUsersTableRow
+                key={user.id}
+                id={user.id}
+                name={user.name}
+                email={user.email}
+                isAdmin={user.isAdmin}
+                editUser={editUser}
+                deleteUser={deleteUser}
+              />
+            ))}
+          </tbody>
+        </table>
       </div>
-      <table className="min-w-full border-collapse mt-[120px]" dir="rtl">
-        <thead>
-          <tr className="border-b">
-            <th className="text-right">ID</th>
-            <th className="text-right">نام</th>
-            <th className="text-right">ایمیل</th>
-            <th className="text-center">ادمین</th>
-            <th className="text-center">عملیات</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user) => (
-            <AdminUsersTableRow
-              key={user.id}
-              id={user.id}
-              name={user.name}
-              email={user.email}
-              isAdmin={user.isAdmin}
-              editUser={editUser}
-              deleteUser={deleteUser}
-            />
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 };

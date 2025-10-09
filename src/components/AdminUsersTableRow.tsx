@@ -52,55 +52,71 @@ const AdminUsersTableRow = ({
       <td>
         {editingField === "name" ? (
           <div className="flex items-center gap-2">
+            <button
+              onClick={saveEdit}
+              title="save"
+              className="text-green-500 cursor-pointer"
+            >
+              <FaCheck />
+            </button>
             <input
               value={fieldValue}
               onChange={(e) => setFieldValue(e.target.value)}
               onKeyDown={onKeyDown}
-              className="border px-2 py-1 rounded w-48"
+              className="border px-2 py-1 rounded w-48 bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
             />
-            <button onClick={saveEdit} title="save" className="text-green-500">
-              <FaCheck />
-            </button>
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <span>{name}</span>
-            <button onClick={() => startEdit("name")} title="edit name">
+            <button
+              onClick={() => startEdit("name")}
+              title="edit name"
+              className="cursor-pointer"
+            >
               <BiEditAlt />
             </button>
+            <span>{name}</span>
           </div>
         )}
       </td>
       <td>
         {editingField === "email" ? (
           <div className="flex items-center gap-2">
+            <button
+              onClick={saveEdit}
+              title="save"
+              className="text-green-500 cursor-pointer"
+            >
+              <FaCheck />
+            </button>
             <input
               value={fieldValue}
               onChange={(e) => setFieldValue(e.target.value)}
               onKeyDown={onKeyDown}
-              className="border px-2 py-1 rounded w-64"
+              className="border px-2 py-1 rounded w-64 bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
             />
-            <button onClick={saveEdit} title="save" className="text-green-500">
-              <FaCheck />
-            </button>
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <span>{email}</span>
-            <button onClick={() => startEdit("email")} title="edit email">
+            <button
+              onClick={() => startEdit("email")}
+              title="edit email"
+              className="cursor-pointer"
+            >
               <BiEditAlt />
             </button>
+            <span>{email}</span>
           </div>
         )}
       </td>
       <td className="text-center">{isAdmin ? "✅" : "❌"}</td>
-      <td>
+      <td className="text-center">
         <button
-          className="text-center"
           title="delete row"
           onClick={() => deleteUser(id)}
+          className="cursor-pointer"
         >
-          <FaTrashCan />
+          <FaTrashCan className="text-red-400 hover:text-red-600" />
         </button>
       </td>
     </tr>
