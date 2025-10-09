@@ -63,7 +63,7 @@ const AdminUsersTableRow = ({
               value={fieldValue}
               onChange={(e) => setFieldValue(e.target.value)}
               onKeyDown={onKeyDown}
-              className="border px-2 py-1 rounded w-48 bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
+              className="border px-2 py-1 rounded  bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
             />
           </div>
         ) : (
@@ -73,7 +73,7 @@ const AdminUsersTableRow = ({
               title="edit name"
               className="cursor-pointer"
             >
-              <BiEditAlt />
+              <BiEditAlt size={18} />
             </button>
             <span>{name}</span>
           </div>
@@ -93,7 +93,7 @@ const AdminUsersTableRow = ({
               value={fieldValue}
               onChange={(e) => setFieldValue(e.target.value)}
               onKeyDown={onKeyDown}
-              className="border px-2 py-1 rounded w-64 bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
+              className="border px-2 py-1 rounded  bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
             />
           </div>
         ) : (
@@ -103,7 +103,7 @@ const AdminUsersTableRow = ({
               title="edit email"
               className="cursor-pointer"
             >
-              <BiEditAlt />
+              <BiEditAlt size={18} />
             </button>
             <span>{email}</span>
           </div>

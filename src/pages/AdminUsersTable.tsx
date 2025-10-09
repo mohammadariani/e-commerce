@@ -1,6 +1,6 @@
 import { useState } from "react";
 import AdminUsersTableRow from "../components/AdminUsersTableRow";
-import { CiMenuBurger } from "react-icons/ci";
+// import { CiMenuBurger } from "react-icons/ci";
 
 const usersList = [
   {
@@ -39,13 +39,13 @@ const AdminUsersTable = () => {
   };
 
   return (
-    <div className="w-screen h-screen flex items-start justify-center mt-[50px] relative">
-      <div className="w-[1200px]">
-        <div className=" flex justify-end ">
+    <div className="w-full flex items-start justify-center mt-[50px]">
+      <div className="max-w-[1500px] w-full px-4">
+        {/* <div className=" flex justify-end ">
           <CiMenuBurger className="text-black dark:text-[var(--color-white)] bg-[#E6E8EB] dark:bg-[#151515] w-[40px] h-[40px] p-2 rounded-xl cursor-pointer" />
-        </div>
+        </div> */}
         <table
-          className="min-w-full mt-[100px]  border-separate border-spacing-y-4 text-[var(--color-black)] dark:text-[var(--color-white)]"
+          className="w-full  table-fixed border-separate border-spacing-y-8 text-[var(--color-black)] dark:text-[var(--color-white)]"
           dir="rtl"
         >
           <thead>
