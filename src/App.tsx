@@ -9,7 +9,7 @@ import Register from "./pages/Register";
 import UserShopPage from "./pages/UserShopPage";
 import { UserCard } from "./pages/UserCart";
 import FavoritePage from "./pages/FavoritePage";
-import UserOrders from "./pages/UserOrders";
+import UserOrders from "./pages/Userorders";
 
 function App() {
   return (

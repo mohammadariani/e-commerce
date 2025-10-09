@@ -40,7 +40,7 @@ export default function UserOrders() {
         color: "var(--color-text-main)",
       }}
     >
-      <div className="w-full max-w-6xl mx-auto">
+      <div className="w-full max-w-7xl mx-auto mt-10">
         <div
           className="overflow-x-auto rounded-lg shadow-xl"
           style={{ backgroundColor: "var(--color-table-bg)" }}
@@ -51,7 +51,7 @@ export default function UserOrders() {
                 <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
                   عکس
                 </th>
-                <th className="py-3 px-2 font-medium text-right text-[var(--color-text-main)]">
+                <th className="py-3 px-2 font-medium  text-[var(--color-text-main)]">
                   نام محصول
                 </th>
                 <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
