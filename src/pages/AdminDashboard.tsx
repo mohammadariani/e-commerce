@@ -20,8 +20,8 @@ const AdminDashboard = () => {
   ]);
 
   return (
-    <div className=" flex flex-col items-center max-w-[1584px] mx-auto gap-40 mt-16">
-      <div className="w-[60%] mx-auto grid grid-cols-1 md:grid-cols-3 gap-20 p-4">
+    <div className=" flex flex-col items-center max-w-[1584px] mx-auto gap-20 mt-10">
+      <div className="w-[75%] mx-auto grid grid-cols-1 md:grid-cols-3 gap-25 p-4">
         {admainDashboardCardDatas.map((card) => (
           <AdmainDashboardStatusCard {...card} key={card.id} />
         ))}
@@ -29,6 +29,7 @@ const AdminDashboard = () => {
       <div className="  max-w-[1584px] w-full ">
         <h2 className="mb-4 text-xl font-bold">نمودار فروش</h2>
         <REchartAdminDashbord />
+        <h3 className="text-center text-xl">تاریخ</h3>
       </div>
     </div>
   );
