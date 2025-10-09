@@ -65,28 +65,31 @@ const UserCheckout = () => {
     },
   ];
   return (
-    <div className="flex flex-row gap-20 mr-18 mt-15">
-      <table className=" w-1/2 h-[20%] text-sm text-gray-700 table-fixed border border-[var(--color-gray)] px-6">
-        <thead className="w-full text-gray-900 dark:text-[var(--color-white)]">
-          <tr className="  w-full">
-            <th className="px-4 py-2 text-right">عکس</th>
-            <th className="px-4 py-2 text-right">نام محصول</th>
-            <th className="px-4 py-2 text-center">تعداد</th>
-            <th className="px-4 py-2 text-left">قیمت</th>
-            <th className="px-4 py-2 text-left">قیمت نهایی</th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map((product) => (
-            <ShoppingProgressTableRow
-              image={product.image}
-              name={product.title}
-              quantity={1}
-              price={Number(product.price)}
-            />
-          ))}
-        </tbody>
-      </table>
+    <div className="flex flex-row gap-20 mr-18 mt-15  ">
+      <div className=" w-1/2 h-[20%] border border-[var(--color-gray)] p-8">
+
+        <table className=" w-full text-sm text-gray-700 table-fixed  p-5 ">
+          <thead className=" text-gray-900 dark:text-[var(--color-white)] border-b-1">
+            <tr className="  ">
+              <th className="px-4 py-2 text-right">عکس</th>
+              <th className="px-4 py-2 text-right">نام محصول</th>
+              <th className="px-4 py-2 text-center">تعداد</th>
+              <th className="px-4 py-2 text-left">قیمت</th>
+              <th className="px-4 py-2 text-left">قیمت نهایی</th>
+            </tr>
+          </thead>
+          <tbody>
+            {products.map((product) => (
+              <ShoppingProgressTableRow
+                image={product.image}
+                name={product.title}
+                quantity={1}
+                price={Number(product.price)}
+              />
+            ))}
+          </tbody>
+        </table>
+      </div>
       <CheckoutDetails
         OrderNumber="123456"
         name="ممد"
