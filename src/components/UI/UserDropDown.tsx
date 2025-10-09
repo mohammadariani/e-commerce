@@ -4,7 +4,7 @@ import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import Button from "../UI/Button"; 
 
 
-export default function AdminDropDown() {
+export default function UserDropDown() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -55,5 +55,6 @@ export default function AdminDropDown() {
         </span>
       </div>
     </div>
+    
   );
 }
