@@ -1,7 +1,5 @@
-import React from "react";
 import { useState } from "react";
-import { Toaster, toast } from "react-hot-toast";
-import LoginPicDark from "../assets/images/LoginPic-dark.png";
+import {  toast } from "react-hot-toast";
 
 type FormData = {
   name: string;
@@ -85,9 +83,7 @@ const AdminProductCreate = () => {
               placeholder="قیمت محصول را وارد کنید"
               type="text"
             ></input>
-            {errors.name && (
-              <p style={{ color: "red" }}>{errors.name.message}</p>
-            )}
+
           </div>
           <div className="flex flex-col w-full gap-3">
             <label className=" text-black dark:text-white">برند</label>
@@ -97,9 +93,7 @@ const AdminProductCreate = () => {
               placeholder="برند محصول را وارد کنید"
               type="text"
             ></input>
-            {errors.brand && (
-              <p style={{ color: "red" }}>{errors.brand.message}</p>
-            )}
+
           </div>
         </div>
         <div className="flex flex-col gap-3">
@@ -111,9 +105,7 @@ const AdminProductCreate = () => {
             className="h-[143px] border bg-white border-[#E5E7EB] text-[#58616C] rounded-[8px] p-2"
             placeholder="توضیحات محصول را وارد کنید"
           ></textarea>
-          {errors.descreption && (
-            <p style={{ color: "red" }}>{errors.descreption.message}</p>
-          )}
+
         </div>
         <div className="flex w-full gap-3">
           <div className="flex flex-col w-full gap-3">
@@ -128,9 +120,7 @@ const AdminProductCreate = () => {
               type="number"
               placeholder="تعداد خرید را وارد کنید"
             ></input>
-            {errors.quantity && (
-              <p style={{ color: "red" }}>{errors.quantity.message}</p>
-            )}
+
           </div>
           <div className="flex flex-col w-full gap-3">
             <label className=" text-black dark:text-white">موجودی</label>
@@ -140,9 +130,7 @@ const AdminProductCreate = () => {
               type="number"
               placeholder="موجودی"
             ></input>
-            {errors.quantity && (
-              <p style={{ color: "red" }}>{errors.quantity.message}</p>
-            )}
+
           </div>
         </div>
         <div>
