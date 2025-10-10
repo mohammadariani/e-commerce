@@ -14,8 +14,6 @@
   }
 }
 
-
-
 @font-face {
   font-family: "Yekan";
   src: url("../src/assets/fonts/IRANYekanX-Regular.ttf") format("truetype");
@@ -111,4 +109,4 @@ body {
 .swiper {
   margin-left: auto;
   margin-right: auto;
-
+}
