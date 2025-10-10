@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @layer base {
   :root {
@@ -10,28 +10,29 @@
     --color-gray: #d4d4d4;
     --color-gray-card: #566066;
     --button-primary: #db2777;
-    --color-gray-lite: #d4d4d4;
+    --color-gray-lite: #eeeff1;
   }
 }
 
+/* bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)] */
 
 
 @font-face {
-  font-family: "Yekan";
-  src: url("../src/assets/fonts/IRANYekanX-Regular.ttf") format("truetype");
+  font-family: 'Yekan';
+  src: url('../src/assets/fonts/IRANYekanX-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
 @font-face {
-  font-family: "Vazir";
-  src: url("../src/assets/fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-family: 'Vazir';
+  src: url('../src/assets/fonts/Vazirmatn-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
 
 * {
   box-sizing: border-box;
-  font-family: "Yekan";
+  font-family: 'Yekan';
 }
 
 .mySwiper {
@@ -111,4 +112,4 @@ body {
 .swiper {
   margin-left: auto;
   margin-right: auto;
-
+}
