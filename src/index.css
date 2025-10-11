@@ -9,13 +9,13 @@
     --color-bg-dark: #0f0f10;
     --color-gray: #d4d4d4;
     --color-gray-card: #566066;
+    --color-gray-textArea: #141516;
     --button-primary: #db2777;
     --color-gray-lite: #eeeff1;
   }
 }
 
 /* bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)] */
-
 
 @font-face {
   font-family: 'Yekan';

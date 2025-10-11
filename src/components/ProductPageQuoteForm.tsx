@@ -18,7 +18,7 @@ function ProductPageQuoteForm() {
   const [detailCategory, setDetailCategory] = useState('comment');
 
   return (
-    <section className="p-6 w-3/4 mx-auto flex justify-between ">
+    <section className="p-6 w-3/4 mx-auto flex justify-between bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
       <div className="flex flex-col items-start  gap-5 bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
         {categories.map((categoriy) => (
           <Button
@@ -33,7 +33,7 @@ function ProductPageQuoteForm() {
         ))}
       </div>
 
-      <div className="w-[80%]">
+      <div className="w-[80%] ">
         {categories.map(
           (categoriy) =>
             detailCategory === categoriy.key && (
