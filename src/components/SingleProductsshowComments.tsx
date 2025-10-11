@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { comments } from './ProductPageComments';
-import CommentsShowCard from './CommentsShowCard';
+import { comments } from './UI/ProductPageComments';
+import CommentsShowCard from './UI/CommentsShowCard';
 
 const SingleProductsshowComments = () => {
   // 🧩 تولید عدد رندومی بین 7 تا 14 فقط یک بار در اولین رندر

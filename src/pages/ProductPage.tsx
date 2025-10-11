@@ -1,13 +1,11 @@
-import { productData } from '../components/productData';
+import SingleProductInformation from '../components/SingleProductInformation';
 
-import ProductpageItem from '../components/ProductpageItem';
 import ProductPageQuoteForm from '../components/ProductPageQuoteForm';
 
 const ProductPage = () => {
   return (
     <div>
-      <ProductpageItem productData={productData} />
-      {/* TODO */}
+      <SingleProductInformation  />
       <ProductPageQuoteForm />
     </div>
   );

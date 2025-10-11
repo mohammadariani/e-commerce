@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import Button from './UI/Button';
-import SingleProductsAddComment from './UI/SingleProductsAddComment';
-import SingleProductsshowComments from './UI/SingleProductsshowComments';
-import SingleProductsrelated from './UI/SingleProductsrelated';
+import SingleProductsAddComment from './SingleProductsAddComment';
+import SingleProductsshowComments from './SingleProductsshowComments';
+import SingleProductsrelated from './SingleProductsRelated';
 
 const categories = [
   { key: 'comment', label: 'ثبت نظر', Component: SingleProductsAddComment },

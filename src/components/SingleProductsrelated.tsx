@@ -1,6 +1,5 @@
-import React from 'react';
-import ProductCard from './ProductCard';
-import { productData } from '../productData';
+import { productData } from './productData';
+import ProductCard from './UI/ProductCard';
 
 interface SingleProductsrelatedProps {
   currentProductId: number;

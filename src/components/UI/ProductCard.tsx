@@ -2,6 +2,7 @@
 // import { CiHeart } from 'react-icons/ci';
 import { useState } from 'react';
 import { FaHeart } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 interface ProductCardProps {
   productId: number;
@@ -19,8 +20,7 @@ const ProductCard = (props: ProductCardProps) => {
     productId,
   } = props;
 
-  // use useEffect hook to save in local storage
-  // از یک کلید جدید ترکیبی بعنوان کلید ذخیره سازی استفاده می کنم که مشخص کنه آیدی محصول چیه و اضافه شده به علاقه مندی یا نه؟!
+
   const storageKey = `favorite-${productId}`;
 
   const [isFavorited, setIsFavorited] = useState(() => {
@@ -35,14 +35,12 @@ const ProductCard = (props: ProductCardProps) => {
     localStorage.setItem(storageKey, newState.toString());
   };
   return (
-    // card box
-    <div className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out p-4 bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]">
+    <Link to={`/products/${productId}`} className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out p-4 bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]">
       <img
         className="w-[90%] h-[90%] mx-auto rounded-lg "
         src={productImg}
         alt={'photos of ' + productName}
       />
-      {/* title and price of cards */}
       <div className="flex justify-between items-center ">
         <h3 className="text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           {productName}{' '}
@@ -52,7 +50,6 @@ const ProductCard = (props: ProductCardProps) => {
         </p>
       </div>
       <p>
-        {/* heart button */}
         <button onClick={handleFavoriteToggle}>
           {isFavorited ? (
             <FaHeart className=" absolute right-9 top-7 fill-[var(--color-pink-secondry)] cursor-pointer hover:fill-[var(--button-primary)] hover:scale-105 transition-all duration-200 ease-in-out" />
@@ -61,7 +58,7 @@ const ProductCard = (props: ProductCardProps) => {
           )}
         </button>
       </p>
-    </div>
+    </Link>
   );
 };
 
