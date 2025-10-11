@@ -1,5 +1,5 @@
 ///create by mohammad ariani///
-import AdminOrdersTableRow from "./AdminOrdersTableRow";
+import AdminOrdersTableRow from "../components/AdminOrdersTableRow";
 
 const orders = [
   {
