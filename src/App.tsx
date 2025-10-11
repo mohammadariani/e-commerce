@@ -13,6 +13,7 @@ import AdminUsersTable from "./pages/AdminUsersTable";
 import UserOrders from "./pages/Userorders";
 import AdminProductCreate from "./pages/AdminProductCreate";
 import AdminAllOrders from "./pages/AdminAllOrders";
+import UserCheckout from "./pages/UserCheckout";
 
 function App() {
   return (
@@ -28,7 +29,8 @@ function App() {
           <Route path="user/profile" element={<UserProfile />} />
           <Route path="user/orders" element={<UserOrders />} />
           <Route path="user/favorites" element={<FavoritePage />} />
-          <Route path="shopping-progress" element={<ShoppingProgress />} />
+          <Route path="user/shopping-progress" element={<ShoppingProgress />} />
+          <Route path="user/checkout" element={<UserCheckout />} />
           <Route path="admin/dashboard" element={<AdminDashboard />} />
           <Route path="admin/product-create" element={<AdminProductCreate />} />
           <Route path="admin/users" element={<AdminUsersTable />} />
