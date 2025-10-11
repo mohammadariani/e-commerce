@@ -12,7 +12,6 @@ import FavoritePage from "./pages/FavoritePage";
 import AdminUsersTable from "./pages/AdminUsersTable";
 import UserOrders from "./pages/Userorders";
 import AdminProductCreate from "./pages/AdminProductCreate";
-import adminorders from "./pages/AdminAllOrders";
 import AdminAllOrders from "./pages/AdminAllOrders";
 
 function App() {
