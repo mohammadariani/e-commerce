@@ -14,9 +14,6 @@
     --color-gray-lite: #eeeff1;
   }
 }
-
-/* bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)] */
-
 @font-face {
   font-family: 'Yekan';
   src: url('../src/assets/fonts/IRANYekanX-Regular.ttf') format('truetype');
