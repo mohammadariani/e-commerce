@@ -14,6 +14,7 @@ export interface Product {
   rating?: number;
   commentsCount?: number;
   updatedAt: string;
+  tag: string;
 }
 
 export const productData: Product[] = [
@@ -32,6 +33,7 @@ export const productData: Product[] = [
     rating: 5,
     commentsCount: 4202,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 2
   {
@@ -48,6 +50,7 @@ export const productData: Product[] = [
     rating: 4.5,
     commentsCount: 3100,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 3
   {
@@ -64,6 +67,7 @@ export const productData: Product[] = [
     rating: 4.2,
     commentsCount: 150,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 4
   {
@@ -80,6 +84,7 @@ export const productData: Product[] = [
     rating: 4.8,
     commentsCount: 890,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 5
   {
@@ -96,6 +101,7 @@ export const productData: Product[] = [
     rating: 5,
     commentsCount: 6500,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 6
   {
@@ -112,6 +118,7 @@ export const productData: Product[] = [
     rating: 4.6,
     commentsCount: 2200,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 7
   {
@@ -128,6 +135,7 @@ export const productData: Product[] = [
     rating: 4.1,
     commentsCount: 750,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 8
   {
@@ -144,6 +152,7 @@ export const productData: Product[] = [
     rating: 4.9,
     commentsCount: 1200,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 9
   {
@@ -160,6 +169,7 @@ export const productData: Product[] = [
     rating: 4.7,
     commentsCount: 1800,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
   // Product 10
   {
@@ -176,5 +186,6 @@ export const productData: Product[] = [
     rating: 4.4,
     commentsCount: 950,
     updatedAt: `2024-06-01T12:00:00Z`,
+    tag: 'mobile',
   },
 ];

@@ -1,7 +1,7 @@
-import { Controller, useForm } from "react-hook-form";
-import toast from "react-hot-toast";
-import Input from "../components/UI/Input";
-import Button from "../components/UI/Button";
+import { Controller, useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+import Input from '../components/UI/Input';
+import Button from '../components/UI/Button';
 
 type ProfileFormData = {
   name: string;
@@ -19,28 +19,28 @@ const UserProfile = () => {
     watch,
   } = useForm<ProfileFormData>({
     defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
     },
   });
 
-  const password = watch("password");
+  const password = watch('password');
 
   const onSubmit = async (data: ProfileFormData) => {
     try {
       toast.success(`خوش آمدید ${data.name} 🙂`);
-      console.log("✅ فرم ارسال شد:", data);
+      console.log('✅ فرم ارسال شد:', data);
       reset();
     } catch (err) {
-      toast.error("❌ خطا در ارسال :( لطفاً مجدداً تلاش کنید");
+      toast.error('❌ خطا در ارسال :( لطفاً مجدداً تلاش کنید');
     }
   };
 
   const onInvalid = (formErrors: any) => {
     Object.entries(formErrors).forEach(([_, err]) => {
-      const msg = (err as any)?.message ?? "فیلد نامعتبر";
+      const msg = (err as any)?.message ?? 'فیلد نامعتبر';
       toast.error(msg);
     });
   };
@@ -58,8 +58,8 @@ const UserProfile = () => {
           name="name"
           control={control}
           rules={{
-            required: "نام الزامی است",
-            minLength: { value: 3, message: "نام باید حداقل ۳ کاراکتر باشد" },
+            required: 'نام الزامی است',
+            minLength: { value: 3, message: 'نام باید حداقل ۳ کاراکتر باشد' },
           }}
           render={({ field }) => (
             <Input
@@ -72,17 +72,15 @@ const UserProfile = () => {
           )}
         />
 
-
-
         {/* ایمیل  :name@example.com*/}
         <Controller
           name="email"
           control={control}
           rules={{
-            required: "ایمیل الزامی است",
+            required: 'ایمیل الزامی است',
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "فرمت ایمیل صحیح نیست",
+              message: 'فرمت ایمیل صحیح نیست',
             },
           }}
           render={({ field }) => (
@@ -95,16 +93,15 @@ const UserProfile = () => {
           )}
         />
 
-
         {/* رمز عبور */}
         <Controller
           name="password"
           control={control}
           rules={{
-            required: "رمز عبور الزامی است",
+            required: 'رمز عبور الزامی است',
             minLength: {
               value: 6,
-              message: "رمز عبور باید حداقل ۶ کاراکتر باشد",
+              message: 'رمز عبور باید حداقل ۶ کاراکتر باشد',
             },
           }}
           render={({ field }) => (
@@ -117,15 +114,14 @@ const UserProfile = () => {
           )}
         />
 
-
         {/* تکرار رمز عبور */}
         <Controller
           name="confirmPassword"
           control={control}
           rules={{
-            required: "تکرار رمز عبور الزامی است",
+            required: 'تکرار رمز عبور الزامی است',
             validate: (value) =>
-              value === password || "رمز عبور و تکرار آن مطابقت ندارند",
+              value === password || 'رمز عبور و تکرار آن مطابقت ندارند',
           }}
           render={({ field }) => (
             <Input
@@ -136,7 +132,6 @@ const UserProfile = () => {
             />
           )}
         />
-
 
         <div className="flex justify-between items-center">
           <Button
@@ -150,7 +145,7 @@ const UserProfile = () => {
             disabled={isSubmitting}
             className="text-white bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-[8px] px-[12px] h-[48px] rounded-full mt-2"
           >
-            {isSubmitting ? "در حال ارسال..." : "به‌روزرسانی"}
+            {isSubmitting ? 'در حال ارسال...' : 'به‌روزرسانی'}
           </Button>
         </div>
       </form>

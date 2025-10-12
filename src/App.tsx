@@ -12,8 +12,10 @@ import FavoritePage from "./pages/FavoritePage";
 import AdminUsersTable from "./pages/AdminUsersTable";
 import UserOrders from "./pages/Userorders";
 import AdminProductCreate from "./pages/AdminProductCreate";
+import AdminAllOrders from "./pages/AdminAllOrders";
+import UserCheckout from "./pages/UserCheckout";
+import ProductPage from "./pages/ProductPage";
 import AdminAllProducts from "./pages/AdminAllProducts";
-
 
 function App() {
   return (
@@ -25,16 +27,18 @@ function App() {
           <Route path="register" element={<Register />} />
           <Route path="user/home" element={<HomePageUser />} />
           <Route path="products" element={<UserShopPage />} />
+          <Route path="products/:productId" element={<ProductPage />} /> 
           <Route path="user/basket" element={<UserCard />} />
           <Route path="user/profile" element={<UserProfile />} />
           <Route path="user/orders" element={<UserOrders />} />
           <Route path="user/favorites" element={<FavoritePage />} />
-          <Route path="shopping-progress" element={<ShoppingProgress />} />
+          <Route path="user/shopping-progress" element={<ShoppingProgress />} />
+          <Route path="user/checkout" element={<UserCheckout />} />
           <Route path="admin/dashboard" element={<AdminDashboard />} />
           <Route path="admin/product-create" element={<AdminProductCreate />} />
           <Route path="admin/users" element={<AdminUsersTable />} />
+          <Route path="admin/orders" element={<AdminAllOrders />} />
           <Route path="admin/allproduct" element={<AdminAllProducts/>}/>
-
         </Route>
       </Routes>
     </>
