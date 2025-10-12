@@ -9,6 +9,8 @@
     --color-bg-dark: #0f0f10;
     --color-gray: #d4d4d4;
     --color-gray-card: #566066;
+    --color-gray-primary:#1F2937;
+    --color-gray-secondary:#9CA3AF;
     --button-primary: #db2777;
     --color-gray-lite: #d4d4d4;
   }
@@ -112,3 +114,4 @@ body {
   margin-left: auto;
   margin-right: auto;
 
+}

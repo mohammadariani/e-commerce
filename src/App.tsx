@@ -12,6 +12,7 @@ import FavoritePage from "./pages/FavoritePage";
 import AdminUsersTable from "./pages/AdminUsersTable";
 import UserOrders from "./pages/Userorders";
 import AdminProductCreate from "./pages/AdminProductCreate";
+import AdminAllProducts from "./pages/AdminAllProducts";
 
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
           <Route path="admin/dashboard" element={<AdminDashboard />} />
           <Route path="admin/product-create" element={<AdminProductCreate />} />
           <Route path="admin/users" element={<AdminUsersTable />} />
+          <Route path="admin/allproduct" element={<AdminAllProducts/>}/>
 
         </Route>
       </Routes>
