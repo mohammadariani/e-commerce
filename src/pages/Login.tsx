@@ -5,7 +5,7 @@ import Button from "../components/UI/Button";
 import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 interface LoginFormData {
-  username: string;
+  email: string;
   password: string;
 }
 
@@ -16,7 +16,7 @@ const Login = () => {
     formState: { isSubmitting },
   } = useForm<LoginFormData>({
     defaultValues: {
-      username: "",
+      email: "",
       password: "",
     },
   });
@@ -24,7 +24,7 @@ const Login = () => {
   const onSubmit = async (data: LoginFormData) => {
     try {
       const response = await api.post("users/auth", {
-        email: data.username,
+        email: data.email,
         password: data.password,
       });
       if (response.data._id) {
@@ -63,20 +63,20 @@ const Login = () => {
 
         <div className="mb-5">
           <Controller
-            name="username"
+            name="email"
             control={control}
             rules={{
-              required: "نام کاربری الزامی است",
+              required: "ایمیل خود را وارد کنید",
               minLength: {
                 value: 3,
-                message: "نام کاربری باید حداقل 3 کاراکتر باشد",
+                message: "ایمیل  باید حداقل 3 کاراکتر باشد",
               },
             }}
             render={({ field }) => (
               <Input
                 {...field}
                 type="text"
-                label="نام و نام خانوادگی"
+                label="ایمیل"
                 placeholder="ایمیل خود را وارد نمایید"
                 className="w-full"
               />
