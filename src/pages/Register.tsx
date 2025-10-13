@@ -2,6 +2,8 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
 import Button from "../components/UI/Button";
+import api from "../api/axios";
+import { useNavigate } from "react-router-dom";
 
 interface RegisterFormData {
   username: string;
@@ -22,7 +24,7 @@ const Login = () => {
       repassword: "",
     },
   });
-
+  const navigate = useNavigate();
   const onSubmit = async (data: RegisterFormData) => {
     if (data.password !== data.repassword) {
       toast.error("رمز عبور و تکرار آن یکسان نیست!");
@@ -30,8 +32,15 @@ const Login = () => {
     }
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const response = await api.post("/users", {
+        username: data.username,
+        email: data.email,
+        password: data.password,
+        confirm_Password: data.repassword,
+      });
+      console.log(response);
 
+      navigate("/login");
       toast.success(`خوش آمدید 🙂`);
       console.log("فرم ورود ارسال شد:", data);
     } catch (err) {
@@ -47,14 +56,14 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center pr-10 gap-48 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] p-4 overflow-hidden">
+    <div className="flex min-h-screen items-start justify-center pr-10 gap-48 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] p-4 overflow-hidden">
       <form
         onSubmit={handleSubmit(onSubmit, onInvalid)}
-        className="flex w-full max-w-md flex-col justify-center p-6 md:p-8"
+             className="flex w-full max-w-[541px] flex-col justify-start p-6 md:p-8"
         dir="rtl"
       >
         <h2 className="mb-10 text-3xl font-bold text-gray-800 dark:text-white">
-          ورود
+          ثبت نام
         </h2>
 
         <div className="mb-5">
@@ -167,7 +176,7 @@ const Login = () => {
       <img
         src="LoginPic-light.png"
         alt="login background"
-        className="hidden md:block h-auto w-[45%]  object-contain ml-6"
+        className="hidden md:block max-h-[873px] h-full max-w-[1117px] w-full  object-contain ml-6"
       />
     </div>
   );
