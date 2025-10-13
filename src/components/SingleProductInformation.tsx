@@ -1,16 +1,35 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaStar, FaRegHeart } from "react-icons/fa";
 import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
 import { FiShoppingCart } from "react-icons/fi";
 import { CiShoppingBasket } from "react-icons/ci";
-
-const SingleProductInformation = () => {
+import { getSingleProducts } from "../api/requests/singleProduct" ;
+type SingleProductInformationProps = {
+  id: string; 
+};
+const SingleProductInformation = ({id} : SingleProductInformationProps) => {
+  const [image, setImage] = useState('')
+  console.log("dataaaaa",id)
+  useEffect(()=>{
+    if (!id) return;
+    const fetchProduct = async(id:string) =>{
+      try{
+        const data = await getSingleProducts(id)
+        setImage(data.image)
+        console.log("dataaaaa",data)
+      }catch(err){
+        console.log("error happend", err)
+      }
+      
+    }
+    fetchProduct(id);
+  },[id])
   return (
     <div className="flex flex-col md:flex-row justify-between items-center  text-white rounded-2xl p-6 md:p-10 gap-10">
       <div className="w-full md:w-1/2 flex justify-center">
         <div className="bg-white rounded-2xl p-4">
           <img
-            src="/public/phone1.webp"
+            src={image}
             alt="MacBook Air M2"
             className="w-full max-w-md object-contain"
           />

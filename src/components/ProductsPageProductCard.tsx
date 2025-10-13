@@ -23,6 +23,7 @@ const ProductsPageProductCard = ({
   return (
     <Link
       to={`/products/${id}`}
+      state={id}
       className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit"
     >
       <div className="relative">
