@@ -28,10 +28,10 @@ export default function UserShopPage() {
   };
 
   return (
-    <div className="h-[78%] flex justify-center gap-2 ">
+    <div className="min-h-screen flex justify-center gap-2 ">
       <FilterUserShop />
       <div className="flex flex-col gap-30">
-        <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 mt-4 gap-y-4 h-fit">
+        <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 mt-5 ">
           {products.map((product) => (
             <ProductsPageProductCard
               key={product.id}

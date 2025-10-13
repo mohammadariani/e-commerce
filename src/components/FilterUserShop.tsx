@@ -1,3 +1,5 @@
+import Input from "./UI/Input";
+
 type filterOption = {
   id: number;
   brand: string;
@@ -6,11 +8,15 @@ const filterOption: filterOption[] = [
   { id: 1, brand: "Apple" },
   { id: 2, brand: "Microsoft" },
   { id: 3, brand: "Microsoft" },
+  { id: 3, brand: "Microsoft" },
+  { id: 3, brand: "Microsoft" },
+  { id: 3, brand: "Microsoft" },
+  { id: 3, brand: "Microsoft" },
 ];
 
 const FilterUserShop = () => {
   return (
-    <div className=" bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)]  ml-15 mt-4  flex flex-col gap-3  items-center  w-[15%] h-screen " >
+    <div className=" bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] h-[650px]  ml-15 mt-4  flex flex-col gap-3  items-center  w-[15%] rounded-xl " >
       <div className="w-[90%]  flex flex-col gap-2 ">
         <div className=" mt-4 px-2 py-3 rounded-full  bg-[var(--color-white)] dark:bg-[var(--color-black)]">
           <p className="text-center text-black dark:text-[var(--color-whit)]">فیلتر برند</p>
@@ -45,12 +51,11 @@ const FilterUserShop = () => {
           <p className="text-center text-black dark:text-[var(--color-white)]">فیلتر قیمت</p>
         </div>
         <div className="mx-auto mt-4 flex flex-col gap-9">
-          <input 
+          <Input 
           type="text" 
           placeholder="قیمت را وارد نمایید" 
-          className="bg-[var(--color-white)] border rounded-xl p-2 mr-2 w-[90%]
-           placeholder:text-[var(--color-black)] placeholder:text-sm "/>
-          <button className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)] text-[var(--color-black)] border   mr-2 w-[90%] ">حذف فیلترها</button>
+          />
+          <button className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] cursor-pointer py-1 px-1.5 rounded-xl hover:bg-gray-400 dark:text-[var(--color-white)] text-[var(--color-black)] border   mr-2 w-[90%] ">حذف فیلترها</button>
         </div>
         
       </div>
