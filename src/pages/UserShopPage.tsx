@@ -34,7 +34,8 @@ export default function UserShopPage() {
         <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 mt-4 gap-y-4 h-fit">
           {products.map((product) => (
             <ProductsPageProductCard
-              key={product.id}
+              key={product._id}
+              id={product._id}
               image={product.image}
               title={product.title}
               brand={product.brand}
