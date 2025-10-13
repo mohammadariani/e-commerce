@@ -10,8 +10,9 @@ export default function UserDropDown() {
 
   const menuItems = [
   
-    { id: 1, title: "پروفایل", to: "/admin/profile" },
-    { id: 2, title: "خروج از حساب", to: "/login" },
+    { id: 1, title: "پروفایل", to: "/user/profile" },
+    { id: 2, title: "سفارشات من", to: "/user/orders" },
+    { id: 3, title: "خروج از حساب", to: "/login" },
   ];
 
   return (
