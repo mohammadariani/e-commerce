@@ -37,7 +37,6 @@ const Login = () => {
       }
       console.log(response.data);
 
-      toast.success(`خوش آمدید 🙂`);
       console.log("فرم ورود ارسال شد:", data);
     } catch (err) {
       toast.error("خطا در ورود :( لطفاً مجدداً تلاش کنید");
@@ -55,7 +54,7 @@ const Login = () => {
     <div className="flex min-h-screen items-start justify-center pr-10 gap-48 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] p-4 overflow-hidden">
       <form
         onSubmit={handleSubmit(onSubmit, onInvalid)}
-        className="flex w-full max-w-[541px] flex-col justify-start p-6 md:p-8"
+        className="flex w-full max-w-[541px] flex-col justify-start mr-20 p-6 md:p-8"
         dir="rtl"
       >
         <h2 className="mb-10 text-3xl font-bold text-gray-800 dark:text-white">
