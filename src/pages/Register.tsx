@@ -59,7 +59,7 @@ const Login = () => {
     <div className="flex min-h-screen items-start justify-center pr-10 gap-48 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] p-4 overflow-hidden">
       <form
         onSubmit={handleSubmit(onSubmit, onInvalid)}
-             className="flex w-full max-w-[541px] flex-col justify-start p-6 md:p-8"
+        className="flex w-full max-w-[541px] flex-col justify-start p-6 md:p-8"
         dir="rtl"
       >
         <h2 className="mb-10 text-3xl font-bold text-gray-800 dark:text-white">
@@ -176,7 +176,12 @@ const Login = () => {
       <img
         src="LoginPic-light.png"
         alt="login background"
-        className="hidden md:block max-h-[873px] h-full max-w-[1117px] w-full  object-contain ml-6"
+        className="dark:hidden max-h-[873px] h-full max-w-[1117px] w-full  object-contain ml-6"
+      />
+      <img
+        src="LoginPic-dark.png"
+        alt="login background"
+        className="hidden dark:block max-h-[873px] h-full max-w-[1117px] w-full  object-contain ml-6"
       />
     </div>
   );
