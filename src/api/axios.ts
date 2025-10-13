@@ -30,6 +30,8 @@ api.interceptors.response.use(
 
       if (status === 401) {
         toast.error("دسترسی غیرمجاز. لطفاً دوباره وارد شوید.");
+      } else if (status === 400) {
+        toast.error("ایمیل تکراری. لطفا وارد حساب خود شوید");
       } else if (status === 404) {
         toast.error("موردی یافت نشد!");
       } else if (status >= 500) {
