@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 type ProductCardProps = {
   image: string;
   title: string;
@@ -17,9 +19,10 @@ const ProductsPageProductCard = ({
   description,
 }: ProductCardProps) => {
   return (
-    <div className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit
-    
-    ">
+    <Link
+      to="/products/1"
+      className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit"
+    >
       <div className="relative">
         <img src={image} alt={title} className="w-full h-37 object-cover" />
         <span className="absolute bottom-2 right-2 bg-[var(--color-pink-secondry)] text-white text-xs px-2 py-1 rounded-full">
@@ -53,7 +56,7 @@ const ProductsPageProductCard = ({
           </button>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
