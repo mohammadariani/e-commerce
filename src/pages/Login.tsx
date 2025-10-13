@@ -2,7 +2,8 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
 import Button from "../components/UI/Button";
-
+import api from "../api/axios";
+import { useNavigate } from "react-router-dom";
 interface LoginFormData {
   username: string;
   password: string;
@@ -19,12 +20,23 @@ const Login = () => {
       password: "",
     },
   });
-
+  const Navigate = useNavigate();
   const onSubmit = async (data: LoginFormData) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const response = await api.post("users/auth", {
+        email: data.username,
+        password: data.password,
+      });
+      if (response.data._id) {
+        localStorage.setItem("id", response.data._id);
+        localStorage.setItem("isAdmin", response.data.isAdmin);
+      }
+      if (response.status === 200) {
+        toast.success(`خوش آمدید ${response.data.username} 🙂`);
+        Navigate("/user/home");
+      }
+      console.log(response.data);
 
-      toast.success(`خوش آمدید 🙂`);
       console.log("فرم ورود ارسال شد:", data);
     } catch (err) {
       toast.error("خطا در ورود :( لطفاً مجدداً تلاش کنید");
@@ -39,10 +51,10 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center gap-48 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] p-4 overflow-hidden">
+    <div className="flex min-h-screen items-start justify-center pr-10 gap-48 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] p-4 overflow-hidden">
       <form
         onSubmit={handleSubmit(onSubmit, onInvalid)}
-        className="flex w-full max-w-md flex-col justify-center p-6 md:p-8"
+        className="flex w-full max-w-[541px] flex-col justify-start mr-20 p-6 md:p-8"
         dir="rtl"
       >
         <h2 className="mb-10 text-3xl font-bold text-gray-800 dark:text-white">
@@ -50,7 +62,6 @@ const Login = () => {
         </h2>
 
         <div className="mb-5">
-
           <Controller
             name="username"
             control={control}
@@ -74,8 +85,6 @@ const Login = () => {
         </div>
 
         <div className="mb-4">
-
-
           <Controller
             name="password"
             control={control}
@@ -102,7 +111,6 @@ const Login = () => {
           className="w-full rounded-lg bg-gradient-to-r bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-3 text-white transition-all hover:from-pink-600 hover:to-pink-700"
           type="submit"
           disabled={isSubmitting}
-          
         >
           {isSubmitting ? "در حال ارسال..." : "ورود"}
         </Button>
@@ -121,7 +129,7 @@ const Login = () => {
       <img
         src="LoginPic-light.png"
         alt="login background"
-        className="hidden md:block h-auto w-[45%]  object-contain ml-6"
+        className="hidden md:block max-h-[873px] h-full max-w-[1117px] w-full  object-contain ml-6"
       />
     </div>
   );
