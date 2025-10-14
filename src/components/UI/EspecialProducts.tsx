@@ -35,13 +35,16 @@ const HomePageUserEspecialGrid = () => {
     );
   }
 
+  const handleStoreClick=(e)=>{
+
+  }
   return (
     <div className="mt-16 px-8 mb-16 pb-8 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-xl">
       <div className="flex justify-between gap-x-8">
         <h1 className="font-bold text-2xl text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           محصولات ویژه
         </h1>
-        <button className="bg-[var(--button-primary)] text-[(var(--color-bg-dark)] dark:text-[(var(--color-white)] rounded-[1rem] px-[1.5rem] py-[0.1rem] text-[1rem] hover:bg-[var(--color-pink-secondry)] hover:cursor-pointer ">
+        <button onClick={handleStoreClick} className="bg-[var(--button-primary)] text-[(var(--color-bg-dark)] dark:text-[(var(--color-white)] rounded-[1rem] px-[1.5rem] py-[0.1rem] text-[1rem] hover:bg-[var(--color-pink-secondry)] hover:cursor-pointer ">
           فروشگاه
         </button>
       </div>
