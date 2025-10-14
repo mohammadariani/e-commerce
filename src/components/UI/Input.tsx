@@ -1,4 +1,6 @@
-import { useState, ChangeEvent, InputHTMLAttributes } from "react";
+import { useState } from "react";
+import type { ChangeEvent } from "react";
+import type { InputHTMLAttributes } from "react";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
 interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
