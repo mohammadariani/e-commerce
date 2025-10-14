@@ -131,7 +131,7 @@ export default function UserShopPage() {
             <ProductsPageProductCard
               key={product.id}
               image={product.image}
-              title={product.title}
+              title={product.name}
               brand={product.brand}
               price={product.price}
               description={product.description}
