@@ -1,23 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-
-// Import Swiper styles
-
-// import 'swiper/css';
-// import 'swiper/css/pagination';
-// import 'swiper/css/navigation';
-
 import '../../index.css';
-
-// import required modules
-
-import { Pagination, Navigation } from 'swiper/modules';
 import Spinner from './Spinner';
 import toast from 'react-hot-toast';
 import { getAllProducts } from '../../api/requests/products';
-// import { productData } from '../productData';
+import { Navigation, Pagination } from 'swiper/modules';
+import { Link } from 'react-router-dom';
 
-// import { Link } from 'react-router-dom';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -64,16 +56,13 @@ export default function App() {
         {Array.isArray(products) &&
           products.slice(0, 4).map((p: any) => (
             <SwiperSlide key={p._id || p.id}>
-              <a
-                href={`/product/${p._id || p.id}`}
-                key={p.id}
-              >
+              <Link to={`/product/${p._id || p.id}`}>
                 <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x] bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)]">
                   <div className="bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-lg flex flex-col overflow-hidden p-4">
                     <div className="w-xl bg-[var(--color-gray-lite)] dark:bg-[(var(--color-bg-dark))] flex justify-center items-center">
                       {/* image swiper slider point */}
                       <img
-                        src={p.Image}
+                        src={p.image}
                         alt={p.name}
                         className="max-w-[480px] max-h-[480px] mx-auto overflow-hidden"
                       />
@@ -147,7 +136,7 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-              </a>
+              </Link>
             </SwiperSlide>
           ))}
       </Swiper>

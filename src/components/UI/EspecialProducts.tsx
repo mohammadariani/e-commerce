@@ -41,7 +41,6 @@ const HomePageUserEspecialGrid = () => {
         <h1 className="font-bold text-2xl text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           محصولات ویژه
         </h1>
-        {/* REVIEW من اینجا باید بیام کامپوننت باتن رو با دو تا پراپز ورودی و اکشن بسازم و بهش پاس بدم  */}
         <button className="bg-[var(--button-primary)] text-[(var(--color-bg-dark)] dark:text-[(var(--color-white)] rounded-[1rem] px-[1.5rem] py-[0.1rem] text-[1rem] hover:bg-[var(--color-pink-secondry)] hover:cursor-pointer ">
           فروشگاه
         </button>
