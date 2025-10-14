@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import Button from "../UI/Button";
 import toast from "react-hot-toast"; 
@@ -51,7 +51,7 @@ export default function AdminDropDown() {
           aria-expanded={isOpen}
           >
           {menuItems.map((item) => (
-            <Button
+            <Link
               key={item.id}
               to={item.to}
               onClick={() => {
@@ -64,7 +64,7 @@ export default function AdminDropDown() {
               }`}
             >
               {item.title}
-            </Button>
+            </Link>
           ))}
         </div>
       </div>
