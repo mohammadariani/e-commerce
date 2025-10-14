@@ -3,17 +3,10 @@ import { useEffect, useState } from 'react';
 import { getAllProducts } from '../../api/requests/products';
 import ProductCard from '../UI/ProductCard';
 
-import type { Product } from '../productData';
 import toast from 'react-hot-toast';
 import Spinner from './Spinner';
 
-interface HomePageUserEspecialGridProps {
-  productData: Product[];
-}
-
-const HomePageUserEspecialGrid = ({
-  productData,
-}: HomePageUserEspecialGridProps) => {
+const HomePageUserEspecialGrid = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -71,7 +64,7 @@ const HomePageUserEspecialGrid = ({
 
         {/* ردیف دوم → دو کارت وسط (با ستون‌های خالی دو طرف) */}
         <div></div>
-        {Array.isArray(productData) &&
+        {Array.isArray(products) &&
           products.slice(4, 6).map((product: any) => (
             <ProductCard
               key={product._id || product.id}
