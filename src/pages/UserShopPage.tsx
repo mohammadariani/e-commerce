@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { getAllProductsPagination } from "../api/requests/products";
 import HandlePagePagination from "../components/handlePagePagination";
 export default function UserShopPage() {
-  const [size, setSize] = useState(2);
+  const [size, setSize] = useState(6);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [products, setProducts] = useState([]);

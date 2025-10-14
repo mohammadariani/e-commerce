@@ -8,15 +8,32 @@ type SingleProductInformationProps = {
   id: string; 
 };
 const SingleProductInformation = ({id} : SingleProductInformationProps) => {
-  const [image, setImage] = useState('')
-  console.log("dataaaaa",id)
+  const [image, setImage] = useState('');
+  const [name, setName] = useState('');
+  const [description, setDescreption] = useState('');
+  const [quantity, setQuantity] = useState('');
+  const [rating, setRating] = useState('');
+  const [price, setPrice] = useState('');
+  const [updatedAt, setupdatedAt] = useState('')
+  const [category, setCategory] = useState('');
+  const [countInStock, setCountInStock] = useState('')
+  const [numReviews, setnumReviews] = useState('')
+
   useEffect(()=>{
-    if (!id) return;
+    
     const fetchProduct = async(id:string) =>{
       try{
         const data = await getSingleProducts(id)
-        setImage(data.image)
-        console.log("dataaaaa",data)
+        setImage(data.image);
+        setName(data.name);
+        setDescreption(data.description)
+        setQuantity(data.quantity)
+        setRating(data.rating);
+        setPrice(data.price);
+        setupdatedAt(data.updatedAt)
+        setnumReviews(data.numReviews)
+        setCountInStock(data.countInStock)
+        console.log(data)
       }catch(err){
         console.log("error happend", err)
       }
@@ -25,7 +42,7 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
     fetchProduct(id);
   },[id])
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center  text-white rounded-2xl p-6 md:p-10 gap-10">
+    <div className="flex flex-col md:flex-row justify-between items-center rounded-2xl p-6 md:p-10 gap-10 text-black dark:text-white">
       <div className="w-full md:w-1/2 flex justify-center">
         <div className="bg-white rounded-2xl p-4">
           <img
@@ -39,7 +56,7 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
       <div className="flex flex-col justify-center w-full md:w-1/2 space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl md:text-3xl font-semibold">
-            Apple MacBook Air M2
+            {name}
           </h2>
           <button
             className="pl-5 text-gray-400 hover:text-pink-500 transition cursor-pointer"
@@ -49,26 +66,25 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
           </button>
         </div>
 
-        <p className="text-gray-400 leading-relaxed">
-          مک بوک ایر با تراشه M2 دارای صفحه نمایش 13.6 اینچی رتینا است. تا 18
-          ساعت عمر باتری و طراحی بدون فن.
+        <p className="text-black dark:text-white leading-relaxed ">
+            {description}
         </p>
 
-        <p className="text-4xl font-bold mt-4">۱۰,۰۰۰ تومان</p>
+        <p className="text-4xl font-bold mt-4 text-black dark:text-white">{price} تومان</p>
 
-        <div className="flex items-center justify-between w-1/2 text-gray-300 mt-3 text-sm">
+        <div className="flex items-center justify-between max-w-[560px]  text-black dark:text-white mt-3 text-sm">
           <div className="space-y-2">
             <p className="flex items-center gap-2">
               <FiShoppingCart />
-              <span className="font-semibold">تعداد :</span> ۵۲ عدد
+              <span className="font-semibold">تعداد :</span> {quantity} عدد
             </p>
             <p className="flex items-center gap-2">
               <CiShoppingBasket />
-              <span className="font-semibold">موجودی :</span> ۱۰
+              <span className="font-semibold">موجودی :</span> {countInStock}
             </p>
             <p className="flex items-center gap-2">
               <FaStar />
-              <span className="font-semibold">امتیاز :</span> ۵
+              <span className="font-semibold">امتیاز :</span> {rating}
             </p>
           </div>
 
@@ -78,10 +94,10 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
               <span className="font-semibold">برند :</span> اپل
             </p>
             <p className="flex items-center gap-2">
-              <BsInfoCircle /> زمان بروز رسانی : چند لحظه قبل
+              <BsInfoCircle /> زمان بروز رسانی : {updatedAt}  
             </p>
             <p className="flex items-center gap-2">
-              <FaStar /> نظرات : ۴۵۰۲
+              <FaStar /> نظرات : {numReviews}
             </p>
           </div>
         </div>
