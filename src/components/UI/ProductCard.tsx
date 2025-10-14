@@ -13,20 +13,18 @@ interface ProductCardProps {
 }
 const ProductCard = (props: ProductCardProps) => {
   const {
+    productId,
     productName,
-    productPrice,
     productImg,
     productIsFavorited,
-    productId,
+    productPrice,
   } = props;
-
 
   const storageKey = `favorite-${productId}`;
 
   const [isFavorited, setIsFavorited] = useState(() => {
     const saved = localStorage.getItem(storageKey);
-    const initial = saved === `true`;
-    return saved !== null ? initial : productIsFavorited;
+    return saved !== null ? saved === 'true' : productIsFavorited;
   });
 
   const handleFavoriteToggle = () => {
@@ -35,7 +33,10 @@ const ProductCard = (props: ProductCardProps) => {
     localStorage.setItem(storageKey, newState.toString());
   };
   return (
-    <Link to={`/products/${productId}`} className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out p-4 bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]">
+    <Link
+      to={`/products/${productId}`}
+      className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out p-4 bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
+    >
       <img
         className="w-[90%] h-[90%] mx-auto rounded-lg "
         src={productImg}
