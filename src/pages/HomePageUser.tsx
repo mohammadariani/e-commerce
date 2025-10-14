@@ -41,7 +41,7 @@ const HomePageUser = () => {
     <div className="w-[95%] mb-24 mt-4 mx-auto justify-between ">
       <section className="flex justify-between items-start mb-8">
         <HomePageUserGrid productData={products} />
-        <ProductSlider productData={products} />
+        {/* <ProductSlider productData={products} /> */}
       </section>
       <EspecialProducts productData={products} />
     </div>

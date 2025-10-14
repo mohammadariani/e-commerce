@@ -1,7 +1,11 @@
 // ✍️
+import { useEffect, useState } from 'react';
+import { getAllProducts } from '../../api/requests/products';
 import ProductCard from '../UI/ProductCard';
 
 import type { Product } from '../productData';
+import toast from 'react-hot-toast';
+import Spinner from './Spinner';
 
 interface HomePageUserEspecialGridProps {
   productData: Product[];
@@ -10,6 +14,34 @@ interface HomePageUserEspecialGridProps {
 const HomePageUserEspecialGrid = ({
   productData,
 }: HomePageUserEspecialGridProps) => {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const data = await getAllProducts();
+        console.log(data);
+        setProducts(data);
+      } catch (error) {
+        toast.error('خطا در دریافت محصول از سرور');
+        console.error('products fetch Error', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProducts();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-3 items-center justify-center h-screen text-white">
+        <Spinner />
+        <p className="text-gray-300 mt-2">در حال بارگذاری محصولات...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-16 px-8 mb-16 pb-8 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-xl">
       <div className="flex justify-between gap-x-8">
@@ -25,31 +57,32 @@ const HomePageUserEspecialGrid = ({
       {/* 🟢 Product Grid */}
       <div className="grid grid-cols-4  ">
         {/* ردیف اول (۴ کارت کامل) */}
-        {Array.isArray(productData) &&
-          productData.slice(0, 4).map((product) => (
+        {Array.isArray(products) &&
+          products.slice(0, 4).map((product: any) => (
             <ProductCard
-              key={product.id}
-              productId={product.id}
-              productName={product.productName}
-              productImg={product.sourceImage}
+              key={product._id || product.id}
+              productId={product._id || product.id}
+              productName={product.name}
+              productImg={product.image}
               productPrice={product.price}
-              productIsFavorited={!!product.isFavorited}
+              productIsFavorited={product.isFavorited || false} // مقدار واقعی
             />
           ))}
 
         {/* ردیف دوم → دو کارت وسط (با ستون‌های خالی دو طرف) */}
         <div></div>
         {Array.isArray(productData) &&
-          productData.slice(4, 6).map((product) => (
+          products.slice(4, 6).map((product: any) => (
             <ProductCard
-              key={product.id}
-              productId={product.id}
-              productName={product.productName}
-              productImg={product.sourceImage}
+              key={product._id || product.id}
+              productId={product._id || product.id}
+              productName={product.name}
+              productImg={product.image}
               productPrice={product.price}
-              productIsFavorited={!!product.isFavorited}
+              productIsFavorited={product.isFavorited || false} // مقدار واقعی
             />
           ))}
+
         <div></div>
       </div>
     </div>
