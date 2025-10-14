@@ -35,7 +35,7 @@ export default function UserShopPage() {
     const fetchProducts = async (size: number, page: number) => {
       try {
         const data = await getAllProductsPagination(size, page);
-        console.log(data);
+        // console.log(data);
         setProducts(data.products);
         setFilteredProducts(data.products);
         setTotalPages(data.total);
@@ -54,7 +54,7 @@ export default function UserShopPage() {
       try {
         // console.log(1);
         const data = await getListCategory();
-        console.log(data);
+        // console.log(data);
         setFilterOption(data);
       } catch (err) {
         console.log("have error in filter option ", err);
@@ -74,7 +74,7 @@ export default function UserShopPage() {
           item.category?._id || item.category?.id || item.category;
         return selectedCategories.includes(categoryId);
       });
-      console.log(result);
+      // console.log(result);
     }
     // with price
     if (price) {
@@ -85,8 +85,8 @@ export default function UserShopPage() {
   }, [price, selectedCategories, products]);
 
   return (
-    <div className="min-h-screen flex justify-center gap-2 ">
-      <div className=" bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] h-[650px]  ml-15 mt-4  flex flex-col gap-3  items-center  w-[15%] rounded-xl ">
+    <div className=" h-screen flex justify-center gap-2 ">
+      <div className=" bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] h-[850px]  ml-15 mt-4  flex flex-col gap-3  items-center  w-[15%] rounded-xl ">
         <div className="w-[90%]  flex flex-col gap-2 ">
           <div className=" mt-4 px-2 py-3 rounded-full  bg-[var(--color-white)] dark:bg-[var(--color-black)]">
             <p className="text-center text-black dark:text-[var(--color-whit)]">
@@ -94,7 +94,7 @@ export default function UserShopPage() {
             </p>
           </div>
         </div>
-        <div className="w-full h-[500px] overflow-auto scroll-[--color-gray]  mr-12">
+        <div className="w-[80%] h-[500px] overflow-auto scroll-[--color-gray]  ">
           {filterOption.map((filter) => (
             <FilterUserShop
               filterId={filter._id}
@@ -135,6 +135,7 @@ export default function UserShopPage() {
               brand={product.brand}
               price={product.price}
               description={product.description}
+              categoryId={product.category}
             />
           ))}
         </div>
