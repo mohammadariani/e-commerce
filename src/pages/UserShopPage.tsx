@@ -15,6 +15,21 @@ export default function UserShopPage() {
   const [filterOption, setFilterOption] = useState([]);
   const [price, setPrice] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategories((prev) =>
+      prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category]
+    );
+  };
+
+  const resetFilters = () => {
+    setPrice("");
+    setSelectedCategories([]);
+    setFilteredProducts(products);
+  };
 
   useEffect(() => {
     const fetchProducts = async (size: number, page: number) => {
@@ -37,7 +52,7 @@ export default function UserShopPage() {
   useEffect(() => {
     async function fetchFilterOption() {
       try {
-        console.log(1);
+        // console.log(1);
         const data = await getListCategory();
         console.log(data);
         setFilterOption(data);
@@ -48,14 +63,26 @@ export default function UserShopPage() {
     fetchFilterOption();
   }, []);
 
-  // filter with price
- useEffect(() => {
+  // filter
+  useEffect(() => {
     let result = products;
+    // with category
+    if (selectedCategories.length > 0) {
+      console.log(1);
+      result = result.filter((item) => {
+        const categoryId =
+          item.category?._id || item.category?.id || item.category;
+        return selectedCategories.includes(categoryId);
+      });
+      console.log(result);
+    }
+    // with price
     if (price) {
-      result = result.filter((item) => item.price <= price);
+      const priceValue = Number(price);
+      result = result.filter((item) => item.price <= priceValue);
     }
     setFilteredProducts(result);
-  }, [price, products]);
+  }, [price, selectedCategories, products]);
 
   return (
     <div className="min-h-screen flex justify-center gap-2 ">
@@ -69,7 +96,12 @@ export default function UserShopPage() {
         </div>
         <div className="w-full h-[500px] overflow-auto scrollbar-hide  mr-12">
           {filterOption.map((filter) => (
-            <FilterUserShop filterId={filter.id} brand={filter.name} />
+            <FilterUserShop
+              filterId={filter._id}
+              brand={filter.name}
+              onCategoryChange={handleCategoryChange}
+              isChecked={selectedCategories.includes(filter._id)}
+            />
           ))}
         </div>
         <div className="w-[90%]">
@@ -79,8 +111,15 @@ export default function UserShopPage() {
             </p>
           </div>
           <div className="mx-auto w-full mt-4 flex flex-col gap-9">
-            <Input type="text" placeholder="قیمت را وارد نمایید" onChange={(e)=>setPrice(e.target.value)}/>
-            <button className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] cursor-pointer py-1 px-1.5 rounded-xl hover:bg-gray-400 dark:text-[var(--color-white)] text-[var(--color-black)] border   mr-2 w-[90%] ">
+            <Input
+              type="text"
+              placeholder="قیمت را وارد نمایید"
+              onChange={(e) => setPrice(e.target.value)}
+            />
+            <button
+              onClick={resetFilters}
+              className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] cursor-pointer py-1 px-1.5 rounded-xl hover:bg-gray-400 dark:text-[var(--color-white)] text-[var(--color-black)] border   mr-2 w-[90%] "
+            >
               حذف فیلترها
             </button>
           </div>
