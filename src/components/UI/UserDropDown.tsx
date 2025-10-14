@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import Button from "../UI/Button"; 
+import toast from "react-hot-toast";
+import { logOutUser } from "../../api/requests/logout";
 
 
 export default function UserDropDown() {
@@ -14,6 +16,21 @@ export default function UserDropDown() {
     { id: 2, title: "سفارشات من", to: "/user/orders" },
     { id: 3, title: "خروج از حساب", to: "/login" },
   ];
+
+   const handleDropDownClick = async (item) => {
+    if(item.title === "خروج از حساب"){
+      try{
+        const data = await logOutUser()
+        if(data.status === 200){
+          toast.success("با موفقیت از حساب خود خارج شدید")
+          localStorage.clear()
+        }
+        
+      } catch (err) {
+        toast.error("خروج از حساب با مشکل مواجه شد")
+      }
+    }
+  }
 
   return (
     <div className="flex flex-col justify-center items-center gap-1.5 text-[var(--color-black)] dark:text-[var(--color-white)] relative">
@@ -36,6 +53,9 @@ export default function UserDropDown() {
             <Button
               key={item.id}
               to={item.to}
+              onClick={() => {
+                handleDropDownClick(item)
+                setIsOpen(false)}}
               className={`block text-right px-3 py-1.5 text-sm rounded-lg text-[var(--color-white)] transition-colors w-full ${
                 location.pathname === item.to
                   ? "hover:bg-pink-400 hover:text-pink-900"
