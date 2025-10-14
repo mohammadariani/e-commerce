@@ -1,12 +1,12 @@
 import HomePageUserGrid from '../components/UI/HomePageUserGrid';
 // import { productData } from '../components/productData';
-// import ProductSlider from '../components/UI/ProductSlider';
-// import EspecialProducts from '../components/UI/EspecialProducts';
+import EspecialProducts from '../components/UI/EspecialProducts';
 
-import { getAllProducts } from '../api/requests/products';
 import Spinner from '../components/UI/Spinner';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import ProductSlider from '../components/UI/ProductSlider';
+import { getAllProducts } from '../api/requests/products';
 
 const HomePageUser = () => {
   const [products, setProducts] = useState([]);
@@ -41,9 +41,9 @@ const HomePageUser = () => {
     <div className="w-[95%] mb-24 mt-4 mx-auto justify-between ">
       <section className="flex justify-between items-start mb-8">
         <HomePageUserGrid productData={products} />
-        {/* <ProductSlider productData={products} /> */}
+        <ProductSlider productData={products} />
       </section>
-      {/* <EspecialProducts productData={products} /> */}
+      <EspecialProducts productData={products} />
     </div>
   );
 };
