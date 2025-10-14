@@ -1,14 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { CartContext } from "./cartContext";
 
-const CartProvider = ({ children }) => {
+
+interface CartProviderProps {
+  children: ReactNode;
+}
+
+const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
     setCart((prev) => [...prev, product]);
   };
 
-  const removeFromCart = (id) => {
+  const removeFromCart = (id : string | number) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
   };
 
