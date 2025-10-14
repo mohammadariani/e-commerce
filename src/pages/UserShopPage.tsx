@@ -94,7 +94,7 @@ export default function UserShopPage() {
             </p>
           </div>
         </div>
-        <div className="w-full h-[500px] overflow-auto scrollbar-hide  mr-12">
+        <div className="w-full h-[500px] overflow-auto scroll-[--color-gray]  mr-12">
           {filterOption.map((filter) => (
             <FilterUserShop
               filterId={filter._id}
