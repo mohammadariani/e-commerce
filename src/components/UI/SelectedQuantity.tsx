@@ -5,7 +5,6 @@ function ProductQuantitySelector() {
   const maxQuantity = 5;
   const quantityOptions = Array.from({ length: maxQuantity }, (_, i) => i + 1);
 
-  // REVIEW این چرا استفاده نشده
   const handleQuantityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newQuantity = Number(e.target.value);
     setQuantity(newQuantity);
