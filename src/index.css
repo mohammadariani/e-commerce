@@ -15,6 +15,9 @@
     --button-primary: #db2777;
     --color-gray-lite: #eeeff1;
     --color-darkGray-bgCard: #303233;
+    --color-sending-button: #00b8d9;
+    --color-success-button: #22c55e;
+    --color-notSent-button: #b71d18;
   }
 }
 @font-face {
