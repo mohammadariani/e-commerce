@@ -1,11 +1,13 @@
 import { productData } from './productData';
 import ProductCard from './UI/ProductCard';
 
-interface SingleProductsrelatedProps {
+
+interface SingleProductsRelatedProps {
   currentProductId: number;
 }
 
-const SingleProductsrelated = ({ currentProductId }) => {
+const SingleProductsRelated = ({ currentProductId }: SingleProductsRelatedProps) => {
+
   return (
     <div className="">
       <div className="mx-auto bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] ">
@@ -30,4 +32,4 @@ const SingleProductsrelated = ({ currentProductId }) => {
   );
 };
 
-export default SingleProductsrelated;
+export default SingleProductsRelated;

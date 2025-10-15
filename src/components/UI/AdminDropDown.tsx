@@ -25,14 +25,20 @@ export default function AdminDropDown() {
         transition-all duration-500 ease-in-out origin-bottom
         ${isOpen ? "opacity-100 translate-y-0 scale-y-100" : "opacity-0 -translate-y-3 scale-y-0"} `}
       >
-        <div className="flex flex-col space-y-1">
+        <div className="flex flex-col space-y-1"
+        onMouseEnter={() => setIsOpen(true)}
+          onMouseLeave={() => setIsOpen(false)}
+          onFocus={() => setIsOpen(true)}
+          onBlur={() => setIsOpen(false)}
+          aria-expanded={isOpen}
+          >
           {menuItems.map((item) => (
             <Button
               key={item.id}
               to={item.to}
               className={`block text-right px-3 py-1.5 text-sm rounded-lg transition-colors w-full ${
                 location.pathname === item.to
-                  ? "bg-pink-900 text-pink-300"
+                  ? "bg-pink-300 text-pink-900"
                   : "hover:bg-gray-800"
               }`}
             >
@@ -45,7 +51,11 @@ export default function AdminDropDown() {
       {/* Dropdown Toggle */}
       <div
         className="flex items-center justify-between cursor-pointer select-none"
-        onClick={() => setIsOpen(!isOpen)}
+        onMouseEnter={() => setIsOpen(true)}
+          onMouseLeave={() => setIsOpen(false)}
+          onFocus={() => setIsOpen(true)}
+          onBlur={() => setIsOpen(false)}
+          aria-expanded={isOpen}
       >
         <span className="flex items-center justify-center gap-1 text-sm font-medium">
           ادمین

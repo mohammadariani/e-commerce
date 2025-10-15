@@ -27,9 +27,7 @@ const AdminDashboard = () => {
         ))}
       </div>
       <div className="  max-w-[1584px] w-full ">
-        <h2 className="mb-4 text-xl font-bold">نمودار فروش</h2>
         <REchartAdminDashbord />
-        <h3 className="text-center text-xl">تاریخ</h3>
       </div>
     </div>
   );

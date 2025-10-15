@@ -10,7 +10,7 @@ function MainLayout() {
       <div className="dark:bg-[var(--color-black)]">
         <Navbar />
       </div>
-      <div className=" w-full h-screen  bg-[#EEEFF1] dark:bg-[var(--color-bg-dark)] dark:text-white">
+      <div className=" w-full min-h-screen  bg-[#EEEFF1] dark:bg-[var(--color-bg-dark)] dark:text-white">
         {<Outlet />}
       </div>
     </div>

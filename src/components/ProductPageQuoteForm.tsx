@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Button from './UI/Button';
 import SingleProductsAddComment from './SingleProductsAddComment';
 import SingleProductsshowComments from './SingleProductsshowComments';
-import SingleProductsrelated from './SingleProductsRelated';
+import SingleProductsRelated from './SingleProductsRelated';
 
 const categories = [
   { key: 'comment', label: 'ثبت نظر', Component: SingleProductsAddComment },
@@ -11,7 +11,7 @@ const categories = [
     label: 'مشاهده نظرات',
     Component: SingleProductsshowComments,
   },
-  { key: 'related', label: 'محصولات مرتبط', Component: SingleProductsrelated },
+  { key: 'related', label: 'محصولات مرتبط', Component: SingleProductsRelated },
 ];
 
 function ProductPageQuoteForm() {

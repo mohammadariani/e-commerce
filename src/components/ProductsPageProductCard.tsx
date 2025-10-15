@@ -27,7 +27,7 @@ const ProductsPageProductCard = ({
       className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit"
     >
       <div className="relative">
-        <img src={image} alt={title} className="w-full h-37 object-cover" />
+        <img src={image} alt={title} className="w-full h-[200px] object-cover" />
         <span className="absolute bottom-2 right-2 bg-[var(--color-pink-secondry)] text-white text-xs px-2 py-1 rounded-full">
           {brand}
         </span>
@@ -36,7 +36,7 @@ const ProductsPageProductCard = ({
         </button>
       </div>
 
-      <div className="bg-[#2C2F39] text-white p-3 flex flex-col justify-between min-h-[150px]">
+      <div className="dark:bg-[#2C2F39] dark:text-white p-3 bg-[var(--color-gray-card)] text-black flex flex-col justify-between min-h-[150px]">
         <div>
           <div className="flex flex-row-reverse justify-between">
             <p className="text-[var(--color-pink-secondry)] text-sm font-semibold mb-1">
@@ -44,7 +44,7 @@ const ProductsPageProductCard = ({
             </p>
             <h3 className="text-lg font-semibold mb-1">{title}</h3>
           </div>
-          <p className="text-gray-300 text-sm line-clamp-2 leading-6">
+          <p className="dark:text-gray-300 text-sm line-clamp-2 leading-6">
             {description}
           </p>
         </div>
