@@ -1,7 +1,13 @@
-import { Controller, useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
-import Input from '../components/UI/Input';
-import Button from '../components/UI/Button';
+import { useEffect } from "react";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
+import toast from "react-hot-toast";
+import Input from "../components/UI/Input";
+import Button from "../components/UI/Button";
+import {
+  getUserProfile,
+  updateUserProfile,
+  type UpdateUserProfileData,
+} from "../api/requests/userProfile";
 
 type ProfileFormData = {
   name: string;
@@ -19,30 +25,68 @@ const UserProfile = () => {
     watch,
   } = useForm<ProfileFormData>({
     defaultValues: {
-      name: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
-  const password = watch('password');
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const profile = await getUserProfile();
+        reset({
+          name: profile.name || "",
+          email: profile.email || "",
+          password: "",
+          confirmPassword: "",
+        });
+      } catch (error) {
+        toast.error("خطا در بارگذاری پروفایل ⚠️");
+        console.error(error);
+      }
+    };
+
+    fetchUser();
+  }, [reset]);
+
+  const password = watch("password");
 
   const onSubmit = async (data: ProfileFormData) => {
+    if (data.password !== data.confirmPassword) {
+      toast.error("رمز عبور و تکرار آن مطابقت ندارند ❌");
+      return;
+    }
+
+    const updateData: UpdateUserProfileData = {
+      name: data.name,
+      email: data.email,
+    };
+    if (data.password) updateData.password = data.password;
+
     try {
-      toast.success(`خوش آمدید ${data.name} 🙂`);
-      console.log('✅ فرم ارسال شد:', data);
-      reset();
-    } catch (err) {
-      toast.error('❌ خطا در ارسال :( لطفاً مجدداً تلاش کنید');
+      const updatedUser = await updateUserProfile(updateData);
+      toast.success(`اطلاعات شما با موفقیت به‌روزرسانی شد ✅`);
+      console.log("Updated user:", updatedUser);
+      reset({
+        name: updatedUser.name,
+        email: updatedUser.email,
+        password: "",
+        confirmPassword: "",
+      });
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      toast.error("❌ خطا در ارسال :( لطفاً مجدداً تلاش کنید");
     }
   };
 
-  const onInvalid = (formErrors: any) => {
-    Object.entries(formErrors).forEach(([_, err]) => {
-      const msg = (err as any)?.message ?? 'فیلد نامعتبر';
-      toast.error(msg);
-    });
+  const onInvalid = (formErrors: FieldErrors<ProfileFormData>) => {
+    if (formErrors.name?.message) toast.error(formErrors.name.message);
+    if (formErrors.email?.message) toast.error(formErrors.email.message);
+    if (formErrors.password?.message) toast.error(formErrors.password.message);
+    if (formErrors.confirmPassword?.message)
+      toast.error(formErrors.confirmPassword.message);
   };
 
   return (
@@ -58,8 +102,8 @@ const UserProfile = () => {
           name="name"
           control={control}
           rules={{
-            required: 'نام الزامی است',
-            minLength: { value: 3, message: 'نام باید حداقل ۳ کاراکتر باشد' },
+            required: "نام الزامی است",
+            minLength: { value: 3, message: "نام باید حداقل ۳ کاراکتر باشد" },
           }}
           render={({ field }) => (
             <Input
@@ -77,10 +121,10 @@ const UserProfile = () => {
           name="email"
           control={control}
           rules={{
-            required: 'ایمیل الزامی است',
+            required: "ایمیل الزامی است",
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: 'فرمت ایمیل صحیح نیست',
+              message: "فرمت ایمیل صحیح نیست",
             },
           }}
           render={({ field }) => (
@@ -98,10 +142,10 @@ const UserProfile = () => {
           name="password"
           control={control}
           rules={{
-            required: 'رمز عبور الزامی است',
+            required: "رمز عبور الزامی است",
             minLength: {
               value: 6,
-              message: 'رمز عبور باید حداقل ۶ کاراکتر باشد',
+              message: "رمز عبور باید حداقل ۶ کاراکتر باشد",
             },
           }}
           render={({ field }) => (
@@ -119,9 +163,9 @@ const UserProfile = () => {
           name="confirmPassword"
           control={control}
           rules={{
-            required: 'تکرار رمز عبور الزامی است',
+            required: "تکرار رمز عبور الزامی است",
             validate: (value) =>
-              value === password || 'رمز عبور و تکرار آن مطابقت ندارند',
+              value === password || "رمز عبور و تکرار آن مطابقت ندارند",
           }}
           render={({ field }) => (
             <Input
@@ -145,7 +189,7 @@ const UserProfile = () => {
             disabled={isSubmitting}
             className="text-white bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-[8px] px-[12px] h-[48px] rounded-full mt-2"
           >
-            {isSubmitting ? 'در حال ارسال...' : 'به‌روزرسانی'}
+            {isSubmitting ? "در حال ارسال..." : "به‌روزرسانی"}
           </Button>
         </div>
       </form>
