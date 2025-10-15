@@ -1,21 +1,26 @@
 import { useState } from "react";
 import TextArea from "./UI/TextArea";
-import React, { createContext, useContext } from "react";
-import { IdContext } from '../pages/ProductPage';
-import { Controller, useForm } from 'react-hook-form';
+import addProductReview from "../api/requests/addComment";
+import { Controller, useForm } from "react-hook-form";
 
-export default function SingleProductsAddComment() {
-  
+export default function SingleProductsAddComment({ currentProductId }) {
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm();
+  const id = currentProductId;
 
-
-  const { register , handleSubmit, formState: { errors }} = useForm();
-  const id = useContext(IdContext)
   const onSubmit = (data) => {
-    console.log({ data });
-    console.log(id)
-    alert(JSON.stringify(data));
-  };  
-
+    console.log(data);
+    addProductReview(id, {
+      rating: data.rating,
+      comment: data.comment,
+    });
+    console.log(id);
+    alert(id);
+  };
 
   return (
     <form
@@ -37,15 +42,22 @@ export default function SingleProductsAddComment() {
         </select>
       </div>
 
-      <TextArea
-      {...register("comment", { required: "لطفا نظر خود را وارد کنید" })}
-        label="نظر"
-        placeholder="نظر خود را وارد نمایید"
+      <Controller
+        name="comment"
+        control={control}
+        rules={{ required: "لطفا نظر خود را وارد کنید" }}
+        render={({ field }) => (
+          <TextArea
+            label="نظر"
+            placeholder="نظر خود را وارد نمایید"
+            value={field.value}
+            onChange={field.onChange}
+          />
+        )}
       />
 
       <button
         type="submit"
-
         className="bg-pink-600 hover:bg-pink-700 text-white rounded-md py-2 px-4 mt-2 transition-all"
       >
         ثبت نظر

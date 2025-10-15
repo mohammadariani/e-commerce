@@ -3,44 +3,42 @@ import { FaStar, FaRegHeart } from "react-icons/fa";
 import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
 import { FiShoppingCart } from "react-icons/fi";
 import { CiShoppingBasket } from "react-icons/ci";
-import { getSingleProducts } from "../api/requests/singleProduct" ;
+import getSingleProducts from "../api/requests/singleProduct";
 type SingleProductInformationProps = {
-  id: string; 
+  id: string;
 };
-const SingleProductInformation = ({id} : SingleProductInformationProps) => {
-  const [image, setImage] = useState('');
-  const [name, setName] = useState('');
-  const [description, setDescreption] = useState('');
-  const [quantity, setQuantity] = useState('');
-  const [rating, setRating] = useState('');
-  const [price, setPrice] = useState('');
-  const [updatedAt, setupdatedAt] = useState('')
-  const [category, setCategory] = useState('');
-  const [countInStock, setCountInStock] = useState('')
-  const [numReviews, setnumReviews] = useState('')
+const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
+  const [image, setImage] = useState("");
+  const [name, setName] = useState("");
+  const [description, setDescreption] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [rating, setRating] = useState("");
+  const [price, setPrice] = useState("");
+  const [updatedAt, setupdatedAt] = useState("");
+  const [category, setCategory] = useState("");
+  const [countInStock, setCountInStock] = useState("");
+  const [numReviews, setnumReviews] = useState("");
 
-  useEffect(()=>{
-    
-    const fetchProduct = async(id:string) =>{
-      try{
-        const data = await getSingleProducts(id)
+  useEffect(() => {
+    const fetchProduct = async (id: string) => {
+      try {
+        const data = await getSingleProducts(id);
         setImage(data.image);
         setName(data.name);
-        setDescreption(data.description)
-        setQuantity(data.quantity)
+        setDescreption(data.description);
+        setQuantity(data.quantity);
         setRating(data.rating);
         setPrice(data.price);
-        setupdatedAt(data.updatedAt)
-        setnumReviews(data.numReviews)
-        setCountInStock(data.countInStock)
-        console.log(data)
-      }catch(err){
-        console.log("error happend", err)
+        setupdatedAt(data.updatedAt);
+        setnumReviews(data.numReviews);
+        setCountInStock(data.countInStock);
+        console.log(data);
+      } catch (err) {
+        console.log("error happend", err);
       }
-      
-    }
+    };
     fetchProduct(id);
-  },[id])
+  }, [id]);
   return (
     <div className="flex flex-col md:flex-row justify-between items-center rounded-2xl p-6 md:p-10 gap-10 text-black dark:text-white">
       <div className="w-full md:w-1/2 flex justify-center">
@@ -55,9 +53,7 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
 
       <div className="flex flex-col justify-center w-full md:w-1/2 space-y-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl md:text-3xl font-semibold">
-            {name}
-          </h2>
+          <h2 className="text-2xl md:text-3xl font-semibold">{name}</h2>
           <button
             className="pl-5 text-gray-400 hover:text-pink-500 transition cursor-pointer"
             title="Add to favorites"
@@ -67,10 +63,12 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
         </div>
 
         <p className="text-black dark:text-white leading-relaxed ">
-            {description}
+          {description}
         </p>
 
-        <p className="text-4xl font-bold mt-4 text-black dark:text-white">{price} تومان</p>
+        <p className="text-4xl font-bold mt-4 text-black dark:text-white">
+          {price} تومان
+        </p>
 
         <div className="flex items-center justify-between max-w-[560px]  text-black dark:text-white mt-3 text-sm">
           <div className="space-y-2">
@@ -94,7 +92,7 @@ const SingleProductInformation = ({id} : SingleProductInformationProps) => {
               <span className="font-semibold">برند :</span> اپل
             </p>
             <p className="flex items-center gap-2">
-              <BsInfoCircle /> زمان بروز رسانی : {updatedAt}  
+              <BsInfoCircle /> زمان بروز رسانی : {updatedAt}
             </p>
             <p className="flex items-center gap-2">
               <FaStar /> نظرات : {numReviews}

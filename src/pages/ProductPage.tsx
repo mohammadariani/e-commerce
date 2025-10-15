@@ -1,21 +1,15 @@
-import SingleProductInformation from '../components/SingleProductInformation';
+import SingleProductInformation from "../components/SingleProductInformation";
 import { useParams } from "react-router-dom";
-import ProductPageQuoteForm from '../components/ProductPageQuoteForm';
-import React, { createContext, useContext } from "react";
-
-export const IdContext = createContext();
+import ProductPageQuoteForm from "../components/ProductPageQuoteForm";
 
 const ProductPage = () => {
-  const { id } = useParams<{id : string}>();
-  
+  const { id } = useParams<{ id: string }>();
+
   return (
-    <IdContext.Provider value={id} >
-      <div>
-        <SingleProductInformation id={id} />
-        <ProductPageQuoteForm />
-      </div>
-    </IdContext.Provider>
-   
+    <div>
+      <SingleProductInformation id={id} />
+      <ProductPageQuoteForm id={id} />
+    </div>
   );
 };
 
