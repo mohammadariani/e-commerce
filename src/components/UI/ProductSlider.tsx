@@ -13,7 +13,6 @@ import 'swiper/css/pagination';
 
 export default function App() {
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -24,21 +23,11 @@ export default function App() {
       } catch (error) {
         toast.error('خطا در دریافت محصول از سرور');
         console.error('products fetch Error', error);
-      } finally {
-        setLoading(false);
-      }
+      } 
     };
     fetchProducts();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex flex-col gap-3 items-center justify-center h-screen text-white">
-        <Spinner />
-        <p className="text-gray-300 mt-2">در حال بارگذاری محصولات...</p>
-      </div>
-    );
-  }
 
   return (
     <>

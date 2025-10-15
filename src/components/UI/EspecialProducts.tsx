@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import Spinner from './Spinner';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import UserShopPage from '../../pages/UserShopPage';
+import Button from './Button';
 
 const HomePageUserEspecialGrid = () => {
   const [products, setProducts] = useState([]);
@@ -52,18 +53,16 @@ const HomePageUserEspecialGrid = () => {
         <h1 className="font-bold text-2xl text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           محصولات ویژه
         </h1>
-        {/* FIXME  */}
-        <button
+        <Button
+          to='/products'
           onClick={handleStoreClick}
           className="bg-[var(--button-primary)] text-[var(--color-bg-dark)] text-[var(--color-white) dark:text-[var(--color-white)] rounded-[1rem] px-[1.5rem] py-[0.5rem] text-[1rem] hover:bg-[var(--color-pink-secondry)] cursor-pointer"
         >
           فروشگاه
-        </button>
+        </Button>
       </div>
 
-      {/* 🟢 Product Grid */}
-      <div className="grid grid-cols-4  ">
-        {/* ردیف اول (۴ کارت کامل) */}
+      <div className="grid grid-cols-4 gap-y-6 ">
         {Array.isArray(products) &&
           products.slice(0, 4).map((product: any) => (
             <ProductCard
@@ -72,11 +71,10 @@ const HomePageUserEspecialGrid = () => {
               productName={product.name}
               productImg={product.image}
               productPrice={product.price}
-              productIsFavorited={product.isFavorited || false} // مقدار واقعی
+              productIsFavorited={product.isFavorited || false} 
             />
           ))}
 
-        {/* ردیف دوم → دو کارت وسط (با ستون‌های خالی دو طرف) */}
         <div></div>
         {Array.isArray(products) &&
           products.slice(4, 6).map((product: any) => (
@@ -86,7 +84,7 @@ const HomePageUserEspecialGrid = () => {
               productName={product.name}
               productImg={product.image}
               productPrice={product.price}
-              productIsFavorited={product.isFavorited || false} // مقدار واقعی
+              productIsFavorited={product.isFavorited || false}
             />
           ))}
 

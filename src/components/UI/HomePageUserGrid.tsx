@@ -9,7 +9,7 @@ const HomePageUserGrid = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await api.get('/products/allproducts'); // بدون ./
+        const res = await api.get('/products/allproducts');
         if (Array.isArray(res.data)) {
           setProducts(res.data);
         } else {
@@ -24,7 +24,7 @@ const HomePageUserGrid = () => {
   }, []);
 
   return (
-    <div className="grid grid-cols-2 px-8 gap-x-8 pt-0  w-[45%] ">
+    <div className="grid grid-cols-2 px-8 gap-x-8 gap-y-8 pt-0  w-[45%] ">
       {products.slice(0, 4).map((product) => (
         <ProductCard
           key={product._id || product.id}

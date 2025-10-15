@@ -44,10 +44,10 @@ const ProductCard = (props: ProductCardProps) => {
         alt={'photos of ' + productName}
       />
       <div className="flex justify-between items-center ">
-        <h3 className="text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
+        <h3 className="text-[var(--color-bg-dark)] dark:text-[var(--color-white)] truncate max-w-[190px]">
           {productName}{' '}
         </h3>
-        <p className="bg-[var(--color-pink-secondry)] rounded-xl text-[var(--color-bg-dark] dark:text-[(var(--color-white)] text-center py-1 px-2 my-1 text-[0.5rem]  ">
+        <p className="bg-[var(--color-pink-secondry)] rounded-xl text-[var(--color-bg-dark] dark:text-[(var(--color-white)] text-center py-1 px-2 my-1   ">
           {productPrice.toLocaleString()} تومان
         </p>
       </div>
