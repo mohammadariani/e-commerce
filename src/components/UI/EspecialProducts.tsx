@@ -5,6 +5,8 @@ import ProductCard from '../UI/ProductCard';
 
 import toast from 'react-hot-toast';
 import Spinner from './Spinner';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import UserShopPage from '../../pages/UserShopPage';
 
 const HomePageUserEspecialGrid = () => {
   const [products, setProducts] = useState([]);
@@ -35,16 +37,26 @@ const HomePageUserEspecialGrid = () => {
     );
   }
 
-  const handleStoreClick=(e)=>{
-
-  }
+  const handleStoreClick = () => {
+    <Routes>
+      <Route
+        path="products"
+        element={<UserShopPage />}
+      />
+      ;
+    </Routes>;
+  };
   return (
     <div className="mt-16 px-8 mb-16 pb-8 bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-xl">
       <div className="flex justify-between gap-x-8">
         <h1 className="font-bold text-2xl text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
           محصولات ویژه
         </h1>
-        <button onClick={handleStoreClick} className="bg-[var(--button-primary)] text-[(var(--color-bg-dark)] dark:text-[(var(--color-white)] rounded-[1rem] px-[1.5rem] py-[0.1rem] text-[1rem] hover:bg-[var(--color-pink-secondry)] hover:cursor-pointer ">
+        {/* FIXME  */}
+        <button
+          onClick={handleStoreClick}
+          className="bg-[var(--button-primary)] text-[var(--color-bg-dark)] text-[var(--color-white) dark:text-[var(--color-white)] rounded-[1rem] px-[1.5rem] py-[0.5rem] text-[1rem] hover:bg-[var(--color-pink-secondry)] cursor-pointer"
+        >
           فروشگاه
         </button>
       </div>

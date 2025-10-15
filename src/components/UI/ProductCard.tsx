@@ -35,10 +35,11 @@ const ProductCard = (props: ProductCardProps) => {
   return (
     <Link
       to={`/products/${productId}`}
-      className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out p-4 bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
+      className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-3xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out  bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
     >
+      {/* DONE size of image  */}
       <img
-        className="w-[350px] h-[296px] mx-auto rounded-lg "
+        className="w-full  h-[296px] mx-auto dark:bg-[var(--color-darkGray-bgCard)] object-contain rounded-xl "
         src={productImg}
         alt={'photos of ' + productName}
       />
@@ -51,11 +52,16 @@ const ProductCard = (props: ProductCardProps) => {
         </p>
       </div>
       <p>
-        <button onClick={handleFavoriteToggle}>
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            handleFavoriteToggle();
+          }}
+        >
           {isFavorited ? (
-            <FaHeart className=" absolute right-9 top-7 fill-[var(--color-pink-secondry)] cursor-pointer hover:fill-[var(--button-primary)] hover:scale-105 transition-all duration-200 ease-in-out" />
+            <FaHeart className=" absolute right-8 top-5 fill-[var(--color-pink-secondry)] cursor-pointer hover:fill-[var(--button-primary)] scale-125 hover:scale-105 transition-all duration-200 ease-in-out" />
           ) : (
-            <FaHeart className="absolute right-9 top-7  fill-[var(--color-gray)] cursor-pointer hover:fill-[var(--button-primary)] hover:scale-105 transition-all duration-200 ease-in-out" />
+            <FaHeart className="absolute right-8 top-5  fill-[var(--color-gray)] cursor-pointer hover:fill-[var(--button-primary)] scale-125  hover:scale-105 transition-all duration-200 ease-in-out" />
           )}
         </button>
       </p>
