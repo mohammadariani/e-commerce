@@ -1,200 +1,132 @@
-import { useEffect } from "react";
-import { Controller, useForm, type FieldErrors } from "react-hook-form";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
-import Button from "../components/UI/Button";
-import {
-  getUserProfile,
-  updateUserProfile,
-  type UpdateUserProfileData,
-} from "../api/requests/userProfile";
+import { getUserProfile, updateUserProfile } from "../api/requests/userProfile";
 
-type ProfileFormData = {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
-
-const UserProfile = () => {
-  const {
-    control,
-    handleSubmit,
-    formState: { isSubmitting },
-    reset,
-    watch,
-  } = useForm<ProfileFormData>({
-    defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-    },
+export default function UserProfileUpdate() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
+  
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   useEffect(() => {
-    const fetchUser = async () => {
+    const fetchUserProfile = async () => {
       try {
-        const profile = await getUserProfile();
-        reset({
-          name: profile.name || "",
-          email: profile.email || "",
+        const userProfile = await getUserProfile();
+
+        setFormData({
+          name: userProfile.username || "",
+          email: userProfile.email || "",
           password: "",
           confirmPassword: "",
         });
       } catch (error) {
+        console.error("Error fetching profile:", error);
         toast.error("خطا در بارگذاری پروفایل ⚠️");
-        console.error(error);
       }
     };
 
-    fetchUser();
-  }, [reset]);
+    fetchUserProfile();
+  }, []);
 
-  const password = watch("password");
 
-  const onSubmit = async (data: ProfileFormData) => {
-    if (data.password !== data.confirmPassword) {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
       toast.error("رمز عبور و تکرار آن مطابقت ندارند ❌");
       return;
     }
 
-    const updateData: UpdateUserProfileData = {
-      name: data.name,
-      email: data.email,
-    };
-    if (data.password) updateData.password = data.password;
-
     try {
-      const updatedUser = await updateUserProfile(updateData);
-      toast.success(`اطلاعات شما با موفقیت به‌روزرسانی شد ✅`);
-      console.log("Updated user:", updatedUser);
-      reset({
-        name: updatedUser.name,
-        email: updatedUser.email,
-        password: "",
-        confirmPassword: "",
+      const updatedUser = await updateUserProfile({
+        username: formData.name,
+        email: formData.email,
+        password: formData.password,
       });
+
+      toast.success("پروفایل با موفقیت بروز شد ✅");
+      console.log("Updated user:", updatedUser);
+
+
     } catch (error) {
       console.error("Error updating profile:", error);
-      toast.error("❌ خطا در ارسال :( لطفاً مجدداً تلاش کنید");
+      toast.error("خطا در بروز رسانی پروفایل ⚠️");
     }
   };
 
-  const onInvalid = (formErrors: FieldErrors<ProfileFormData>) => {
-    if (formErrors.name?.message) toast.error(formErrors.name.message);
-    if (formErrors.email?.message) toast.error(formErrors.email.message);
-    if (formErrors.password?.message) toast.error(formErrors.password.message);
-    if (formErrors.confirmPassword?.message)
-      toast.error(formErrors.confirmPassword.message);
-  };
-
   return (
-    <div className="min-h-screen flex flex-col text-black dark:text-white  items-center mt-12 p-4">
+    <div className="min-h-screen flex flex-col mt-12 items-center p-4">
       <form
-        onSubmit={handleSubmit(onSubmit, onInvalid)}
-        className="w-full max-w-lg   gap-4"
+        onSubmit={handleSubmit}
+        className="w-full max-w-md text-right"
       >
-        <h2 className="text-xl font-semibold mb-4">به‌روزرسانی پروفایل</h2>
+        <h2 className="text-xl font-semibold text-white mb-6 text-center">
+          بروز‌رسانی پروفایل
+        </h2>
 
-        {/* نام */}
-        <Controller
+        <Input
+          label="نام"
           name="name"
-          control={control}
-          rules={{
-            required: "نام الزامی است",
-            minLength: { value: 3, message: "نام باید حداقل ۳ کاراکتر باشد" },
-          }}
-          render={({ field }) => (
-            <Input
-              {...field}
-              type="text"
-              label="نام"
-              placeholder="نام"
-              className=""
-            />
-          )}
+          value={formData.name}
+          onChange={handleChange}
+          placeholder="نام خود را وارد نمایید"
+          className="bg-transparent border-gray-700 focus:ring-pink-500"
         />
 
-        {/* ایمیل  :name@example.com*/}
-        <Controller
+        <Input
+          label="ایمیل"
           name="email"
-          control={control}
-          rules={{
-            required: "ایمیل الزامی است",
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "فرمت ایمیل صحیح نیست",
-            },
-          }}
-          render={({ field }) => (
-            <Input
-              type="email"
-              label="ایمیل"
-              placeholder="ایمیل خود را وارد نمایید"
-              {...field}
-            />
-          )}
+          type="email"
+          value={formData.email}
+          onChange={handleChange}
+          placeholder="ایمیل خود را وارد نمایید"
+          className="bg-transparent border-gray-700 focus:ring-pink-500"
         />
 
-        {/* رمز عبور */}
-        <Controller
+        <Input
+          label="رمزعبور"
           name="password"
-          control={control}
-          rules={{
-            required: "رمز عبور الزامی است",
-            minLength: {
-              value: 6,
-              message: "رمز عبور باید حداقل ۶ کاراکتر باشد",
-            },
-          }}
-          render={({ field }) => (
-            <Input
-              type="password"
-              label="رمز عبور"
-              placeholder="رمز عبور خود را وارد نمایید"
-              {...field}
-            />
-          )}
+          type="password"
+          value={formData.password}
+          onChange={handleChange}
+          placeholder="رمزعبور خود را وارد نمایید"
+          className="bg-transparent border-gray-700 focus:ring-pink-500"
         />
 
-        {/* تکرار رمز عبور */}
-        <Controller
+        <Input
+          label="تکرار رمزعبور"
           name="confirmPassword"
-          control={control}
-          rules={{
-            required: "تکرار رمز عبور الزامی است",
-            validate: (value) =>
-              value === password || "رمز عبور و تکرار آن مطابقت ندارند",
-          }}
-          render={({ field }) => (
-            <Input
-              type="password"
-              label="تکرار رمز عبور"
-              placeholder="تکرار رمز عبور خود را وارد نمایید"
-              {...field}
-            />
-          )}
+          type="password"
+          value={formData.confirmPassword}
+          onChange={handleChange}
+          placeholder="تکرار رمزعبور خود را وارد نمایید"
+          className="bg-transparent border-gray-700 focus:ring-pink-500"
         />
 
-        <div className="flex justify-between items-center">
-          <Button
+        <div className="flex justify-between items-center mt-6">
+          <button
             type="button"
-            className="text-white bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-[8px] px-[12px] h-[48px] rounded-full mt-2"
+            className="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-md text-sm"
           >
             سفارشات من
-          </Button>
-          <Button
+          </button>
+
+          <button
             type="submit"
-            disabled={isSubmitting}
-            className="text-white bg-[var(--color-pink-secondry)] dark:bg-[#DB2777] py-[8px] px-[12px] h-[48px] rounded-full mt-2"
+            className="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-md text-sm"
           >
-            {isSubmitting ? "در حال ارسال..." : "به‌روزرسانی"}
-          </Button>
+            بروز‌رسانی
+          </button>
         </div>
       </form>
     </div>
   );
-};
-
-export default UserProfile;
+}

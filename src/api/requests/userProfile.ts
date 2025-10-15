@@ -2,12 +2,12 @@ import api from "../axios";
 
 export interface UserProfile {
   id: string;
-  name: string;
+  username: string;
   email: string;
 }
 
 export interface UpdateUserProfileData {
-  name?: string;
+  username?: string;
   email?: string;
   password?: string;
 }
@@ -18,7 +18,7 @@ export const getUserProfile = async (): Promise<UserProfile> => {
 
   return {
     id: data.id,
-    name: data.username || data.name || "", // 👈 این خط مشکل را حل می‌کند
+    username: data.username || data.name || "", // 👈 این خط مشکل را حل می‌کند
     email: data.email,
   };
 };
@@ -31,7 +31,7 @@ export const updateUserProfile = async (
 
   return {
     id: data.id,
-    name: data.username || data.name || "",
+    username: data.username || data.name || "",
     email: data.email,
   };
 };

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
-import Button from "../UI/Button";
 import toast from "react-hot-toast"; 
 import { logOutUser } from "../../api/requests/logout";
 
@@ -12,10 +11,9 @@ export default function AdminDropDown() {
 
   const menuItems = [
     { id: 1, title: "داشبورد", to: "/admin/dashboard" },
-    { id: 2, title: "محصول جدید", to: "/admin/new-product" },
+    { id: 2, title: "محصول جدید", to: "/admin/product-create" },
     { id: 3, title: "مدیریت کاربران", to: "/admin/users" },
     { id: 4, title: "سفارشات", to: "/admin/orders" },
-    { id: 5, title: "پروفایل", to: "/admin/profile" },
     { id: 6, title: "خروج از حساب", to: "/login" },
   ];
 
