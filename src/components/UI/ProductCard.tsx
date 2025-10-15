@@ -39,7 +39,7 @@ const ProductCard = (props: ProductCardProps) => {
     >
       {/* DONE size of image  */}
       <img
-        className="w-full  h-[296px] mx-auto dark:bg-[var(--color-darkGray-bgCard)] object-contain rounded-xl "
+        className="w-full  h-[296px] mx-auto dark:bg-[var(] object-cover rounded-xl "
         src={productImg}
         alt={'photos of ' + productName}
       />
@@ -59,9 +59,9 @@ const ProductCard = (props: ProductCardProps) => {
           }}
         >
           {isFavorited ? (
-            <FaHeart className=" absolute right-8 top-5 fill-[var(--color-pink-secondry)] cursor-pointer hover:fill-[var(--button-primary)] scale-125 hover:scale-105 transition-all duration-200 ease-in-out" />
+            <FaHeart className=" absolute right-5 top-5 fill-[var(--color-pink-secondry)] cursor-pointer hover:fill-[var(--button-primary)] scale-125 hover:scale-105 transition-all duration-200 ease-in-out" />
           ) : (
-            <FaHeart className="absolute right-8 top-5  fill-[var(--color-gray)] cursor-pointer hover:fill-[var(--button-primary)] scale-125  hover:scale-105 transition-all duration-200 ease-in-out" />
+            <FaHeart className="absolute right-5 top-5  fill-[var(--color-gray)] cursor-pointer hover:fill-[var(--button-primary)] scale-125  hover:scale-105 transition-all duration-200 ease-in-out" />
           )}
         </button>
       </p>
