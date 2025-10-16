@@ -62,7 +62,6 @@ function App() {
             path="user/orders"
             element={<UserOrders />}
           />
-          {/*   FIXME UserSingleOrder*/}
           <Route
             path="/orders/:id"
             element={<UserSingleOrder />}
