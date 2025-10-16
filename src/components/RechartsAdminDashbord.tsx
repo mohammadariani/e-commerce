@@ -7,63 +7,83 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
+import { useEffect, useState} from "react";
+import { getTotalSalesByDate } from "../api/requests/AdminDashboard";
+import toast from "react-hot-toast";
 
 
-const data = [
-  { month: "فروردین", sale: 3 },
-  { month: "اردیبهشت", sale: 1 },
-  { month: "خرداد", sale: 2 },
-  { month: "تیر", sale: 4 },
-  { month: "مرداد", sale: 1 },
-];
-const dataMax = Math.max(...data.map((item) => item.sale));
-const REchartAdminDashbord = () => {
 
+const AdminDashboard = () => {
+  
+  
+  const [chartData, setChartData] = useState([]);
+
+  useEffect(() => {
+    const fetchAdminDashboard = async () => {
+      try {
+       
+        const totalSalesByDateRes = await getTotalSalesByDate();
+
+        const sortedData = totalSalesByDateRes
+        .slice(2, 8)
+       .sort((a, b) => new Date(a._id) - new Date(b._id))
+         .map((item) => ({
+           month: item._id,
+            sale: Math.round(item.totalSales),
+  }));
+
+        setChartData(sortedData);
+       
+      } catch (error) {
+        console.error("Error fetching dashboard:", error);
+        toast.error("خطا در بارگذاری داشبورد ⚠️");
+      }
+    };
+
+    fetchAdminDashboard();
+  }, []);
+
+
+   const dataMax = Math.max(...chartData.map((item) => item.sales), 0);
 
   return (
-    <>
-        <div className="w-full  rounded-2xl p-6 max-w-[1500px] mx-auto h-[520px]">
-          <h3 className="text-secondary-light mb-4 text-lg  font-bold text-right dark:text-[var(--color-secondary-dark)]">
-            نمودار فروش
-          </h3>
-          <div className="w-full h-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data}>
-                <CartesianGrid
-                  vertical={false}
-                  stroke="var(--color-gray)"
-                  strokeDasharray=""
-                />
+    <div className="w-full max-w-[1500px] mx-auto pr-9 py-6">
+      <div className="w-full rounded-2xl p-6 h-[520px] bg-white dark:bg-gray-900 shadow-lg">
+        <h3 className="text-secondary-light mb-4 text-lg font-bold text-right text-black dark:text-[var(--color-secondary-dark)]">
+          نمودار فروش 
+        </h3>
 
-                <XAxis dataKey="month" />
-                <YAxis
-                  tickMargin={15}
-                  domain={[0, dataMax + 1]}
-                  ticks={[...Array(dataMax + 2).keys()]}
-                  orientation="right"
-                  axisLine={false}
-                  tickLine={false}
-                />
-
-                <Tooltip
-                  contentStyle={{ backgroundColor: "var(--color-gray)", color: "var(--color-gray-dark)" }}
-                  cursor={{ fill: "rgba(233,30,99,0.1)" }}
-                />
-                <Bar
-                  dataKey="sale"
-                  fill="var(--color-pink-primary)"
-                  radius={[8, 8, 0, 0]}
-                  barSize={140}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="text-secondary-light mt-4 text-lg font-bold text-center  dark:text-[var(--color-secondary-dark)">
-           ماه
-          </p>
-        </div>
-    </>
+        <ResponsiveContainer width="100%" height="90%">
+          <BarChart data={chartData}>
+            <CartesianGrid vertical={false} stroke="var(--color-gray)" />
+            <XAxis dataKey="month" />
+            <YAxis
+              tickMargin={15}
+              domain={[0, dataMax * 1.1]}
+              orientation="right"
+              axisLine={false}
+              tickLine={false}
+              tickFormatter={(val) => val.toLocaleString()}
+            />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "var(--color-gray)",
+                color: "var(--color-gray-dark)",
+              }}
+              formatter={(value) => [`${value.toLocaleString()} تومان`, "فروش"]}
+              cursor={{ fill: "rgba(233,30,99,0.1)" }}
+            />
+            <Bar
+              dataKey="sale"
+              fill="var(--button-primary)"
+              radius={[8, 8, 0, 0]}
+              barSize={100}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
   );
 };
 
-export default REchartAdminDashbord;
+export default AdminDashboard;
