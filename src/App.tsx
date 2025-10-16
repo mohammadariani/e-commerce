@@ -16,6 +16,7 @@ import AdminAllOrders from "./pages/AdminAllOrders";
 import UserCheckout from "./pages/UserCheckout";
 import ProductPage from "./pages/ProductPage";
 import AdminAllProducts from "./pages/AdminAllProducts";
+import AdminSingleOrder from "./pages/AdminSingleOrder";
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
           <Route path="admin/product-create" element={<AdminProductCreate />} />
           <Route path="admin/users" element={<AdminUsersTable />} />
           <Route path="admin/orders" element={<AdminAllOrders />} />
+          <Route path="admin/orders/:orderId" element={<AdminSingleOrder />} />
           <Route path="admin/allproduct" element={<AdminAllProducts/>}/>
         </Route>
       </Routes>
