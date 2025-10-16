@@ -5,7 +5,7 @@ const OrdersTableRow = ({ order }) => {
     switch (status) {
       case 'پرداخت شده':
         return 'bg-green-600 text-white';
-      case 'پرداخت نشده':
+      case 'در انتظار پرداخت':
         return 'bg-[var(--color-notSent-button)] text-white';
       default:
         return 'bg-gray-500 text-white';
@@ -14,12 +14,10 @@ const OrdersTableRow = ({ order }) => {
 
   const getShippingStatusClasses = (status) => {
     switch (status) {
-      case 'در حال ارسال':
-        return 'bg-[var(--color-sending-button)] text-white';
       case 'ارسال شده':
         return 'bg-[var(--color-success-button)] text-white';
-      case 'ارسال نشده':
-        return 'bg-[var(--color-notSent-button)] text-white ';
+      case 'در حال آماده‌سازی':
+        return 'bg-[var(--color-sending-button)] text-white';
       default:
         return 'bg-gray-500 text-white';
     }
@@ -27,51 +25,58 @@ const OrdersTableRow = ({ order }) => {
 
   return (
     <tr
-      className=" border-[var(--color-table-border)] transition-colors 
-                   hover:bg-[var(--color-gray-card)] dark:hover:bg-gray-700"
+      className="border-[var(--color-table-border)] transition-colors 
+                 hover:bg-[var(--color-gray-card)] dark:hover:bg-gray-700"
     >
+      {/* 🖼️ عکس محصول */}
       <td className="py-4 px-2">
         <img
-          src={order.image}
-          alt={order.name}
-          className="w-12 h-12 object-cover rounded mx-auto "
+          src={order.orderItems[0]?.image}
+          alt={order.orderItems[0]?.name}
+          className="w-12 h-12 object-cover rounded mx-auto"
         />
       </td>
 
+      {/* 🏷️ نام محصول */}
       <td className="py-4 px-2 text-sm font-medium text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
-        {order.name}
+        {order.orderItems[0]?.name}
       </td>
 
-      <td className="py-4 px-2 text-sm text-[var(--color-bg-dark)] dark:text-[var(--color-white)] ">
-        {order.date}
+      {/* 📅 تاریخ سفارش */}
+      <td className="py-4 px-2 text-sm text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
+        {new Date(order.createdAt).toLocaleDateString('fa-IR')}
       </td>
 
+      {/* 💰 قیمت نهایی */}
       <td className="py-4 px-2 text-sm font-semibold text-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
-        ${order.price}
+        {order.totalPrice.toLocaleString()} تومان
       </td>
 
+      {/* 💳 وضعیت پرداخت */}
       <td className="py-4 px-2">
         <span
-          className={` px-3 py-1 text-xs rounded-full inline-block font-medium ${getPaymentStatusClasses(
-            order.paymentStatus
+          className={`px-3 py-1 text-xs rounded-full inline-block font-medium ${getPaymentStatusClasses(
+            order.isPaid ? 'پرداخت شده' : 'در انتظار پرداخت'
           )}`}
         >
-          {order.paymentStatus}
+          {order.isPaid ? 'پرداخت شده ✅' : 'در انتظار پرداخت ⏳'}
         </span>
       </td>
 
+      {/* 🚚 وضعیت ارسال */}
       <td className="py-4 px-2">
         <span
           className={`px-3 py-1 text-xs rounded-full inline-block font-medium ${getShippingStatusClasses(
-            order.shippingStatus
+            order.isDelivered ? 'ارسال شده' : 'در حال آماده‌سازی'
           )}`}
         >
-          {order.shippingStatus}
+          {order.isDelivered ? 'ارسال شده 🚚' : 'در حال آماده‌سازی 📦'}
         </span>
       </td>
 
+      {/* 🔍 دکمه جزئیات */}
       <td className="py-4 px-2">
-        <button className="bg-primary bg-[var(--color-pink-secondry)] hover:bg-[var(--button-primary)] hover:cursor-pointer text-[var(--color-white)] dark:text-[var(--color-white)] text-xs font-semibold py-1 px-3 rounded-full transition-colors">
+        <button className="bg-[var(--color-pink-secondry)] hover:bg-[var(--button-primary)] hover:cursor-pointer text-[var(--color-white)] dark:text-[var(--color-white)] text-xs font-semibold py-1 px-3 rounded-full transition-colors">
           جزئیات
         </button>
       </td>

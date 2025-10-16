@@ -1,6 +1,7 @@
 /////create by mohammad ariani asl///
 import { useEffect, useState } from 'react';
 import OrdersTableRow from './OrdersTableRow';
+import { getOrderUserAllMine } from '../api/requests/orderUser';
 
 const orders = [
   {
@@ -34,14 +35,25 @@ const orders = [
 // FIXME  logic here
 // api call -
 // hover جزئیات
-// - light/dark mode colors
 
 export default function UserOrders() {
-  // const [order, setOrder] = useState([]);
+  const [orders, setOrders] = useState([]);
 
-  // useEffect(() => {
-  //   const resOrder = api.get('/orders/');
-  // });
+  useEffect(() => {
+    const fetchAllOrderMine = async () => {
+      try {
+        const data = await getOrderUserAllMine();
+        if (Array.isArray(data)) {
+          setOrders(data);
+        } else {
+          console.error('Data is not an array:', data);
+        }
+      } catch (error) {
+        console.error('Error fetching orders:', error);
+      }
+    };
+    fetchAllOrderMine();
+  }, []);
 
   return (
     <div
@@ -87,12 +99,23 @@ export default function UserOrders() {
             </thead>
 
             <tbody>
-              {orders.map((order) => (
-                <OrdersTableRow
-                  key={order.id}
-                  order={order}
-                />
-              ))}
+              {orders.length > 0 ? (
+                orders.map((order: any) => (
+                  <OrdersTableRow
+                    key={order._id}
+                    order={order}
+                  />
+                ))
+              ) : (
+                <tr>
+                  <td
+                    colSpan="7"
+                    className="py-6 text-gray-500"
+                  >
+                    هیچ سفارشی یافت نشد
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
