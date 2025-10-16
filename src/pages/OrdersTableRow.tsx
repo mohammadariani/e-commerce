@@ -1,5 +1,7 @@
 /////create by mohammad ariani asl///
 
+import { Link } from 'react-router-dom';
+
 const OrdersTableRow = ({ order }) => {
   const getPaymentStatusClasses = (status) => {
     switch (status) {
@@ -76,9 +78,11 @@ const OrdersTableRow = ({ order }) => {
 
       {/* 🔍 دکمه جزئیات */}
       <td className="py-4 px-2">
-        <button className="bg-[var(--color-pink-secondry)] hover:bg-[var(--button-primary)] hover:cursor-pointer text-[var(--color-white)] dark:text-[var(--color-white)] text-xs font-semibold py-1 px-3 rounded-full transition-colors">
-          جزئیات
-        </button>
+        <Link to={`/orders/${order._id}`}>
+          <button className="bg-[var(--color-pink-secondry)] hover:bg-[var(--button-primary)] hover:cursor-pointer text-[var(--color-white)] dark:text-[var(--color-white)] text-xs font-semibold py-1 px-3 rounded-full transition-colors">
+            جزئیات
+          </button>
+        </Link>
       </td>
     </tr>
   );

@@ -3,35 +3,35 @@ import { useEffect, useState } from 'react';
 import OrdersTableRow from './OrdersTableRow';
 import { getOrderUserAllMine } from '../api/requests/orderUser';
 
-const orders = [
-  {
-    id: 1,
-    image: '/phone1.webp',
-    name: 'Apple iPhone 14 Pro',
-    date: '۱۴۰۴/۰۴/۳۱',
-    price: '999.00',
-    paymentStatus: 'پرداخت شده',
-    shippingStatus: 'در حال ارسال',
-  },
-  {
-    id: 2,
-    image: '/phone2.webp',
-    name: 'Apple MacBook Air M2',
-    date: '۱۴۰۴/۰۴/۳۱',
-    price: '999.00',
-    paymentStatus: 'پرداخت نشده',
-    shippingStatus: 'ارسال شده',
-  },
-  {
-    id: 3,
-    image: '/phone4.webp',
-    name: 'Apple iPad Pro 12.9-inch',
-    date: '۱۴۰۴/۰۴/۳۱',
-    price: '999.00',
-    paymentStatus: 'پرداخت نشده',
-    shippingStatus: 'ارسال نشده',
-  },
-];
+// const orders = [
+//   {
+//     id: 1,
+//     image: '/phone1.webp',
+//     name: 'Apple iPhone 14 Pro',
+//     date: '۱۴۰۴/۰۴/۳۱',
+//     price: '999.00',
+//     paymentStatus: 'پرداخت شده',
+//     shippingStatus: 'در حال ارسال',
+//   },
+//   {
+//     id: 2,
+//     image: '/phone2.webp',
+//     name: 'Apple MacBook Air M2',
+//     date: '۱۴۰۴/۰۴/۳۱',
+//     price: '999.00',
+//     paymentStatus: 'پرداخت نشده',
+//     shippingStatus: 'ارسال شده',
+//   },
+//   {
+//     id: 3,
+//     image: '/phone4.webp',
+//     name: 'Apple iPad Pro 12.9-inch',
+//     date: '۱۴۰۴/۰۴/۳۱',
+//     price: '999.00',
+//     paymentStatus: 'پرداخت نشده',
+//     shippingStatus: 'ارسال نشده',
+//   },
+// ];
 // FIXME  logic here
 // api call -
 // hover جزئیات
