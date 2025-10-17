@@ -45,7 +45,7 @@ export default function App() {
         {Array.isArray(products) &&
           products.slice(0, 4).map((p: any) => (
             <SwiperSlide key={p._id || p.id}>
-              <Link to={`/product/${p._id || p.id}`}>
+              <Link to={`/products/${p._id || p.id}`}>
                 <div className="flex justify-center mx-auto p-4 w-[800px] h-[664x] bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)]">
                   <div className="bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] rounded-lg flex flex-col overflow-hidden p-4">
                     <div className="w-xl bg-[var(--color-gray-lite)] dark:bg-[(var(--color-bg-dark))] flex justify-center items-center">

@@ -1,28 +1,28 @@
-import React, { useMemo } from 'react';
-import { comments } from './UI/ProductPageComments';
-import CommentsShowCard from './UI/CommentsShowCard';
+import { useEffect, useState } from "react";
+import CommentsShowCard from "./UI/CommentsShowCard";
+import getSingleProducts from "../api/requests/singleProduct";
+const SingleProductsshowComments = ({ currentProductId  }) => {
+  const [comments, setComments] = useState([]);
 
-const SingleProductsshowComments = () => {
-  // 🧩 تولید عدد رندومی بین 7 تا 14 فقط یک بار در اولین رندر
-  const randomComments = useMemo(() => {
-    const min = 3;
-    const max = 7;
-    const randomCount = Math.floor(Math.random() * (max - min + 1)) + min;
-    console.log('🎲 randomCount =', randomCount);
-    return comments.slice(0, randomCount);
-  }, []); // فقط یک بار اجرا می‌شود ✅
+  useEffect(() => {
+    const realComments = async () => {
+      const data = await getSingleProducts(currentProductId);
+      const commentsArray = data.reviews;      
+      setComments(commentsArray);
+    };
+    realComments();
+  }, [currentProductId]);
+
+
 
   return (
     <div className="">
       <div className="mx-auto bg-[var(--color-gray-lite)] dark:bg-[var(--color-bg-dark)] ">
         <div className="flex flex-col gap-8  bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
-          {randomComments.map((comment) => (
+          {comments.map((comment) => (
             <CommentsShowCard
-              key={comment.id}
-              commentsName={comment.commentsName}
-              text={comment.text}
-              date={comment.date}
-              rating={comment.rating}
+              key={comment._id}
+              comment={comment}
             />
           ))}
         </div>
