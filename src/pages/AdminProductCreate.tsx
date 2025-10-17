@@ -1,5 +1,8 @@
 import { useState } from "react";
 import {  toast } from "react-hot-toast";
+import {useForm} from "react-hook-form"
+import {uploadimage} from "../api/requests/AdminCreateProduct"
+
 
 type FormData = {
   name: string;
@@ -9,19 +12,65 @@ type FormData = {
   quantity: string;
   balance: string;
 };
-import { useForm } from "react-hook-form";
+
+
 const AdminProductCreate = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<string | null>(null);
+ 
+ 
+ 
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<FormData>();
 
-  const onSubmit = (data: FormData) => {
-    console.log(data);
-    toast.success("ثبت‌نام با موفقیت انجام شد 🎉");
+
+
+
+
+  const onSubmit = async (data: FormData) => {
+      try {
+        if (!selectedFile) {
+          toast.error ("لطفا عکس محصول را انتخاب کنید");
+          return;
+        }
+
+
+
+      const uploadResponse = await uploadimage(selectedFile);
+      const imageName = uploadResponse.image;
+      const productData = {
+        name: data.name,
+        price: Number(data.price),
+        category: data.category,
+        description: data.description,
+        quantity: Number(data.quantity),
+        image: imageName,
+      };
+
+
+
+      await createProduct (productData);
+      toast.success("محصول با موفقیت ساخته شد 🎉");
+
+      reset();
+      setSelectedFile(null);
+      setImagePreview(null);
+    }
+
+
+    catch (error) {
+      console.error(error);
+      toast.error ("خطایی در ساخت محصول رخ داد")
+    }
+
+    // console.log(data);
+    // toast.success("ثبت‌نام با موفقیت انجام شد 🎉")
   };
+  
+  
   const onError = (errors: any) => {
     const errorMessages = Object.values(errors);
     console.log(errorMessages);
@@ -29,14 +78,31 @@ const AdminProductCreate = () => {
       toast.error(error.message);
     });
   };
-  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+
+  const handleImageChange = (e) =>{
     const file = e.target.files[0];
-    const reader = new FileReader();
-    reader.onload = () => {
-      setImagePreview(reader.result as string);
-    };
-    reader.readAsDataURL(file);
+    if (!file) return;
+    setSelectedFile(file);
+  }
+
+  // const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+  //   const file = e.target.files[0];
+  //   const reader = new FileReader();
+  //   reader.onload = () => {
+  //     setImagePreview(reader.result as string);
+  //   };
+  //   reader.readAsDataURL(file);
+  // }
+
+
+
   };
+
+
+
+
+
+
   return (
     <form
       className="flex flex-col items-center justify-center py-12"
