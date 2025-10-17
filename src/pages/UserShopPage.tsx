@@ -32,17 +32,19 @@ export default function UserShopPage() {
       <FilterUserShop />
       <div className="flex flex-col gap-30">
         <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 mt-5 ">
-          {products.map((product) => (
-            <ProductsPageProductCard
-              key={product._id}
-              id={product._id}
-              image={product.image}
-              title={product.title}
-              brand={product.brand}
-              price={product.price}
-              description={product.description}
-            />
-          ))}
+          {products.map((product, index) => {
+            return (
+              <ProductsPageProductCard
+                key={product._id || `product-${index}`}
+                id={product._id}
+                image={product.image}
+                title={product.title}
+                brand={product.brand}
+                price={product.price}
+                description={product.description}
+              />
+            );
+          })}
         </div>
         <HandlePagePagination
           page={page}

@@ -4,6 +4,7 @@ import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
 import { FiShoppingCart } from "react-icons/fi";
 import { CiShoppingBasket } from "react-icons/ci";
 import getSingleProducts from "../api/requests/singleProduct";
+import getProductCategory from "../api/requests/productCategory";
 type SingleProductInformationProps = {
   id: string;
 };
@@ -18,6 +19,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
   const [category, setCategory] = useState("");
   const [countInStock, setCountInStock] = useState("");
   const [numReviews, setnumReviews] = useState("");
+  const [brand, setBrand] = useState("");
 
   useEffect(() => {
     const fetchProduct = async (id: string) => {
@@ -32,7 +34,13 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
         setupdatedAt(data.updatedAt);
         setnumReviews(data.numReviews);
         setCountInStock(data.countInStock);
-        console.log(data);
+        setCategory(data.category);
+        try {
+          const brand = await getProductCategory(data.category);
+          setBrand(brand.name);
+        } catch (err) {
+          console.log("error happend", err);
+        }
       } catch (err) {
         console.log("error happend", err);
       }
@@ -40,19 +48,19 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
     fetchProduct(id);
   }, [id]);
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center rounded-2xl p-6 md:p-10 gap-10 text-black dark:text-white">
+    <div className="flex flex-col md:flex-row  items-center rounded-2xl p-6 md:p-10 gap-15 text-black dark:text-white">
       <div className="w-full md:w-1/2 flex justify-center">
         <div className="bg-white rounded-2xl p-4">
           <img
             src={image}
             alt="MacBook Air M2"
-            className="w-full max-w-md object-contain"
+            className="w-full max-w-[550px] max-h-[550px] object-contain"
           />
         </div>
       </div>
 
-      <div className="flex flex-col justify-center w-full md:w-1/2 space-y-5">
-        <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-7 justify-center max-w-[560px] w-full md:w-1/2 ">
+        <div className="flex items-center  justify-between">
           <h2 className="text-2xl md:text-3xl font-semibold">{name}</h2>
           <button
             className="pl-5 text-gray-400 hover:text-pink-500 transition cursor-pointer"
@@ -89,7 +97,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
           <div className="space-y-2">
             <p className="flex items-center gap-2">
               <BsShopWindow />
-              <span className="font-semibold">برند :</span> اپل
+              <span className="font-semibold">برند :</span> {brand}
             </p>
             <p className="flex items-center gap-2">
               <BsInfoCircle /> زمان بروز رسانی : {updatedAt}
