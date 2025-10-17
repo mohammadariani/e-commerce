@@ -159,7 +159,7 @@ const Login = () => {
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "در حال ارسال..." : "ورود"}
+          {isSubmitting ? "در حال ارسال..." : "ثبت نام"}
         </Button>
 
         <p className="mt-6 text-sm text-gray-600">

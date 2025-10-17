@@ -7,7 +7,7 @@ const SingleProductsshowComments = ({ currentProductId }) => {
   useEffect(() => {
     const realComments = async () => {
       const data = await getSingleProducts(currentProductId);
-      console.log(data);
+      //console.log(data);
       const commentsArray = Object.values(data.reviews);
       setComments(commentsArray);
     };
@@ -18,7 +18,7 @@ const SingleProductsshowComments = ({ currentProductId }) => {
     const min = 3;
     const max = 7;
     const randomCount = Math.floor(Math.random() * (max - min + 1)) + min;
-    console.log("🎲 randomCount =", randomCount);
+    // console.log("🎲 randomCount =", randomCount);
     return comments.slice(0, randomCount);
   }, [comments]); // فقط یک بار اجرا می‌شود ✅
 

@@ -1,16 +1,16 @@
 import HomePageUserGrid from '../components/UI/HomePageUserGrid';
-import { productData } from '../components/productData';
-import ProductSlider from '../components/UI/ProductSlider';
 import EspecialProducts from '../components/UI/EspecialProducts';
+import ProductSlider from '../components/UI/ProductSlider';
 
 const HomePageUser = () => {
+
   return (
-    <div className="w-[95%] mb-24 mt-4 mx-auto justify-between ">
+    <div className="w-[95%] mb-20 mt-4  justify-between mx-20 ">
       <section className="flex justify-between items-start mb-8">
-        <HomePageUserGrid productData={productData} />
+        <HomePageUserGrid />
         <ProductSlider />
       </section>
-      <EspecialProducts productData={productData} />
+      <EspecialProducts />
     </div>
   );
 };

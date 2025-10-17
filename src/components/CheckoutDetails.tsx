@@ -27,7 +27,7 @@ const CheckoutDetails = ({
         <div className="flex flex-col gap-4">
           <p className="text-[var(--button-primary)] font-bold text-sm">
             شماره سفارش :
-            <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">{OrderNumber}</span>
+            <span className="dark:text-[var(--color-white)] text-[var(--color-black)]"> {OrderNumber}</span>
           </p>
           <p className="text-[var(--button-primary)] font-bold text-sm">
             نام : <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">{name}</span>
@@ -40,7 +40,7 @@ const CheckoutDetails = ({
           </p>
           <p className="text-[var(--button-primary)] font-bold text-sm">
             روش پرداخت :
-            <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">{howToPay}</span>
+            <span className="dark:text-[var(--color-white)] text-[var(--color-black)]"> {howToPay}</span>
           </p>
         </div>
       </div>
@@ -52,19 +52,19 @@ const CheckoutDetails = ({
       <div className="flex flex-col  gap-3">
         <h3 className="mb-4 text-[var(--color-black)] dark:text-[var(--color-white)] text-xl">خلاصه خرید</h3>
         <div className="flex justify-between">
-          <p className="text-[var(--color-gray-card)]">قیمت محصولات :</p>
+          <p className="text-[var(--color-gray-secondary)]">قیمت محصولات :</p>
           <span className="text-[var(--color-black)] dark:text-[var(--color-white)]">{price} تومان</span>
         </div>
         <div className="flex justify-between">
-          <p className="text-[var(--color-gray-card)]">هزینه ارسال :</p>
+          <p className="text-[var(--color-gray-secondary)]">هزینه ارسال :</p>
           <span className="text-[var(--color-black)] dark:text-[var(--color-white)]">{tax} تومان </span>
         </div>
         <div className="flex justify-between">
-          <p className="text-[var(--color-gray-card)]">مالیات :</p>
+          <p className="text-[var(--color-gray-secondary)]">مالیات :</p>
           <span className="text-[var(--color-black)] dark:text-[var(--color-white)]">{m} تومان</span>
         </div>
         <div className="flex justify-between">
-          <p className="text-[var(--color-gray-card)]">مبلغ نهایی :</p>
+          <p className="text-[var(--color-gray-secondary)]">مبلغ نهایی :</p>
           <span className="text-[var(--color-black)] dark:text-[var(--color-white)]">{finalPrice} تومان</span>
         </div>
       </div>

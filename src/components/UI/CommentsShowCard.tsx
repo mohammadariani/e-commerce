@@ -9,7 +9,7 @@ const CommentsShowCard = ({ currentProductId }) => {
   useEffect(() => {
     const realComments = async () => {
       const data = await getSingleProducts(currentProductId);
-      console.log(data.reviews);
+      // console.log(data.reviews);
       const commentsArray = Object.values(data.reviews);
       setComments(commentsArray);
     };
