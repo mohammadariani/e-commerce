@@ -5,6 +5,7 @@ import { FiShoppingCart } from "react-icons/fi";
 import { CiShoppingBasket } from "react-icons/ci";
 import getSingleProducts from "../api/requests/singleProduct";
 import getProductCategory from "../api/requests/productCategory";
+import StarRating from "./UI/StarRating";
 type SingleProductInformationProps = {
   id: string;
 };
@@ -47,8 +48,9 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
     };
     fetchProduct(id);
   }, [id]);
+
   return (
-    <div className="flex flex-col md:flex-row  items-center rounded-2xl p-6 md:p-10 gap-15 text-black dark:text-white">
+    <div className="flex flex-col md:flex-row  items-center rounded-2xl p-6 md:p-10 gap-10 text-black dark:text-white">
       <div className="w-full md:w-1/2 flex justify-center">
         <div className="bg-white rounded-2xl p-4">
           <img
@@ -59,7 +61,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-7 justify-center max-w-[560px] w-full md:w-1/2 ">
+      <div className="flex flex-col gap-7 justify-center max-w-[660px] w-full md:w-1/2 ">
         <div className="flex items-center  justify-between">
           <h2 className="text-2xl md:text-3xl font-semibold">{name}</h2>
           <button
@@ -75,7 +77,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
         </p>
 
         <p className="text-4xl font-bold mt-4 text-black dark:text-white">
-          {price} تومان
+          {price.toLocaleString()} تومان
         </p>
 
         <div className="flex items-center justify-between max-w-[560px]  text-black dark:text-white mt-3 text-sm">
@@ -100,7 +102,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
               <span className="font-semibold">برند :</span> {brand}
             </p>
             <p className="flex items-center gap-2">
-              <BsInfoCircle /> زمان بروز رسانی : {updatedAt}
+              <BsInfoCircle /> زمان بروز رسانی : {new Date(updatedAt).toLocaleDateString("fa-IR")}
             </p>
             <p className="flex items-center gap-2">
               <FaStar /> نظرات : {numReviews}
@@ -109,10 +111,8 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
         </div>
 
         <div className="flex items-center gap-2 mt-4">
-          {[...Array(5)].map((_, i) => (
-            <FaStar key={i} className="text-yellow-400" />
-          ))}
-          <span className="text-gray-400 text-sm">۵۰۰۰ نظر</span>
+          <StarRating rating={Math.ceil(Number(rating)) || 0} />
+          <span className="text-gray-400 text-sm">{numReviews} نظر</span>
         </div>
 
         <div className="flex items-center gap-4 mt-6">

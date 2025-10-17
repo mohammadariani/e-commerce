@@ -2,24 +2,31 @@ import { useState } from "react";
 import TextArea from "./UI/TextArea";
 import addProductReview from "../api/requests/addComment";
 import { Controller, useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 
 export default function SingleProductsAddComment({ currentProductId }) {
   const {
     register,
     handleSubmit,
+    reset,
     control,
     formState: { errors },
   } = useForm();
   const id = currentProductId;
 
-  const onSubmit = (data) => {
-    console.log(data);
-    addProductReview(id, {
+  const onSubmit = async (data) => {
+    const res = await addProductReview(id, {
       rating: data.rating,
       comment: data.comment,
     });
-    console.log(id);
-    alert(id);
+
+    if(res.status === 201){
+      toast.success("نظر شما با موفقیت ثبت شد")
+      reset()
+    }else {
+      toast.error("خطایی در ارسال نظر رخ داد")
+    }
+    
   };
 
   return (
@@ -28,10 +35,10 @@ export default function SingleProductsAddComment({ currentProductId }) {
       className="bg-#EEEFF1 text-gray-100 p-6 rounded-lg max-w-3xl mx-auto flex flex-col gap-4 w-full"
     >
       <div className="flex flex-col gap-2">
-        <label className="text-black">امتیاز</label>
+        <label className="text-black dark:text-white mb-1.5">امتیاز</label>
         <select
           {...register("rating", { required: "لطفا امتیاز را وارد کنید" })}
-          className="bg-[#FFFFFF] border border-gray-700 rounded-md p-2 text-[#99A1AF] focus:outline-none focus:border-pink-500"
+          className="bg-[#FFFFFF] dark:bg-[var(--color-gray-textArea)] dark:text-white  rounded-md p-2 text-[#99A1AF] border border-[var(--color-gray-card)] focus:outline-none focus:border-pink-500"
         >
           <option value="">انتخاب امتیاز</option>
           <option value="1">۱</option>

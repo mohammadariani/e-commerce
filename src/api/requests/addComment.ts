@@ -5,6 +5,6 @@ const addProductReview = async (productId, commentData) => {
     `/products/${productId}/reviews`,
     commentData
   );
-  return response.data;
+  return response;
 };
 export default addProductReview;

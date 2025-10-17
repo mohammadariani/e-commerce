@@ -15,7 +15,7 @@ function ProductPageQuoteForm({ id }) {
       <div className="flex flex-col items-start  gap-5 bg-[var(--color-gray-lite)] text-[var(--color-black)] dark:bg-[var(--color-bg-dark)] dark:text-[var(--color-white)]">
         <div
           className={`${
-            detailCategory === "Comment" ? "text-pink-500" : ""
+            detailCategory === "comment" ? "text-pink-500" : ""
           } cursor-pointer`}
           onClick={() => {
             handleCategori("comment");
