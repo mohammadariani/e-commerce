@@ -1,40 +1,69 @@
-///create by mohammad ariani///
 import AdminOrdersTableRow from "../components/AdminOrdersTableRow";
+import toast from "react-hot-toast";
+import { getAllOrders } from "../api/requests/adminOrders";
+import { useEffect, useState } from "react";
 
-const orders = [
-  {
-    id: 1,
-    image: "/phone1.webp",
-    name: "Apple iPhone 14 Pro",
-    date: "۱۴۰۴/۰۴/۳۱",
-    user: "علی موسوی",
-    price: "999.00",
-    paymentStatus: "پرداخت شده",
-    shippingStatus: "در حال ارسال",
-  },
-  {
-    id: 2,
-    image: "/phone2.webp",
-    name: "Apple MacBook Air M2",
-    date: "۱۴۰۴/۰۴/۳۱",
-    user: "احمدی",
-    price: "999.00",
-    paymentStatus: "پرداخت نشده",
-    shippingStatus: "ارسال شده",
-  },
-  {
-    id: 3,
-    image: "/phone4.webp",
-    name: "Apple iPad Pro 12.9-inch",
-    date: "۱۴۰۴/۰۴/۳۱",
-    user: "سعادتی",
-    price: "999.00",
-    paymentStatus: "پرداخت نشده",
-    shippingStatus: "ارسال نشده",
-  },
-];
+interface OrderItem {
+  name: string;
+  image: string;
+  qty: number;
+  price: number;
+  product: string;
+  _id: string;
+}
+
+interface User {
+  _id: string;
+  username: string;
+}
+
+interface Order {
+  _id: string;
+  orderItems: OrderItem[];
+  user: User | null;
+  totalPrice: number;
+  isPaid: boolean;
+  isDelivered: boolean;
+  createdAt: string;
+}
+
+interface TableOrder {
+  id: string;
+  image: string;
+  name: string;
+  date: string;
+  user: string;
+  price: number;
+  paymentStatus: string;
+  shippingStatus: string;
+}
 
 export default function AdminAllOrders() {
+  const [tableData, setTableData] = useState<TableOrder[]>([]);
+
+  useEffect(() => {
+    const fetchAllOrders = async () => {
+      try {
+        const adminOrders: Order[] = await getAllOrders();
+        const allOrders: TableOrder[] = adminOrders.map((order) => ({
+          id: order._id,
+          image: order.orderItems[0]?.image || "",
+          name: order.orderItems[0]?.name || "محصول نامشخص",
+          date: new Date(order.createdAt).toLocaleDateString("fa-IR"),
+          user: order.user?.username || "کاربر ناشناس",
+          price: order.totalPrice,
+          paymentStatus: order.isPaid ? "پرداخت شده" : "پرداخت نشده",
+          shippingStatus: order.isDelivered ? "ارسال شده" : "در حال ارسال",
+        }));
+        setTableData(allOrders);
+      } catch (error) {
+        console.error("Error fetching orders:", error);
+        toast.error("خطا در بارگذاری سفارشات ⚠️");
+      }
+    };
+    fetchAllOrders();
+  }, []);
+
   return (
     <div
       className="min-h-screen p-8"
@@ -50,7 +79,7 @@ export default function AdminAllOrders() {
         >
           <table className="w-full text-center border-collapse">
             <thead>
-              <tr className="text-sm  border-[var(--color-table-border)]">
+              <tr className="text-sm border-[var(--color-table-border)]">
                 <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
                   عکس
                 </th>
@@ -77,9 +106,8 @@ export default function AdminAllOrders() {
                 </th>
               </tr>
             </thead>
-
             <tbody>
-              {orders.map((order) => (
+              {tableData.map((order) => (
                 <AdminOrdersTableRow key={order.id} order={order} />
               ))}
             </tbody>

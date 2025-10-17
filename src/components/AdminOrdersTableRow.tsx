@@ -51,7 +51,7 @@ const AdminOrdersTableRow = ({ order }) => {
       </td>
 
       <td className="py-4 px-2 text-sm font-semibold text-[var(--color-text-main)]">
-        ${order.price}
+        {order.price}
       </td>
 
       <td className="py-4 px-2">
