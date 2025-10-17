@@ -1,46 +1,38 @@
 import { useState } from "react";
-import {  toast } from "react-hot-toast";
-import {useForm} from "react-hook-form"
-import {uploadimage} from "../api/requests/AdminCreateProduct"
-
+import { toast } from "react-hot-toast";
 
 type FormData = {
   name: string;
-  price: string;
-  brand: string;
-  descreption: string;
-  quantity: string;
+  price: number;
+  category: string;
+  description: string;
+  quantity: number;
   balance: string;
 };
-
-
+import { useForm } from "react-hook-form";
+import { createProduct, uploadimage } from "../api/requests/AdminCreateProduct";
 const AdminProductCreate = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [selectedFile, setSelectedFile] = useState<string | null>(null);
- 
- 
- 
+  const [selectedFile, setSelectedFile] = useState(null);
+
   const {
     register,
+    reset,
     handleSubmit,
     formState: { errors },
   } = useForm<FormData>();
 
+  const onSubmit = async (data: FormData) => {    
 
-
-
-
-  const onSubmit = async (data: FormData) => {
-      try {
-        if (!selectedFile) {
-          toast.error ("لطفا عکس محصول را انتخاب کنید");
-          return;
-        }
-
-
+    try {
+      if (!selectedFile) {
+        toast.error("لطفاً عکس محصول را انتخاب کنید");
+        return;
+      }
 
       const uploadResponse = await uploadimage(selectedFile);
       const imageName = uploadResponse.image;
+
       const productData = {
         name: data.name,
         price: Number(data.price),
@@ -50,55 +42,47 @@ const AdminProductCreate = () => {
         image: imageName,
       };
 
+      console.log(productData);
+      
 
+      await createProduct(productData);
 
-      await createProduct (productData);
-      toast.success("محصول با موفقیت ساخته شد 🎉");
+      toast.success("✅ محصول با موفقیت ساخته شد!");
 
       reset();
       setSelectedFile(null);
       setImagePreview(null);
-    }
 
-
-    catch (error) {
+    } catch (error) {
       console.error(error);
-      toast.error ("خطایی در ساخت محصول رخ داد")
+      toast.error("❌ خطایی در ساخت محصول رخ داد");
     }
-
-    // console.log(data);
-    // toast.success("ثبت‌نام با موفقیت انجام شد 🎉")
   };
-  
-  
+
+
+
+
   const onError = (errors: any) => {
     const errorMessages = Object.values(errors);
-    console.log(errorMessages);
     errorMessages.forEach((error) => {
       toast.error(error.message);
     });
   };
 
-  const handleImageChange = (e) =>{
+
+
+
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files[0];
+    
     if (!file) return;
     setSelectedFile(file);
-  }
 
-  // const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
-  //   const file = e.target.files[0];
-  //   const reader = new FileReader();
-  //   reader.onload = () => {
-  //     setImagePreview(reader.result as string);
-  //   };
-  //   reader.readAsDataURL(file);
-  // }
-
-
-
+    const reader = new FileReader();
+    reader.onload = () => setImagePreview(reader.result);
+    reader.readAsDataURL(file);
+    
   };
-
-
 
 
 
@@ -114,10 +98,15 @@ const AdminProductCreate = () => {
         </div>
         {imagePreview ? (
           <div className="flex items-center justify-center">
-          <div className="relative">
-            <div onClick={() => setImagePreview(null)} className="bg-red-600 absolute top-2 right-2 flex items-center justify-center w-[28px] h-[28px] cursor-pointer">X</div>
-            <img className="w-[800px] h-[480px]" src={imagePreview} alt="" />
-          </div>
+            <div className="relative">
+              <div
+                onClick={() => setImagePreview(null)}
+                className="bg-red-600 absolute top-2 right-2 flex items-center justify-center w-[28px] h-[28px] cursor-pointer"
+              >
+                X
+              </div>
+              <img className="w-[800px] h-[480px]" src={imagePreview} alt="" />
+            </div>
           </div>
         ) : (
           <label className="relative flex items-center justify-center border-2 border-dashed w-full border-gray-300 rounded-lg bg-white h-32 cursor-pointer hover:border-gray-400 transition">
@@ -149,29 +138,26 @@ const AdminProductCreate = () => {
               placeholder="قیمت محصول را وارد کنید"
               type="text"
             ></input>
-
           </div>
           <div className="flex flex-col w-full gap-3">
             <label className=" text-black dark:text-white">برند</label>
             <input
-              {...register("brand", { required: "برند را وارد کنید" })}
+              {...register("category", { required: "دسته بندی را وارد کنید" })}
               className="p-2  bg-white border border-[#E5E7EB]  text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
               placeholder="برند محصول را وارد کنید"
               type="text"
             ></input>
-
           </div>
         </div>
         <div className="flex flex-col gap-3">
           <label className=" text-black dark:text-white">توضیحات</label>
           <textarea
-            {...register("descreption", {
+            {...register("description", {
               required: "توضیحات محصول را وارد کنید",
             })}
             className="h-[143px] border bg-white border-[#E5E7EB] text-[#58616C] rounded-[8px] p-2"
             placeholder="توضیحات محصول را وارد کنید"
           ></textarea>
-
         </div>
         <div className="flex w-full gap-3">
           <div className="flex flex-col w-full gap-3">
@@ -186,17 +172,14 @@ const AdminProductCreate = () => {
               type="number"
               placeholder="تعداد خرید را وارد کنید"
             ></input>
-
           </div>
           <div className="flex flex-col w-full gap-3">
             <label className=" text-black dark:text-white">موجودی</label>
             <input
-              {...register("balance", { required: "موجودی را انتخاب کنید" })}
               className="p-2  bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
               type="number"
               placeholder="موجودی"
             ></input>
-
           </div>
         </div>
         <div>

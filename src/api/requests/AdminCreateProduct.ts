@@ -1,4 +1,3 @@
-import { productData } from "../../components/productData";
 import api from "../axios";
 import toast from "react-hot-toast";
 
