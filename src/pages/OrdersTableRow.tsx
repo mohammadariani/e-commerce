@@ -2,8 +2,33 @@
 
 import { Link } from 'react-router-dom';
 
-const OrdersTableRow = ({ order }) => {
-  const getPaymentStatusClasses = (status) => {
+export interface OrderItem {
+  _id: string;
+  name: string;
+  qty: number;
+  price: number;
+  image: string;
+}
+
+export interface OrderProps {
+  _id: string;
+  user: {
+    username: string;
+    email: string;
+  };
+  shippingAddress: {
+    city: string;
+    address: string;
+  };
+  orderItems: OrderItem[];
+  totalPrice: number;
+  isPaid: boolean;
+  isDelivered: boolean;
+  createdAt: string;
+}
+
+const OrdersTableRow = ({ order }: { order: OrderProps }) => {
+  const getPaymentStatusClasses = (status: string) => {
     switch (status) {
       case 'پرداخت شده':
         return 'bg-green-600 text-white';
@@ -14,7 +39,7 @@ const OrdersTableRow = ({ order }) => {
     }
   };
 
-  const getShippingStatusClasses = (status) => {
+  const getShippingStatusClasses = (status: string) => {
     switch (status) {
       case 'ارسال شده':
         return 'bg-[var(--color-success-button)] text-white';
@@ -78,6 +103,7 @@ const OrdersTableRow = ({ order }) => {
 
       {/* 🔍 دکمه جزئیات */}
       <td className="py-4 px-2">
+        {/* FIXME user/order/id */}
         <Link to={`/orders/${order._id}`}>
           <button className="bg-[var(--color-pink-secondry)] hover:bg-[var(--button-primary)] hover:cursor-pointer text-[var(--color-white)] dark:text-[var(--color-white)] text-xs font-semibold py-1 px-3 rounded-full transition-colors">
             جزئیات
