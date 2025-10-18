@@ -17,6 +17,7 @@ import UserCheckout from './pages/UserCheckout';
 import ProductPage from './pages/ProductPage';
 import AdminAllProducts from './pages/AdminAllProducts';
 import UserSingleOrder from './pages/UserSingleOrder';
+import PaymentMock from './pages/PaymentMock';
 
 function App() {
   return (
@@ -66,6 +67,10 @@ function App() {
             path="/orders/:id"
             element={<UserSingleOrder />}
           />
+          {/* <Route
+            path="/orders/PaymentMock"
+            element={<PaymentMock />}
+          /> */}
 
           <Route
             path="user/favorites"

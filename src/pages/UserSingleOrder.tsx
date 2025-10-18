@@ -70,10 +70,10 @@ const UserSingleOrder = () => {
     return <div className="text-center mt-10">در حال بارگذاری...</div>;
 
   return (
-    <div className="flex flex-row gap-20 mr-18 mt-15  ">
-      <div className=" w-1/2 h-[20%] border border-[var(--color-gray)] p-8">
+    <div className="flex flex-row gap-20 mr-18 mt-15 justify-center ">
+      <div className=" w-[55%] h-[20%] border border-[var(--color-bg-dark-status-tape)] p-8 rounded-2xl ">
         <table className=" w-full text-sm text-gray-700 table-fixed  p-5 ">
-          <thead className=" text-[car(--color-black)] dark:text-[var(--color-white)] border-b-1">
+          <thead className=" text-[car(--color-black)] dark:text-[var(--color-white)] border-b-1 border-[var(--color-bg-dark-status-tape)]">
             <tr className="  ">
               <th className="px-4 py-2 text-right">عکس</th>
               <th className="px-4 py-2 text-right">نام محصول</th>
@@ -83,16 +83,31 @@ const UserSingleOrder = () => {
             </tr>
           </thead>
           <tbody>
-            {singleOrder.orderItems.length > 0 && (
-              <UserSingleDetailsShop
-                key={singleOrder.orderItems[0]._id}
-                image={`${import.meta.env.VITE_APP_BASE_URL}/../uploads/${
-                  singleOrder.orderItems[0].image
-                }`}
-                name={singleOrder.orderItems[0].name}
-                quantity={singleOrder.orderItems[0].qty}
-                price={Number(singleOrder.orderItems[0].price)}
-              />
+            {singleOrder.orderItems.length > 0 ? (
+              singleOrder.orderItems.map((item) => (
+                <UserSingleDetailsShop
+                  key={item._id}
+                  image={
+                    item.image
+                      ? `${import.meta.env.VITE_APP_BASE_URL}/../uploads/${
+                          item.image
+                        }`
+                      : '/path/to/fallback-image.jpg'
+                  }
+                  name={item.name}
+                  quantity={item.qty}
+                  price={Number(item.price)}
+                />
+              ))
+            ) : (
+              <tr>
+                <td
+                  colSpan={5}
+                  className="text-center py-4"
+                >
+                  هیچ محصولی در سفارش وجود ندارد
+                </td>
+              </tr>
             )}
           </tbody>
         </table>
@@ -107,6 +122,7 @@ const UserSingleOrder = () => {
         tax={singleOrder.taxPrice.toLocaleString()}
         m={singleOrder.shippingPrice.toLocaleString()}
         finalPrice={singleOrder.totalPrice.toLocaleString()}
+        isDelivered={singleOrder.isDelivered}
       />
     </div>
   );

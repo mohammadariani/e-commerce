@@ -10,6 +10,7 @@ interface Details {
   tax: string;
   m: string;
   finalPrice: string;
+  isDelivered: boolean;
 }
 const CheckoutDetails = ({
   OrderNumber,
@@ -21,6 +22,7 @@ const CheckoutDetails = ({
   tax,
   m,
   finalPrice,
+  isDelivered,
 }: Details) => {
   return (
     <div className="w-[25%] flex flex-col gap-6">
@@ -61,9 +63,15 @@ const CheckoutDetails = ({
           </p>
         </div>
       </div>
-      <div className="w-full dark:bg-[var(--color-bg-dark-status-tape)]  bg-[var(--color-bg-light-status-tape)] py-2 px-2 rounded-md border dark:border-[#CED2D7] ">
-        <p className="text-[var(--color-black)] dark:text-[var(--color-white)]">
-          Status
+      <div
+        className={`w-full py-2 px-2 rounded-md border dark:border-[#CED2D7] ${
+          isDelivered
+            ? 'bg-[var(--color-success-button)]'
+            : 'bg-[var(--color-isDelivered-status)]'
+        }`}
+      >
+        <p className="text-[var(--color-black)] dark:text-[var(--color-white)] text-center">
+          {isDelivered ? 'ارسال‌شده' : 'ارسال‌نشده'}
         </p>
       </div>
       {/* 3 */}
@@ -106,14 +114,11 @@ const CheckoutDetails = ({
         </div>
       </div>
       {/* 4 */}
-      {/* FIXME shopping progress step 2 I need to ask a question from mohammadReza and Arman to know what should I do here? */}
-      <NavLink to="/user/shopping-progress">
-        {({ isActive }) => (
-          <button className="w-full bg-[var(--color-pink-secondry)] hover:cursor-pointer hover:bg-[var(--button-primary)] rounded-full py-2 px-8">
-            پرداخت
-          </button>
-        )}
-      </NavLink>
+      {/*  shopping progress step 2 I need to ask a question from mohammadReza and Arman to know what should I do here? */}
+
+      <button className="w-full bg-[var(--color-pink-secondry)] hover:cursor-pointer hover:bg-[var(--button-primary)] rounded-full py-2 px-8">
+        پرداخت
+      </button>
     </div>
   );
 };
