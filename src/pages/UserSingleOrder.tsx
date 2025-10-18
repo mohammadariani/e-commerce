@@ -3,16 +3,57 @@ import { useEffect, useState } from 'react';
 import UserSingleDetailsShop from '../components/UserSingleDetailsShop';
 import { getUserSingleOrder } from '../api/requests/orderUser';
 import { useParams } from 'react-router-dom';
-import type { OrderProps } from './OrdersTableRow';
+// import type { OrderProps } from './OrdersTableRow';
+
+interface OrderItem {
+  name: string;
+  qty: number;
+  price: number;
+  image: string;
+  product: string;
+  _id: string;
+}
+
+interface User {
+  _id: string;
+  username: string;
+  email: string;
+}
+
+interface ShippingAddress {
+  address: string;
+  city: string;
+  postalCode: string;
+}
+
+interface Order {
+  _id: string;
+  orderItems: OrderItem[];
+  user: User;
+  shippingAddress: ShippingAddress;
+  itemsPrice: number;
+  taxPrice: number;
+  shippingPrice: number;
+  totalPrice: number;
+  isPaid: boolean;
+  isDelivered: boolean;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
 
 const UserSingleOrder = () => {
   const { id } = useParams();
 
-  const [singleOrder, setSingleOrder] = useState<any>(null);
+  const [singleOrder, setSingleOrder] = useState<Order | null>(null);
 
   useEffect(() => {
     const fetchSingleOrderMine = async () => {
       try {
+        if (!id) {
+          console.error('Order ID is undefined');
+          return;
+        }
         const data = await getUserSingleOrder(id);
         if (data && data._id) {
           setSingleOrder(data);
@@ -25,7 +66,8 @@ const UserSingleOrder = () => {
     };
     fetchSingleOrderMine();
   }, [id]);
-  if (!singleOrder) return;
+  if (!singleOrder)
+    return <div className="text-center mt-10">در حال بارگذاری...</div>;
 
   return (
     <div className="flex flex-row gap-20 mr-18 mt-15  ">
@@ -41,14 +83,18 @@ const UserSingleOrder = () => {
             </tr>
           </thead>
           <tbody>
-            {singleOrder.orderItems.map((item) => (
+            {/* FIXME we neew to use the first one and image is not correct */}
+            {singleOrder.orderItems.length > 0 && (
               <UserSingleDetailsShop
-                image={item.image}
-                name={item.title}
-                quantity={item.quantity}
-                price={Number(item.price)}
+                key={singleOrder.orderItems[0]._id}
+                image={`${import.meta.env.VITE_APP_BASE_URL}/../uploads/${
+                  singleOrder.orderItems[0].image
+                }`}
+                name={singleOrder.orderItems[0].name}
+                quantity={singleOrder.orderItems[0].qty}
+                price={Number(singleOrder.orderItems[0].price)}
               />
-            ))}
+            )}
           </tbody>
         </table>
       </div>
@@ -56,8 +102,8 @@ const UserSingleOrder = () => {
         OrderNumber={singleOrder._id}
         name={singleOrder.user.username}
         email={singleOrder.user.email}
-        address={`${singleOrder.shippingAddress.city} - ${singleOrder.shippingAddress.address}`}
-        howToPay={singleOrder.isPaid ? 'پرداخت آنلاین' : 'در انتظار پرداخت'}
+        address={`${singleOrder.shippingAddress.city}-${singleOrder.shippingAddress.address}`}
+        howToPay={singleOrder.isPaid ? `در انتظار پرداخت` : ` پرداخت آنلاین `}
         price={singleOrder.itemsPrice.toLocaleString()}
         tax={singleOrder.taxPrice.toLocaleString()}
         m={singleOrder.shippingPrice.toLocaleString()}
@@ -66,7 +112,5 @@ const UserSingleOrder = () => {
     </div>
   );
 };
-// function useEffect(arg0: () => void, arg1: never[]) {
-//   throw new Error('Function not implemented.');
-// }
+
 export default UserSingleOrder;
