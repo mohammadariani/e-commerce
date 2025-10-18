@@ -59,7 +59,7 @@ const CheckoutDetails = ({
           </p>
         </div>
       </div>
-      <div className="w-full dark:bg-[var(--color-bg-dark-status-tape)]  bg-[var(--color-bg-light-status-tape)] py-2 px-2 rounded-md border dark:border-[#3F4043] ">
+      <div className="w-full dark:bg-[var(--color-bg-dark-status-tape)]  bg-[var(--color-bg-light-status-tape)] py-2 px-2 rounded-md border dark:border-[#CED2D7] ">
         <p className="text-[var(--color-black)] dark:text-[var(--color-white)]">
           Status
         </p>
