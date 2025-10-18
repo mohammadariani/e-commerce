@@ -6,6 +6,7 @@ type ProductCardProps = {
   brand: string;
   price: number | string;
   description: string;
+  id: string
 };
 
 import { FaShoppingCart } from "react-icons/fa";
@@ -17,10 +18,12 @@ const ProductsPageProductCard = ({
   brand,
   price,
   description,
+  id
 }: ProductCardProps) => {
   return (
     <Link
-      to="/products/1"
+      to={`/products/${id}`}
+      state={id}
       className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit"
     >
       <div className="relative">

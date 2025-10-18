@@ -1,57 +1,56 @@
-import { FaStar, FaRegStar, FaStarHalfAlt } from 'react-icons/fa';
-import type { Product } from '../productData';
+import { FaStar, FaRegStar, FaStarHalfAlt } from "react-icons/fa";
 
 interface RatingDisplayProps {
-  productData: Product[];
-  selectedId?: number;
+  rating?: number;
 }
 
-function RatingDisplay({ productData, selectedId = 1 }: RatingDisplayProps) {
-  const selectedProduct = productData.find((p) => p.id === selectedId);
-  const value = selectedProduct?.rating ?? 0;
+function RatingDisplay({ rating = 0 }: RatingDisplayProps) {
   const maxStars = 5;
-  const fullStars = Math.floor(value);
-  const decimal = value - fullStars;
+  const fullStars = Math.floor(rating);
+  const decimal = rating - fullStars;
 
   return (
-    <div
-      className="flex flex-row"
-      dir="ltr"
-    >
+    <div className="flex flex-row" dir="ltr">
       {Array(maxStars)
         .fill(null)
         .map((_, index) => {
           const starNumber = index + 1;
-          return starNumber <= fullStars ? (
-            <FaStar
-              key={index}
-              style={{ color: 'gold' }}
-            />
-          ) : starNumber > fullStars + 1 ? (
-            <FaRegStar
-              key={index}
-              style={{ color: 'gray' }}
-            />
-          ) : decimal > 0 ? (
-            decimal >= 0.5 ? (
-              <FaStarHalfAlt
-                key={index}
-                style={{ color: 'gold' }}
-              />
-            ) : (
-              <div
-                key={index}
-                style={{ width: `${decimal * 100}%`, overflow: 'hidden' }}
-              >
-                <FaStar style={{ color: 'gold' }} />
-              </div>
-            )
-          ) : (
-            <FaRegStar
-              key={index}
-              style={{ color: 'gray' }}
-            />
-          );
+          
+          if (starNumber <= fullStars) {
+            return <FaStar key={index} style={{ color: "gold" }} />;
+          } else if (starNumber > fullStars + 1) {
+            return <FaRegStar key={index} style={{ color: "gray" }} />;
+          } else {
+            // ستاره وسط (نیمه‌پر)
+            if (decimal >= 0.5) {
+              return <FaStarHalfAlt key={index} style={{ color: "gold" }} />;
+            } else if (decimal > 0) {
+              return (
+                <div
+                  key={index}
+                  style={{
+                    position: "relative",
+                    display: "inline-block",
+                    width: "1em",
+                    overflow: "hidden"
+                  }}
+                >
+                  <FaRegStar style={{ color: "gray", position: "absolute" }} />
+                  <div
+                    style={{
+                      width: `${decimal * 100}%`,
+                      overflow: "hidden",
+                      position: "relative"
+                    }}
+                  >
+                    <FaStar style={{ color: "gold" }} />
+                  </div>
+                </div>
+              );
+            } else {
+              return <FaRegStar key={index} style={{ color: "gray" }} />;
+            }
+          }
         })}
     </div>
   );

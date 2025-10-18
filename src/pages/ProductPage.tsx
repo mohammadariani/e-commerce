@@ -1,12 +1,14 @@
-import SingleProductInformation from '../components/SingleProductInformation';
-
-import ProductPageQuoteForm from '../components/ProductPageQuoteForm';
+import SingleProductInformation from "../components/SingleProductInformation";
+import { useParams } from "react-router-dom";
+import ProductPageQuoteForm from "../components/ProductPageQuoteForm";
 
 const ProductPage = () => {
+  const { id } = useParams<{ id: string }>();
+
   return (
     <div>
-      <SingleProductInformation  />
-      <ProductPageQuoteForm />
+      <SingleProductInformation id={id} />
+      <ProductPageQuoteForm id={id} />
     </div>
   );
 };
