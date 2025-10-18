@@ -1,5 +1,10 @@
 import { useState } from "react";
 import { toast } from "react-hot-toast";
+import { useForm } from "react-hook-form";
+import { createProduct, uploadimage } from "../api/requests/AdminCreateProduct";
+import { allCategories } from "../api/requests/getAllCategories";
+import {useEffect } from "react";
+
 
 type FormData = {
   name: string;
@@ -9,11 +14,37 @@ type FormData = {
   quantity: number;
   balance: string;
 };
-import { useForm } from "react-hook-form";
-import { createProduct, uploadimage } from "../api/requests/AdminCreateProduct";
+
+type Category = {
+  _id: string;
+  name: string;
+};
+
+
+
 const AdminProductCreate = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+
+
+ useEffect(() => {
+  const fetchCategories = async () => {
+    try {
+      const data = await allCategories(); // استفاده از axios instance
+      setCategories(data);
+    } catch (error) {
+      console.error("خطا در دریافت دسته‌بندی‌ها:", error);
+      toast.error("❌ خطا در دریافت دسته‌بندی‌ها");
+    }
+  };
+  fetchCategories();
+}, []);
+
+
+
+
+
 
   const {
     register,
@@ -32,6 +63,7 @@ const AdminProductCreate = () => {
 
       const uploadResponse = await uploadimage(selectedFile);
       const imageName = uploadResponse.image;
+      
 
       const productData = {
         name: data.name,
@@ -42,16 +74,20 @@ const AdminProductCreate = () => {
         image: imageName,
       };
 
-      console.log(productData);
-      
+    
 
-      await createProduct(productData);
 
-      toast.success("✅ محصول با موفقیت ساخته شد!");
-
+     const createProductRespanse = await createProduct(productData);
+     
+     
+      if (createProductRespanse) {
+      toast.success("✅ محصول با موفقیت ساخته شد!")
       reset();
       setSelectedFile(null);
       setImagePreview(null);
+     }
+      
+   
 
     } catch (error) {
       console.error(error);
@@ -121,7 +157,7 @@ const AdminProductCreate = () => {
         )}
 
         <div className="flex flex-col gap-2">
-          <label className=" text-black dark:text-white">نام</label>
+          <label className="font-semibold text-black dark:text-white">نام</label>
           <input
             {...register("name", { required: "نام محصول را وارد کنید" })}
             placeholder="نام محصول را وارد کنید"
@@ -131,7 +167,7 @@ const AdminProductCreate = () => {
         </div>
         <div className="flex gap-7 w-full">
           <div className="flex flex-col w-full gap-3">
-            <label className=" text-black dark:text-white">قیمت</label>
+            <label className="font-semibold text-black dark:text-white">قیمت</label>
             <input
               {...register("price", { required: "قیمت را وارد کنید" })}
               className="p-2  bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
@@ -139,18 +175,31 @@ const AdminProductCreate = () => {
               type="text"
             ></input>
           </div>
-          <div className="flex flex-col w-full gap-3">
-            <label className=" text-black dark:text-white">برند</label>
-            <input
-              {...register("category", { required: "دسته بندی را وارد کنید" })}
-              className="p-2  bg-white border border-[#E5E7EB]  text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
-              placeholder="برند محصول را وارد کنید"
-              type="text"
-            ></input>
-          </div>
+
+
+
+                  <div className="flex flex-col w-full gap-3">
+          <label className="font-semibold text-black dark:text-white">دسته‌بندی</label>
+          <select
+            {...register("category", { required: "دسته‌بندی را انتخاب کنید" })}
+            className="p-2 bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+          >
+            <option value="">یک دسته‌بندی انتخاب کنید</option>
+             {categories?.map((cat) => (
+           <option key={cat._id} value={cat._id}>
+                  {cat.name}
+           </option>
+        ))}
+          </select>
+        </div>
+
+
+
+
+
         </div>
         <div className="flex flex-col gap-3">
-          <label className=" text-black dark:text-white">توضیحات</label>
+          <label className="font-semibold text-black dark:text-white">توضیحات</label>
           <textarea
             {...register("description", {
               required: "توضیحات محصول را وارد کنید",
@@ -161,7 +210,7 @@ const AdminProductCreate = () => {
         </div>
         <div className="flex w-full gap-3">
           <div className="flex flex-col w-full gap-3">
-            <label className=" text-black dark:text-white">
+            <label className="font-semibold text-black dark:text-white">
               تعداد قابل خرید
             </label>
             <input
@@ -174,7 +223,7 @@ const AdminProductCreate = () => {
             ></input>
           </div>
           <div className="flex flex-col w-full gap-3">
-            <label className=" text-black dark:text-white">موجودی</label>
+            <label className="font-semibold text-black dark:text-white">موجودی</label>
             <input
               className="p-2  bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
               type="number"
