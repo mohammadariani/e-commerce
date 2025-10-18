@@ -103,7 +103,7 @@ const OrdersTableRow = ({ order }: { order: OrderProps }) => {
 
       {/* 🔍 دکمه جزئیات */}
       <td className="py-4 px-2">
-        {/* FIXME user/order/id */}
+        {/*  user/order/id */}
         <Link to={`/orders/${order._id}`}>
           <button className="bg-[var(--color-pink-secondry)] hover:bg-[var(--button-primary)] hover:cursor-pointer text-[var(--color-white)] dark:text-[var(--color-white)] text-xs font-semibold py-1 px-3 rounded-full transition-colors">
             جزئیات

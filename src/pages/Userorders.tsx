@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import OrdersTableRow from './OrdersTableRow';
 import { getOrderUserAllMine } from '../api/requests/orderUser';
 
-// FIXME  logic here
+
 export default function UserOrders() {
   const [orders, setOrders] = useState([]);
 

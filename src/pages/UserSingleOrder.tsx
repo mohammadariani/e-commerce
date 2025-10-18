@@ -83,7 +83,6 @@ const UserSingleOrder = () => {
             </tr>
           </thead>
           <tbody>
-            {/* FIXME we neew to use the first one and image is not correct */}
             {singleOrder.orderItems.length > 0 && (
               <UserSingleDetailsShop
                 key={singleOrder.orderItems[0]._id}

@@ -1,3 +1,5 @@
+import { NavLink } from 'react-router-dom';
+
 interface Details {
   OrderNumber: string;
   name: string;
@@ -104,9 +106,14 @@ const CheckoutDetails = ({
         </div>
       </div>
       {/* 4 */}
-      <button className="bg-[var(--button-primary)] rounded-full py-2 px-8">
-        پرداخت
-      </button>
+      {/* FIXME shopping progress step 2 I need to ask a question from mohammadReza and Arman to know what should I do here? */}
+      <NavLink to="/user/shopping-progress">
+        {({ isActive }) => (
+          <button className="w-full bg-[var(--color-pink-secondry)] hover:cursor-pointer hover:bg-[var(--button-primary)] rounded-full py-2 px-8">
+            پرداخت
+          </button>
+        )}
+      </NavLink>
     </div>
   );
 };
