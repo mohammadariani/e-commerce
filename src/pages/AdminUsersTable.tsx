@@ -1,42 +1,94 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdminUsersTableRow from "../components/AdminUsersTableRow";
+import { getAllUsers } from "../api/requests/AdminUsers";
+import toast from "react-hot-toast";
 // import { CiMenuBurger } from "react-icons/ci";
 
-const usersList = [
-  {
-    id: "1238912389123789128379",
-    name: "Ali Mousavi",
-    email: "Ali.mousavi@gmail.com",
-    isAdmin: true,
-  },
-  {
-    id: "2238912389123789128379",
-    name: "مهدی حسینی",
-    email: "mahdihoseini@gmail.com",
-    isAdmin: false,
-  },
-  {
-    id: "3238912389123789128379",
-    name: "شاهرخ",
-    email: "Example@gmail.com",
-    isAdmin: false,
-  },
-];
+// const usersList = [
+//   {
+//     id: "1238912389123789128379",
+//     name: "Ali Mousavi",
+//     email: "Ali.mousavi@gmail.com",
+//     isAdmin: true,
+//   },
+//   {
+//     id: "2238912389123789128379",
+//     name: "مهدی حسینی",
+//     email: "mahdihoseini@gmail.com",
+//     isAdmin: false,
+//   },
+//   {
+//     id: "3238912389123789128379",
+//     name: "شاهرخ",
+//     email: "Example@gmail.com",
+//     isAdmin: false,
+//   },
+// ];
 
 const AdminUsersTable = () => {
-  const [users, setUsers] = useState(usersList);
+  // const [users, setUsers] = useState(usersList);
+  const [allUsers, setAllUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const usersPerPage = 10;
 
-  const editUser = (id: string, field: "name" | "email", value: string) => {
-    setUsers((prev) =>
-      prev.map((user) =>
-        user.id.toString() === id ? { ...user, [field]: value } : user
-      )
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const users = await getAllUsers();
+        setAllUsers(users.data);
+      } catch (error) {
+        console.error("have error in fetching users:", error);
+        toast.error("خطا در دریافت کاربران ⚠️");
+      }
+    };
+    fetchUsers();
+  }, []);
+  // if (loading)
+  //   return (
+  //     <div className="min-h-screen flex items-center justify-center text-gray-300">
+  //       در حال بارگذاری کاربران...
+  //     </div>
+  //   );
+
+  if (!allUsers || allUsers.length === 0)
+    return (
+      <div className="min-h-screen flex items-center justify-center text-gray-300">
+        هنوز کاربری ثبت نشده است
+      </div>
+    );
+
+  const indexOfLastUser = currentPage * usersPerPage;
+  const indexOfFirstUser = indexOfLastUser - usersPerPage;
+  const currentUsers = allUsers.slice(indexOfFirstUser, indexOfLastUser);
+
+  const totalPages = Math.ceil(allUsers.length / usersPerPage);
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) setCurrentPage((prev) => prev - 1);
+  };
+
+  const handleUpdateUser = (id, updatedData) => {
+    setAllUsers((prev) =>
+      prev.map((user) => (user.id === id ? { ...user, ...updatedData } : user))
     );
   };
 
-  const deleteUser = (id: string) => {
-    setUsers((prev) => prev.filter((user) => user.id !== id));
-  };
+  // const editUser = (id: string, field: "name" | "email", value: string) => {
+  //   setUsers((prev) =>
+  //     prev.map((user) =>
+  //       user.id.toString() === id ? { ...user, [field]: value } : user
+  //     )
+  //   );
+  // };
+
+  // const deleteUser = (id: string) => {
+  //   setUsers((prev) => prev.filter((user) => user.id !== id));
+  // };
 
   return (
     <div className="w-full flex items-start justify-center mt-[50px]">
@@ -68,11 +120,11 @@ const AdminUsersTable = () => {
             </tr>
           </thead>
           <tbody>
-            {users.map((user) => (
+            {currentUsers.map((user) => (
               <AdminUsersTableRow
                 key={user.id}
                 id={user.id}
-                name={user.name}
+                name={user.username}
                 email={user.email}
                 isAdmin={user.isAdmin}
                 editUser={editUser}
