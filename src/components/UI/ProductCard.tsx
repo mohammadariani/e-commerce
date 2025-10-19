@@ -37,7 +37,7 @@ const ProductCard = (props: ProductCardProps) => {
       to={`/products/${productId}`}
       className=" relative grid w-full max-w-[350px] h-[296px] gap-2 rounded-3xl cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
     >
-      {/* DONE size of image  */}
+      {/*  size of image  */}
       <img
         className="w-full  h-[296px] mx-auto dark:bg-[var(] object-fit rounded-xl "
         src={productImg}

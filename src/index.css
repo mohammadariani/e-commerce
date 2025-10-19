@@ -17,7 +17,10 @@
     --color-darkGray-bgCard: #303233;
     --color-sending-button: #00b8d9;
     --color-success-button: #22c55e;
-    --color-notSent-button: #b71d18;
+    --color-notSent-button: #ffc400e1;
+    --color-isDelivered-status: #b71d18;
+    --color-bg-dark-status-tape: #1f2937;
+    --color-bg-light-status-tape: #e6e8eb;
   }
 }
 @font-face {

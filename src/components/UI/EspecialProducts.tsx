@@ -74,7 +74,6 @@ const HomePageUserEspecialGrid = () => {
               productIsFavorited={product.isFavorited || false} 
             />
           ))}
-
         <div></div>
         {Array.isArray(products) &&
           products.slice(4, 6).map((product: any) => (

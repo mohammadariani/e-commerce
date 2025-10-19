@@ -1,47 +1,27 @@
 /////create by mohammad ariani asl///
 import { useEffect, useState } from 'react';
 import OrdersTableRow from './OrdersTableRow';
+import { getOrderUserAllMine } from '../api/requests/orderUser';
 
-const orders = [
-  {
-    id: 1,
-    image: '/phone1.webp',
-    name: 'Apple iPhone 14 Pro',
-    date: '۱۴۰۴/۰۴/۳۱',
-    price: '999.00',
-    paymentStatus: 'پرداخت شده',
-    shippingStatus: 'در حال ارسال',
-  },
-  {
-    id: 2,
-    image: '/phone2.webp',
-    name: 'Apple MacBook Air M2',
-    date: '۱۴۰۴/۰۴/۳۱',
-    price: '999.00',
-    paymentStatus: 'پرداخت نشده',
-    shippingStatus: 'ارسال شده',
-  },
-  {
-    id: 3,
-    image: '/phone4.webp',
-    name: 'Apple iPad Pro 12.9-inch',
-    date: '۱۴۰۴/۰۴/۳۱',
-    price: '999.00',
-    paymentStatus: 'پرداخت نشده',
-    shippingStatus: 'ارسال نشده',
-  },
-];
-// FIXME  logic here
-// api call -
-// hover جزئیات
-// - light/dark mode colors
 
 export default function UserOrders() {
-  // const [order, setOrder] = useState([]);
+  const [orders, setOrders] = useState([]);
 
-  // useEffect(() => {
-  //   const resOrder = api.get('/orders/');
-  // });
+  useEffect(() => {
+    const fetchAllOrderMine = async () => {
+      try {
+        const data = await getOrderUserAllMine();
+        if (Array.isArray(data)) {
+          setOrders(data);
+        } else {
+          console.error('Data is not an array:', data);
+        }
+      } catch (error) {
+        console.error('Error fetching orders:', error);
+      }
+    };
+    fetchAllOrderMine();
+  }, []);
 
   return (
     <div
@@ -87,12 +67,23 @@ export default function UserOrders() {
             </thead>
 
             <tbody>
-              {orders.map((order) => (
-                <OrdersTableRow
-                  key={order.id}
-                  order={order}
-                />
-              ))}
+              {orders.length > 0 ? (
+                orders.map((order: any) => (
+                  <OrdersTableRow
+                    key={order._id}
+                    order={order}
+                  />
+                ))
+              ) : (
+                <tr>
+                  <td
+                    colSpan="7"
+                    className="py-6 text-gray-500"
+                  >
+                    هیچ سفارشی یافت نشد
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
