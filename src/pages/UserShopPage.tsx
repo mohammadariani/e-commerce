@@ -148,6 +148,7 @@ export default function UserShopPage() {
           {paginatedProducts.map((product) => (
             <ProductsPageProductCard
               key={product._id}
+              id={product._id}
               image={product.image}
               title={product.name}
               brand={product.brand}

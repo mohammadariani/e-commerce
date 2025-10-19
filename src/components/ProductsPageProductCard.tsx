@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
-import {getProductCategory} from "../api/requests/productCategory"
+import { FaShoppingCart } from "react-icons/fa";
+import { FiHeart } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import getProductCategory from "../api/requests/productCategory";
 
 type ProductCardProps = {
   image: string;
@@ -10,11 +13,10 @@ type ProductCardProps = {
   id: string
 };
 
-import { FaShoppingCart } from "react-icons/fa";
-import { FiHeart } from "react-icons/fi";
-import { useEffect, useState } from "react";
 
 const ProductsPageProductCard = ({
+  key,
+  id,
   image,
   title,
   brand,
