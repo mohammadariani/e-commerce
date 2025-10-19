@@ -1,23 +1,24 @@
-import MainLayout from './layout/MainLayout';
-import { Route, Routes } from 'react-router';
-import HomePageUser from './pages/HomePageUser';
-import ShoppingProgress from './pages/shoppingProgress';
-import UserProfile from './pages/UserProfile';
-import Login from './pages/Login';
-import AdminDashboard from './pages/AdminDashboard';
-import Register from './pages/Register';
-import UserShopPage from './pages/UserShopPage';
-import { UserCard } from './pages/UserCart';
-import FavoritePage from './pages/FavoritePage';
-import AdminUsersTable from './pages/AdminUsersTable';
-import UserOrders from './pages/Userorders';
-import AdminProductCreate from './pages/AdminProductCreate';
-import AdminAllOrders from './pages/AdminAllOrders';
-import UserCheckout from './pages/UserCheckout';
-import ProductPage from './pages/ProductPage';
-import AdminAllProducts from './pages/AdminAllProducts';
-import AdminSingleOrder from './pages/AdminSingleOrder';
-import AdmineditProduct from './pages/AdmineditProduct';
+import MainLayout from "./layout/MainLayout";
+import { Route, Routes } from "react-router";
+import HomePageUser from "./pages/HomePageUser";
+import ShoppingProgress from "./pages/shoppingProgress";
+import UserProfile from "./pages/UserProfile";
+import Login from "./pages/Login";
+import AdminDashboard from "./pages/AdminDashboard";
+import Register from "./pages/Register";
+import UserShopPage from "./pages/UserShopPage";
+import { UserCard } from "./pages/UserCart";
+import FavoritePage from "./pages/FavoritePage";
+import AdminUsersTable from "./pages/AdminUsersTable";
+import UserOrders from "./pages/Userorders";
+import AdminProductCreate from "./pages/AdminProductCreate";
+import AdminAllOrders from "./pages/AdminAllOrders";
+import UserCheckout from "./pages/UserCheckout";
+import ProductPage from "./pages/ProductPage";
+import AdminAllProducts from "./pages/AdminAllProducts";
+import AdminSingleOrder from "./pages/AdminSingleOrder";
+import UserSingleOrder from './pages/UserSingleOrder';
+
 
 function App() {
   return (
@@ -62,6 +63,10 @@ function App() {
           <Route
             path="user/orders"
             element={<UserOrders />}
+          />
+          <Route
+            path="/orders/:id"
+            element={<UserSingleOrder />}
           />
           <Route
             path="user/favorites"

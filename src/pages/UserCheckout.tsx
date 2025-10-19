@@ -72,8 +72,8 @@ const UserCheckout = () => {
           <thead className=" text-gray-900 dark:text-[var(--color-white)] border-b-1">
             <tr className="  ">
               <th className="px-4 py-2 text-right">عکس</th>
-              <th className="px-4 py-2 text-right">نام محصول</th>
-              <th className="px-4 py-2 text-center">تعداد</th>
+              <th className="px-4 py-2 text-right ">نام محصول</th>
+              <th className="px-4 py-2 text-center ">تعداد</th>
               <th className="px-4 py-2 text-left">قیمت</th>
               <th className="px-4 py-2 text-left">قیمت نهایی</th>
             </tr>
