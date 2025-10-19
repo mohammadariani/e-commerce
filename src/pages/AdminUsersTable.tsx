@@ -1,45 +1,38 @@
 import { useEffect, useState } from "react";
 import AdminUsersTableRow from "../components/AdminUsersTableRow";
 import { getAdminAllUsers } from "../api/requests/allUsers";
-// import { CiMenuBurger } from "react-icons/ci";
-
-const usersList = [
-  {
-    id: "1238912389123789128379",
-    name: "Ali Mousavi",
-    email: "Ali.mousavi@gmail.com",
-    isAdmin: true,
-  },
-  {
-    id: "2238912389123789128379",
-    name: "مهدی حسینی",
-    email: "mahdihoseini@gmail.com",
-    isAdmin: false,
-  },
-  {
-    id: "3238912389123789128379",
-    name: "شاهرخ",
-    email: "Example@gmail.com",
-    isAdmin: false,
-  },
-];
+import HandlePagePagination from "../components/HandlePagePagination";
 
 const AdminUsersTable = () => {
-  const [users, setUsers] = useState([]);
-  useEffect(()=>{
-    const fetchUsers = async ()=>{
+  const [users, setUsers] = useState<any[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const usersPerPage = 10;
+
+  useEffect(() => {
+    const fetchUsers = async () => {
       try {
         const res = await getAdminAllUsers();
-        console.log(1)
-        console.log(res)
-        setUsers(res)
-
+        console.log("Fetched users:", res);
+        setUsers(res); 
       } catch (error) {
-        console.error("issue in fetching all users!")
+        console.error(" issue in fetching all users:", error);
       }
-    }
-    fetchUsers()
-  },[])
+    };
+    fetchUsers();
+  }, []);
+
+  const indexOfLastUser = currentPage * usersPerPage;
+  const indexOfFirstUser = indexOfLastUser - usersPerPage;
+  const currentUsers = users.slice(indexOfFirstUser, indexOfLastUser);
+
+  const totalPages = Math.ceil(users.length / usersPerPage);
+
+  const handleUpdateUser = (id: string, updatedData: any) => {
+    setUsers((prev) =>
+      prev.map((user) => (user.id === id ? { ...user, ...updatedData } : user))
+    );
+  };
+
   const editUser = (id: string, field: "name" | "email", value: string) => {
     setUsers((prev) =>
       prev.map((user) =>
@@ -53,13 +46,10 @@ const AdminUsersTable = () => {
   };
 
   return (
-    <div className="w-full flex items-start justify-center mt-[50px]">
+    <div className="w-full flex flex-col items-center mt-[50px]">
       <div className="max-w-[1500px] w-full px-4">
-        {/* <div className=" flex justify-end ">
-          <CiMenuBurger className="text-black dark:text-[var(--color-white)] bg-[#E6E8EB] dark:bg-[#151515] w-[40px] h-[40px] p-2 rounded-xl cursor-pointer" />
-        </div> */}
         <table
-          className="w-full  table-fixed border-separate border-spacing-y-8 text-[var(--color-black)] dark:text-[var(--color-white)]"
+          className="w-full table-fixed border-separate border-spacing-y-8 text-[var(--color-black)] dark:text-[var(--color-white)]"
           dir="rtl"
         >
           <thead>
@@ -82,7 +72,7 @@ const AdminUsersTable = () => {
             </tr>
           </thead>
           <tbody>
-            {users.map((user) => (
+            {currentUsers.map((user) => (
               <AdminUsersTableRow
                 key={user.id}
                 id={user.id}
@@ -96,6 +86,16 @@ const AdminUsersTable = () => {
           </tbody>
         </table>
       </div>
+
+      {totalPages > 1 && (
+        <div className="mt-6">
+          <HandlePagePagination
+            page={currentPage}
+            totalPages={totalPages}
+            handlePageChange={(newPage) => setCurrentPage(newPage)}
+          />
+        </div>
+      )}
     </div>
   );
 };
