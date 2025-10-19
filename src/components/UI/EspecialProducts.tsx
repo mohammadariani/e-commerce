@@ -62,7 +62,7 @@ const HomePageUserEspecialGrid = () => {
         </Button>
       </div>
 
-      <div className="grid grid-cols-4 gap-y-6 ">
+      <div className="grid grid-cols-4 gap-y-15 mt-4">
         {Array.isArray(products) &&
           products.slice(0, 4).map((product: any) => (
             <ProductCard

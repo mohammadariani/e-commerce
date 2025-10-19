@@ -28,7 +28,7 @@ function App() {
           <Route path="register" element={<Register />} />
           <Route path="user/home" element={<HomePageUser />} />
           <Route path="products" element={<UserShopPage />} />
-          <Route path="products/:productId" element={<ProductPage />} /> 
+          <Route path="products/:id" element={<ProductPage />} /> 
           <Route path="user/basket" element={<UserCard />} />
           <Route path="user/profile" element={<UserProfile />} />
           <Route path="user/orders" element={<UserOrders />} />

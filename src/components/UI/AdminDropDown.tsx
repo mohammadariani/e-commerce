@@ -14,6 +14,7 @@ export default function AdminDropDown() {
     { id: 2, title: "محصول جدید", to: "/admin/product-create" },
     { id: 3, title: "مدیریت کاربران", to: "/admin/users" },
     { id: 4, title: "سفارشات", to: "/admin/orders" },
+    { id: 5, title: "محصولات", to: "/admin/allproduct" },
     { id: 6, title: "خروج از حساب", to: "/login" },
   ];
 
