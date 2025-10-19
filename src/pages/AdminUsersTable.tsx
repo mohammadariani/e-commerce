@@ -51,6 +51,10 @@ const AdminUsersTable = () => {
     }
   };
 
+  const changeRole = (id:string)=>{
+    
+  }
+
   return (
     <div className="w-full flex flex-col items-center mt-[50px]">
       <div className="max-w-[1500px] w-full px-4">
@@ -77,6 +81,7 @@ const AdminUsersTable = () => {
                 isAdmin={user.isAdmin}
                 editUser={() => {}}
                 deleteUser={() => deleteUser(user._id, user.isAdmin)}
+                changeRole = {()=>changeRole(user._id)}
               />
             ))}
           </tbody>

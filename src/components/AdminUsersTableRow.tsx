@@ -19,6 +19,7 @@ const AdminUsersTableRow = ({
   isAdmin,
   editUser,
   deleteUser,
+  changeRole
 }: AdminUsersTableRowProps) => {
   const [editingField, setEditingField] = useState<"name" | "email" | null>(
     null
@@ -121,6 +122,7 @@ const AdminUsersTableRow = ({
           <button
           title="change role"
           className="cursor-pointer"
+          onClick={()=>changeRole(id)}
           >
             <FaLock className="mr-3 text-yellow-300 hover:text-yellow-500" />
           </button>
