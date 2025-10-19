@@ -1,8 +1,7 @@
-// ✔️
-// آرایه ای از آبجکت های کارد ها
-// src/data/productData.ts
 export interface Product {
-  id: number;
+  name?: string;
+  image?: string;
+  _id: number;
   isFavorited?: boolean;
   sourceImage: string;
   productName: string;
@@ -22,7 +21,6 @@ export const productData: Product[] = [
   {
     id: 1,
     isFavorited: false,
-    // آدرس صحیح وب: مستقیم در پوشه Public/ (بدون پوشه products)
     sourceImage: `/productsHome${1}.jpeg`,
     productName: 'Apple iPhone 14 Pro',
     brand: 'اپل',

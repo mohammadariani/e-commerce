@@ -138,6 +138,7 @@ export default function UserShopPage() {
               categoryId={product.category}
             />
           ))}
+
         </div>
         <HandlePagePagination
           page={page}

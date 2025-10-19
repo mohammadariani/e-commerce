@@ -1,28 +1,40 @@
-// ✍️
-
-import React from 'react';
+import { useEffect, useState } from 'react';
 import ProductCard from '../UI/ProductCard';
 import type { Product } from '../productData';
+import api from '../../api/axios';
 
-interface HomePageUserGridProps {
-  productData: Product[];
-}
+const HomePageUserGrid = () => {
+  const [products, setProducts] = useState<Product[]>([]);
 
-const HomePageUserGrid = ({ productData }: HomePageUserGridProps) => {
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await api.get('/products/allproducts');
+        if (Array.isArray(res.data)) {
+          setProducts(res.data);
+        } else {
+          console.error('Data is not an array:', res.data);
+        }
+      } catch (error) {
+        console.error('Error fetching products:', error);
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
   return (
-    // chanege color of class bg-amber-400
-    <div className="grid grid-cols-2 px-8 gap-x-8 pt-0  w-[45%] ">
-      {Array.isArray(productData) &&
-        productData.slice(0, 4).map((product) => (
-          <ProductCard
-            key={product.id}
-            productId={product.id}
-            productName={product.productName}
-            productImg={product.sourceImage}
-            productPrice={product.price}
-            productIsFavorited={!!product.isFavorited}
-          />
-        ))}
+    <div className="grid grid-cols-2 px-8 gap-x-8 gap-y-15 pt-0  w-[45%] ">
+      {products.slice(0, 4).map((product) => (
+        <ProductCard
+          key={product._id || product.id}
+          productId={product._id || product.id}
+          productName={product.name}
+          productImg={product.image}
+          productPrice={product.price}
+          productIsFavorited={product.isFavorited || false} // مقدار واقعی
+        />
+      ))}
     </div>
   );
 };

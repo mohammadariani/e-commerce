@@ -1,27 +1,69 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaStar, FaRegHeart } from "react-icons/fa";
 import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
 import { FiShoppingCart } from "react-icons/fi";
 import { CiShoppingBasket } from "react-icons/ci";
+import getSingleProducts from "../api/requests/singleProduct";
+import getProductCategory from "../api/requests/productCategory";
+import StarRating from "./UI/StarRating";
+type SingleProductInformationProps = {
+  id: string;
+};
+const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
+  const [image, setImage] = useState("");
+  const [name, setName] = useState("");
+  const [description, setDescreption] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [rating, setRating] = useState("");
+  const [price, setPrice] = useState("");
+  const [updatedAt, setupdatedAt] = useState("");
+  const [category, setCategory] = useState("");
+  const [countInStock, setCountInStock] = useState("");
+  const [numReviews, setnumReviews] = useState("");
+  const [brand, setBrand] = useState("");
 
-const SingleProductInformation = () => {
+  useEffect(() => {
+    const fetchProduct = async (id: string) => {
+      try {
+        const data = await getSingleProducts(id);
+        setImage(data.image);
+        setName(data.name);
+        setDescreption(data.description);
+        setQuantity(data.quantity);
+        setRating(data.rating);
+        setPrice(data.price);
+        setupdatedAt(data.updatedAt);
+        setnumReviews(data.numReviews);
+        setCountInStock(data.countInStock);
+        setCategory(data.category);
+        try {
+          const brand = await getProductCategory(data.category);
+          setBrand(brand.name);
+        } catch (err) {
+          console.log("error happend", err);
+        }
+      } catch (err) {
+        console.log("error happend", err);
+      }
+    };
+    fetchProduct(id);
+  }, [id]);
+
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center  text-white rounded-2xl p-6 md:p-10 gap-10">
+    <div className="flex flex-col md:flex-row  items-center rounded-2xl p-6 md:p-10 gap-10 text-black dark:text-white">
       <div className="w-full md:w-1/2 flex justify-center">
         <div className="bg-white rounded-2xl p-4">
           <img
-            src="/public/phone1.webp"
+            src={image}
             alt="MacBook Air M2"
-            className="w-full max-w-md object-contain"
+            className="w-full max-w-[550px] max-h-[550px] object-contain"
           />
         </div>
       </div>
 
-      <div className="flex flex-col justify-center w-full md:w-1/2 space-y-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl md:text-3xl font-semibold">
-            Apple MacBook Air M2
-          </h2>
+      <div className="flex flex-col gap-7 justify-center max-w-[660px] w-full md:w-1/2 ">
+        <div className="flex items-center  justify-between">
+          <h2 className="text-2xl md:text-3xl font-semibold">{name}</h2>
           <button
             className="pl-5 text-gray-400 hover:text-pink-500 transition cursor-pointer"
             title="Add to favorites"
@@ -30,48 +72,47 @@ const SingleProductInformation = () => {
           </button>
         </div>
 
-        <p className="text-gray-400 leading-relaxed">
-          مک بوک ایر با تراشه M2 دارای صفحه نمایش 13.6 اینچی رتینا است. تا 18
-          ساعت عمر باتری و طراحی بدون فن.
+        <p className="text-black dark:text-white leading-relaxed ">
+          {description}
         </p>
 
-        <p className="text-4xl font-bold mt-4">۱۰,۰۰۰ تومان</p>
+        <p className="text-4xl font-bold mt-4 text-black dark:text-white">
+          {price.toLocaleString()} تومان
+        </p>
 
-        <div className="flex items-center justify-between w-1/2 text-gray-300 mt-3 text-sm">
+        <div className="flex items-center justify-between max-w-[560px]  text-black dark:text-white mt-3 text-sm">
           <div className="space-y-2">
             <p className="flex items-center gap-2">
               <FiShoppingCart />
-              <span className="font-semibold">تعداد :</span> ۵۲ عدد
+              <span className="font-semibold">تعداد :</span> {quantity} عدد
             </p>
             <p className="flex items-center gap-2">
               <CiShoppingBasket />
-              <span className="font-semibold">موجودی :</span> ۱۰
+              <span className="font-semibold">موجودی :</span> {countInStock}
             </p>
             <p className="flex items-center gap-2">
               <FaStar />
-              <span className="font-semibold">امتیاز :</span> ۵
+              <span className="font-semibold">امتیاز :</span> {rating}
             </p>
           </div>
 
           <div className="space-y-2">
             <p className="flex items-center gap-2">
               <BsShopWindow />
-              <span className="font-semibold">برند :</span> اپل
+              <span className="font-semibold">برند :</span> {brand}
             </p>
             <p className="flex items-center gap-2">
-              <BsInfoCircle /> زمان بروز رسانی : چند لحظه قبل
+              <BsInfoCircle /> زمان بروز رسانی : {new Date(updatedAt).toLocaleDateString("fa-IR")}
             </p>
             <p className="flex items-center gap-2">
-              <FaStar /> نظرات : ۴۵۰۲
+              <FaStar /> نظرات : {numReviews}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 mt-4">
-          {[...Array(5)].map((_, i) => (
-            <FaStar key={i} className="text-yellow-400" />
-          ))}
-          <span className="text-gray-400 text-sm">۵۰۰۰ نظر</span>
+          <StarRating rating={Math.ceil(Number(rating)) || 0} />
+          <span className="text-gray-400 text-sm">{numReviews} نظر</span>
         </div>
 
         <div className="flex items-center gap-4 mt-6">
