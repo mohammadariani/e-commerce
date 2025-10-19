@@ -74,9 +74,9 @@ const AdminUsersTable = () => {
           <tbody>
             {currentUsers.map((user) => (
               <AdminUsersTableRow
-                key={user.id}
-                id={user.id}
-                name={user.name}
+                key={user._id}
+                id={user._id}
+                name={user.username}
                 email={user.email}
                 isAdmin={user.isAdmin}
                 editUser={editUser}

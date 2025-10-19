@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { BiEditAlt } from "react-icons/bi";
-import { FaCheck } from "react-icons/fa";
+import { FaCheck, FaLock } from "react-icons/fa";
 import { FaTrashCan } from "react-icons/fa6";
 
 interface AdminUsersTableRowProps {
@@ -117,6 +117,9 @@ const AdminUsersTableRow = ({
           className="cursor-pointer"
         >
           <FaTrashCan className="text-red-400 hover:text-red-600" />
+        </button>
+        <button>
+          <FaLock/>
         </button>
       </td>
     </tr>
