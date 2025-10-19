@@ -4,6 +4,7 @@ import { getAdminAllUsers } from "../api/requests/allUsers";
 import HandlePagePagination from "../components/HandlePagePagination";
 import { deleteUserApi } from "../api/requests/deleteUser";
 import toast from "react-hot-toast";
+import { changeRoll } from "../api/requests/changeRoll";
 
 const AdminUsersTable = () => {
   const [users, setUsers] = useState<any[]>([]);
@@ -36,24 +37,36 @@ const AdminUsersTable = () => {
     }
 
     try {
-      setUsers((prev) => prev.filter((user) => user._id !== id));
-
-      const res = await deleteUserApi(id);
-
+      await deleteUserApi(id);
       toast.success("✅ کاربر با موفقیت حذف شد!");
-
-      console.log("Deleted user:", res);
-
+      await fetchUsers(); 
     } catch (error) {
       console.error("❌ Error deleting user:", error);
       toast.error("خطا در حذف کاربر!");
-      fetchUsers();
     }
   };
 
-  const changeRole = (id:string)=>{
-    
-  }
+  // ✅ تغییر نقش کاربر
+  const changeRole = async (id: string, isAdmin: boolean) => {
+    try {
+      const newRole = !isAdmin;
+
+      await changeRoll(id, newRole);
+
+      setUsers((prev) =>
+        prev.map((user) =>
+          user._id === id ? { ...user, isAdmin: newRole } : user
+        )
+      );
+
+      toast.success(
+        newRole ? " کاربر ادمین شد!" : " کاربر از حالت ادمین خارج شد!"
+      );
+    } catch (error) {
+      console.error("❌ Error updating user role:", error);
+      toast.error("خطا در تغییر نقش کاربر!");
+    }
+  };
 
   return (
     <div className="w-full flex flex-col items-center mt-[50px]">
@@ -81,7 +94,7 @@ const AdminUsersTable = () => {
                 isAdmin={user.isAdmin}
                 editUser={() => {}}
                 deleteUser={() => deleteUser(user._id, user.isAdmin)}
-                changeRole = {()=>changeRole(user._id)}
+                changeRole={() => changeRole(user._id, user.isAdmin)}
               />
             ))}
           </tbody>
