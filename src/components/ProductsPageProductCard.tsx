@@ -1,4 +1,8 @@
 import { Link } from "react-router-dom";
+import { FaShoppingCart } from "react-icons/fa";
+import { FiHeart } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import getProductCategory from "../api/requests/productCategory";
 
 type ProductCardProps = {
   image: string;
@@ -9,17 +13,32 @@ type ProductCardProps = {
   id: string
 };
 
-import { FaShoppingCart } from "react-icons/fa";
-import { FiHeart } from "react-icons/fi";
 
 const ProductsPageProductCard = ({
+  key,
+  id,
   image,
   title,
   brand,
   price,
   description,
-  id
+  categoryId
 }: ProductCardProps) => {
+  const [category, setCategory] = useState<{_id: string, name: string} | null>(null);
+
+useEffect(() => {
+  async function fetchCategory() {
+    try {
+      const data = await getProductCategory(categoryId);
+      console.log(data);
+      setCategory(data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  fetchCategory();
+},[brand]);
+
   return (
     <Link
       to={`/products/${id}`}
@@ -29,7 +48,7 @@ const ProductsPageProductCard = ({
       <div className="relative">
         <img src={image} alt={title} className="w-full h-[200px] object-cover" />
         <span className="absolute bottom-2 right-2 bg-[var(--color-pink-secondry)] text-white text-xs px-2 py-1 rounded-full">
-          {brand}
+          {category?.name || "loading"}
         </span>
         <button className="absolute top-2 right-2 text-gray-400 hover:text-[var(--color-pink-secondry)] transition">
           <FiHeart size={20} />

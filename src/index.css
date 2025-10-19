@@ -119,3 +119,22 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
+
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899; 
+}
