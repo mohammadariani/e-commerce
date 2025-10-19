@@ -38,7 +38,7 @@ const AdminOrdersTableRow = ({ order }) => {
         />
       </td>
 
-      <td className="py-4 px-2 text-sm font-medium text-[var(--color-text-main)] text-right">
+      <td className="py-4 px-2 text-sm font-medium text-[var(--color-text-main)] text-center">
         {order.name}
       </td>
 

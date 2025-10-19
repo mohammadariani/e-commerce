@@ -77,35 +77,36 @@ export default function AdminAllOrders() {
           className="overflow-x-auto rounded-lg shadow-xl"
           style={{ backgroundColor: "var(--color-table-bg)" }}
         >
-          <table className="w-full text-center border-collapse">
+          <table className="w-full text-center border-collapse table-fixed">
             <thead>
               <tr className="text-sm border-[var(--color-table-border)]">
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[60px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   عکس
                 </th>
-                <th className="py-3 px-2 font-medium text-right text-[var(--color-text-main)]">
+                <th className="w-[150px] py-3 px-2 font-medium text-center text-[var(--color-text-main)] break-words whitespace-normal">
                   نام محصول
                 </th>
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[120px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   تاریخ
                 </th>
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[120px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   کاربر
                 </th>
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[120px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   قیمت نهایی
                 </th>
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[100px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   پرداخت
                 </th>
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[100px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   ارسال
                 </th>
-                <th className="py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[100px] py-3 px-2 font-medium text-[var(--color-text-main)]">
                   عملیات
                 </th>
               </tr>
             </thead>
+
             <tbody>
               {tableData.map((order) => (
                 <AdminOrdersTableRow key={order.id} order={order} />
