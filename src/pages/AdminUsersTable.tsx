@@ -2,47 +2,53 @@ import { useEffect, useState } from "react";
 import AdminUsersTableRow from "../components/AdminUsersTableRow";
 import { getAdminAllUsers } from "../api/requests/allUsers";
 import HandlePagePagination from "../components/HandlePagePagination";
+import { deleteUserApi } from "../api/requests/deleteUser";
+import toast from "react-hot-toast";
 
 const AdminUsersTable = () => {
   const [users, setUsers] = useState<any[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const usersPerPage = 10;
 
+  const fetchUsers = async () => {
+    try {
+      const res = await getAdminAllUsers();
+      setUsers(res);
+    } catch (error) {
+      console.error("❌ issue in fetching all users:", error);
+      toast.error("خطا در دریافت کاربران!");
+    }
+  };
+
   useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const res = await getAdminAllUsers();
-        console.log("Fetched users:", res);
-        setUsers(res); 
-      } catch (error) {
-        console.error(" issue in fetching all users:", error);
-      }
-    };
     fetchUsers();
   }, []);
 
   const indexOfLastUser = currentPage * usersPerPage;
   const indexOfFirstUser = indexOfLastUser - usersPerPage;
   const currentUsers = users.slice(indexOfFirstUser, indexOfLastUser);
-
   const totalPages = Math.ceil(users.length / usersPerPage);
 
-  const handleUpdateUser = (id: string, updatedData: any) => {
-    setUsers((prev) =>
-      prev.map((user) => (user.id === id ? { ...user, ...updatedData } : user))
-    );
-  };
+  const deleteUser = async (id: string, isAdmin: boolean) => {
+    if (isAdmin) {
+      toast.error("❌ حذف کاربر ادمین مجاز نیست!");
+      return;
+    }
 
-  const editUser = (id: string, field: "name" | "email", value: string) => {
-    setUsers((prev) =>
-      prev.map((user) =>
-        user.id.toString() === id ? { ...user, [field]: value } : user
-      )
-    );
-  };
+    try {
+      setUsers((prev) => prev.filter((user) => user._id !== id));
 
-  const deleteUser = (id: string) => {
-    setUsers((prev) => prev.filter((user) => user.id !== id));
+      const res = await deleteUserApi(id);
+
+      toast.success("✅ کاربر با موفقیت حذف شد!");
+
+      console.log("Deleted user:", res);
+
+    } catch (error) {
+      console.error("❌ Error deleting user:", error);
+      toast.error("خطا در حذف کاربر!");
+      fetchUsers();
+    }
   };
 
   return (
@@ -54,21 +60,11 @@ const AdminUsersTable = () => {
         >
           <thead>
             <tr>
-              <th className="text-right border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
-                ID
-              </th>
-              <th className="text-right border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
-                نام
-              </th>
-              <th className="text-right border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
-                ایمیل
-              </th>
-              <th className="text-center border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
-                ادمین
-              </th>
-              <th className="text-center border-b pb-2 border-[var(--color-gray)] dark:border-[var(#3F4043)]">
-                عملیات
-              </th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)]">ID</th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)]">نام</th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)]">ایمیل</th>
+              <th className="text-center border-b pb-2 border-[var(--color-gray)]">ادمین</th>
+              <th className="text-center border-b pb-2 border-[var(--color-gray)]">عملیات</th>
             </tr>
           </thead>
           <tbody>
@@ -79,8 +75,8 @@ const AdminUsersTable = () => {
                 name={user.username}
                 email={user.email}
                 isAdmin={user.isAdmin}
-                editUser={editUser}
-                deleteUser={deleteUser}
+                editUser={() => {}}
+                deleteUser={() => deleteUser(user._id, user.isAdmin)}
               />
             ))}
           </tbody>

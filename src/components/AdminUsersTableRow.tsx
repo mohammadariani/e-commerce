@@ -111,16 +111,19 @@ const AdminUsersTableRow = ({
       </td>
       <td className="text-center">{isAdmin ? "✅" : "❌"}</td>
       <td className="text-center">
-        <button
-          title="delete row"
-          onClick={() => deleteUser(id)}
+          <button
+            title="delete row"
+            onClick={() => deleteUser(id)}
+            className="cursor-pointer"
+          >
+            <FaTrashCan className="text-red-400 hover:text-red-600" />
+          </button>
+          <button
+          title="change role"
           className="cursor-pointer"
-        >
-          <FaTrashCan className="text-red-400 hover:text-red-600" />
-        </button>
-        <button>
-          <FaLock/>
-        </button>
+          >
+            <FaLock className="mr-3 text-yellow-300 hover:text-yellow-500" />
+          </button>
       </td>
     </tr>
   );
