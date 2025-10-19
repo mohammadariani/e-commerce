@@ -40,6 +40,8 @@ interface TableOrder {
 
 export default function AdminAllOrders() {
   const [tableData, setTableData] = useState<TableOrder[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ordersPerPage = 9;
 
   useEffect(() => {
     const fetchAllOrders = async () => {
@@ -63,6 +65,20 @@ export default function AdminAllOrders() {
     };
     fetchAllOrders();
   }, []);
+
+  // محاسبه محدوده سفارش‌ها برای صفحه فعلی
+  const indexOfLastOrder = currentPage * ordersPerPage;
+  const indexOfFirstOrder = indexOfLastOrder - ordersPerPage;
+  const currentOrders = tableData.slice(indexOfFirstOrder, indexOfLastOrder);
+  const totalPages = Math.ceil(tableData.length / ordersPerPage);
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) setCurrentPage((prev) => prev - 1);
+  };
 
   return (
     <div
@@ -108,12 +124,43 @@ export default function AdminAllOrders() {
             </thead>
 
             <tbody>
-              {tableData.map((order) => (
+              {currentOrders.map((order) => (
                 <AdminOrdersTableRow key={order.id} order={order} />
               ))}
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* 🔽 بخش pagination پایین جدول */}
+      <div className="flex justify-center items-center mt-10 gap-5">
+        <button
+          onClick={handlePrevPage}
+          disabled={currentPage === 1}
+          className={`px-3 py-1 rounded-md text-white ${
+            currentPage === 1
+              ? "bg-gray-700 cursor-not-allowed"
+              : "bg-gray-800 hover:bg-gray-700"
+          }`}
+        >
+          قبلی
+        </button>
+
+        <span className="text-gray-300">
+          صفحه {currentPage} از {totalPages}
+        </span>
+
+        <button
+          onClick={handleNextPage}
+          disabled={currentPage === totalPages}
+          className={`px-3 py-1 rounded-md text-white ${
+            currentPage === totalPages
+              ? "bg-gray-700 cursor-not-allowed"
+              : "bg-gray-800 hover:bg-gray-700"
+          }`}
+        >
+          بعدی
+        </button>
       </div>
     </div>
   );
