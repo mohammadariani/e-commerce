@@ -126,7 +126,7 @@ export default function UserShopPage() {
             <button
               onClick={applyFilters}
               className="bg-[var(--button-primary)] p-2 rounded-xl dark:text-[var(--color-white)] 
-                         hover:opacity-80 transition"
+                         hover:opacity-80 transition w-[90%] mx-auto"
             >
               اعمال فیلتر
             </button>
@@ -135,7 +135,7 @@ export default function UserShopPage() {
               onClick={resetFilters}
               className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] cursor-pointer py-1 px-1.5 
                          rounded-xl hover:bg-gray-400 dark:text-[var(--color-white)] text-[var(--color-black)] 
-                         border mr-2 w-[90%]"
+                         border mx-auto w-[90%]"
             >
               حذف فیلترها
             </button>
