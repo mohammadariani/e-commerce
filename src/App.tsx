@@ -18,7 +18,7 @@ import ProductPage from './pages/ProductPage';
 import AdminAllProducts from './pages/AdminAllProducts';
 import UserSingleOrder from './pages/UserSingleOrder';
 import AdminSingleOrderPage from './pages/AdminSingleOrderPage';
-import AdminEditProduct from './pages/AdminEditProduct';
+import AdminEditProduct from './pages/AdmineditProduct';
 
 function App() {
   return (

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { type ChangeEvent } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, type FieldErrors } from 'react-hook-form';
 import api from '../api/axios';
 import getSingleProducts from '../api/requests/singleProduct';
 
@@ -26,9 +26,25 @@ const AdminEditProduct = () => {
     formState: { errors },
     reset,
   } = useForm<FormData>();
+  <div className="flex flex-col gap-2">
+    <label className="text-black dark:text-white">نام</label>
+    <input
+      {...register('name', { required: 'نام محصول را وارد کنید' })}
+      placeholder="نام محصول را وارد کنید"
+      className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
+      type="text"
+    />
+    {errors.name && (
+      <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+    )}
+  </div>;
 
   useEffect(() => {
     const fetchProduct = async () => {
+      if (!productId) {
+        toast.error('آیدی محصول نامعتبر است');
+        return;
+      }
       try {
         const data = await getSingleProducts(productId);
         if (data._id !== productId) {
@@ -46,6 +62,7 @@ const AdminEditProduct = () => {
         setProduct(productData);
         reset(productData);
       } catch (error) {
+        console.error('Error fetching product:', error);
         toast.error('خطا در بارگذاری محصول');
       }
     };
@@ -61,17 +78,19 @@ const AdminEditProduct = () => {
       if (response.status === 200) {
         toast.success('ادیت با موفقیت انجام شد 🎉');
       } else {
+        console.error('خطا در به‌روزرسانی محصول:', errors);
         toast.error('خطا در به‌روزرسانی محصول');
       }
     } catch (error) {
+      console.error('خطا در ارتباط با سرور:', error);
       toast.error('خطا در ارتباط با سرور');
     }
   };
 
-  const onError = (errors: any) => {
+  const onError = (errors: FieldErrors<FormData>) => {
     const errorMessages = Object.values(errors);
     console.log(errorMessages);
-    errorMessages.forEach((error: any) => {
+    errorMessages.forEach((error) => {
       toast.error(error.message);
     });
   };
@@ -102,20 +121,20 @@ const AdminEditProduct = () => {
       onSubmit={handleSubmit(onSubmit, onError)}
     >
       <div className="flex flex-col w-[50%] justify-center gap-4">
-        <div className="font-semibold text-black dark:text-white">
+        {/* <div className="font-semibold text-black dark:text-white">
           محصول {productId}
-        </div>
+        </div> */}
         {product && (imagePreview || product.image) ? (
           <div className="flex items-center justify-center">
             <div className="relative">
-              <div
+              {/* <div
                 onClick={() => setImagePreview(null)}
                 className="bg-red-600 absolute top-2 right-2 flex items-center justify-center w-[28px] h-[28px] cursor-pointer"
               >
                 X
-              </div>
+              </div> */}
               <img
-                className="w-[800px] h-[480px] object-cover"
+                className="w-[800px] h-[480px] object-cover rounded-lg"
                 src={
                   imagePreview ||
                   product.image ||
@@ -142,7 +161,7 @@ const AdminEditProduct = () => {
           <input
             {...register('name', { required: 'نام محصول را وارد کنید' })}
             placeholder="نام محصول را وارد کنید"
-            className="p-2 bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+            className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
             type="text"
           />
         </div>
@@ -151,7 +170,7 @@ const AdminEditProduct = () => {
             <label className="text-black dark:text-white">قیمت</label>
             <input
               {...register('price', { required: 'قیمت را وارد کنید' })}
-              className="p-2 bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
               placeholder="قیمت محصول را وارد کنید"
               type="text"
             />
@@ -160,7 +179,7 @@ const AdminEditProduct = () => {
             <label className="text-black dark:text-white">برند</label>
             <input
               {...register('brand', { required: 'برند را وارد کنید' })}
-              className="p-2 bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
               placeholder="برند محصول را وارد کنید"
               type="text"
             />
@@ -172,20 +191,20 @@ const AdminEditProduct = () => {
             {...register('descreption', {
               required: 'توضیحات محصول را وارد کنید',
             })}
-            className="h-[143px] border bg-white border-[#E5E7EB] text-[#58616C] rounded-[8px] p-2"
+            className="h-[143px]  rounded-[8px] p-2 focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
             placeholder="توضیحات محصول را وارد کنید"
           />
         </div>
         <div className="flex w-full gap-3">
           <div className="flex flex-col w-full gap-3">
-            <label className="text-black dark:text-white">
+            <label className="text-black dark:text-white ">
               تعداد قابل خرید
             </label>
             <input
               {...register('quantity', {
                 required: 'تعداد قابل خرید را وارد کنید',
               })}
-              className="p-2 bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
               type="number"
               placeholder="تعداد خرید را وارد کنید"
             />
@@ -194,7 +213,7 @@ const AdminEditProduct = () => {
             <label className="text-black dark:text-white">موجودی</label>
             <input
               {...register('balance', { required: 'موجودی را انتخاب کنید' })}
-              className="p-2 bg-white border border-[#E5E7EB] text-[#58616C] w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
               type="number"
               placeholder="موجودی"
             />

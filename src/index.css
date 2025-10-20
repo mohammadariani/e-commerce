@@ -121,7 +121,6 @@ body {
   margin-right: auto;
 }
 
-
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -137,5 +136,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ec4899; 
+  background: #ec4899;
 }
