@@ -66,13 +66,13 @@ export default function AdminAllOrders() {
     fetchAllOrders();
   }, []);
 
-  // محاسبه محدوده سفارش‌ها برای صفحه فعلی
+
   const indexOfLastOrder = currentPage * ordersPerPage;
   const indexOfFirstOrder = indexOfLastOrder - ordersPerPage;
   const currentOrders = tableData.slice(indexOfFirstOrder, indexOfLastOrder);
   const totalPages = Math.ceil(tableData.length / ordersPerPage);
 
-  const handleNextPage = () => {
+  const handleNextPage = ()  => {
     if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
   };
 
