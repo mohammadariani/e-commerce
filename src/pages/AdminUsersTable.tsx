@@ -68,6 +68,10 @@ const AdminUsersTable = () => {
     }
   };
 
+  const edithUser = (id:string, field:'name' |"email" , value:string )=>{
+    setUsers(prev =>prev.map(user=>(user._id === id?{...user,[field==="name"?"username":"email"]:value}:user)))
+  }
+
   return (
     <div className="w-full flex flex-col items-center mt-[50px]">
       <div className="max-w-[1500px] w-full px-4">
@@ -102,13 +106,7 @@ const AdminUsersTable = () => {
                 name={user.username}
                 email={user.email}
                 isAdmin={user.isAdmin}
-                editUser={(id, field, value) =>
-                  setUsers((prev) =>
-                    prev.map((u) =>
-                      u._id === id ? { ...u, [field]: value } : u
-                    )
-                  )
-                }
+                editUser={edithUser }
                 deleteUser={(id, isAdmin) => deleteUser(id, isAdmin)}
                 changeRole={(id, isAdmin) => changeRole(id, isAdmin)}
               />
