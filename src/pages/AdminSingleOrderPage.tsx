@@ -92,7 +92,7 @@ const AdminSingleOrderPage = () => {
                       ? `${import.meta.env.VITE_APP_BASE_URL}/../uploads/${
                           item.image
                         }`
-                      : '/path/to/fallback-image.jpg'
+                      : "/path/to/fallback-image.jpg"
                   }
                   name={item.name}
                   quantity={item.qty}
@@ -101,10 +101,7 @@ const AdminSingleOrderPage = () => {
               ))
             ) : (
               <tr>
-                <td
-                  colSpan={5}
-                  className="text-center py-4"
-                >
+                <td colSpan={5} className="text-center py-4">
                   هیچ محصولی در سفارش وجود ندارد
                 </td>
               </tr>
@@ -117,7 +114,7 @@ const AdminSingleOrderPage = () => {
         name={singleOrder.user.username}
         email={singleOrder.user.email}
         address={`${singleOrder.shippingAddress.city}-${singleOrder.shippingAddress.address}`}
-        howToPay={singleOrder.isPaid ? `در انتظار پرداخت` : ` پرداخت آنلاین `}
+        howToPay={singleOrder.isPaid ? `پرداخت شده` : `در انتظار پرداخت`}
         price={singleOrder.itemsPrice.toLocaleString()}
         tax={singleOrder.taxPrice.toLocaleString()}
         m={singleOrder.shippingPrice.toLocaleString()}
