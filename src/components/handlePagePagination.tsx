@@ -55,7 +55,6 @@ const HandlePagePagination = ({
           بعدی
         </button>
       </div>
-      ;
     </>
   );
 };
