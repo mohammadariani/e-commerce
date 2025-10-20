@@ -13,6 +13,10 @@ const SingleProductsshowComments = ({ currentProductId  }) => {
     realComments();
   }, [currentProductId]);
 
+  if(comments.length === 0){
+    return <div className="text-center mt-5 text-xl text-pink-500">هنوز نظری برای این محصول ثبت نشده است !!</div>
+  }
+
 
 
   return (
