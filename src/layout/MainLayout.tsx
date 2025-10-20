@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import Navbar from "../components/Navbar";
 import { Toaster } from "react-hot-toast";
 import { Outlet } from "react-router";

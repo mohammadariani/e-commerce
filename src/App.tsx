@@ -41,7 +41,7 @@ function App() {
             element={<Register />}
           />
           <Route
-            path="user/home"
+            path="home"
             element={<HomePageUser />}
           />
           <Route

@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { BiEditAlt } from "react-icons/bi";
-import { FaCheck } from "react-icons/fa";
+import { FaCheck, FaLock } from "react-icons/fa";
 import { FaTrashCan } from "react-icons/fa6";
+import { updateUser } from "../api/requests/AdminUpdateUser";
+import toast from "react-hot-toast";
 
 interface AdminUsersTableRowProps {
   id: string;
@@ -9,7 +11,8 @@ interface AdminUsersTableRowProps {
   email: string;
   isAdmin: boolean;
   editUser: (id: string, field: "name" | "email", value: string) => void;
-  deleteUser: (id: string) => void;
+  deleteUser: (id: string, isAdmin: boolean) => void;
+  changeRole: (id: string, isAdmin: boolean) => void;
 }
 
 const AdminUsersTableRow = ({
@@ -19,6 +22,7 @@ const AdminUsersTableRow = ({
   isAdmin,
   editUser,
   deleteUser,
+  changeRole,
 }: AdminUsersTableRowProps) => {
   const [editingField, setEditingField] = useState<"name" | "email" | null>(
     null
@@ -34,12 +38,28 @@ const AdminUsersTableRow = ({
     setEditingField(null);
     setFieldValue("");
   };
-
-  const saveEdit = () => {
+  const saveEdit = async () => {
     if (!editingField || fieldValue.trim() === "") return;
-    editUser(id, editingField, fieldValue.trim());
-    setEditingField(null);
+
+    try {
+      const data =
+        editingField === "name"
+          ? { username: fieldValue.trim() }
+          : { email: fieldValue.trim() };
+
+      await updateUser(id, data);
+      editUser(id, editingField, fieldValue.trim());
+      toast.success("✅ تغییرات ذخیره شد!");
+    } catch (error) {
+      console.error("❌ Error updating user:", error);
+      toast.error("خطا در ذخیره تغییرات!");
+    } finally {
+      setEditingField(null);
+      setFieldValue("");
+    }
   };
+
+  
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") saveEdit();
@@ -63,7 +83,7 @@ const AdminUsersTableRow = ({
               value={fieldValue}
               onChange={(e) => setFieldValue(e.target.value)}
               onKeyDown={onKeyDown}
-              className="border px-2 py-1 rounded  bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
+              className="border px-2 py-1 rounded bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
             />
           </div>
         ) : (
@@ -93,7 +113,7 @@ const AdminUsersTableRow = ({
               value={fieldValue}
               onChange={(e) => setFieldValue(e.target.value)}
               onKeyDown={onKeyDown}
-              className="border px-2 py-1 rounded  bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
+              className="border px-2 py-1 rounded bg-[#FFFFFF] dark:bg-[#141516] text-[#58616C] dark:text-[#9CA3AF] border-[#CED2D7] dark:border-[#3F4043]"
             />
           </div>
         ) : (
@@ -110,13 +130,20 @@ const AdminUsersTableRow = ({
         )}
       </td>
       <td className="text-center">{isAdmin ? "✅" : "❌"}</td>
-      <td className="text-center">
+      <td className="text-center flex justify-center gap-2">
         <button
           title="delete row"
-          onClick={() => deleteUser(id)}
+          onClick={() => deleteUser(id, isAdmin)}
           className="cursor-pointer"
         >
           <FaTrashCan className="text-red-400 hover:text-red-600" />
+        </button>
+        <button
+          title="change role"
+          className="cursor-pointer"
+          onClick={() => changeRole(id, isAdmin)}
+        >
+          <FaLock className="text-yellow-300 hover:text-yellow-500" />
         </button>
       </td>
     </tr>
