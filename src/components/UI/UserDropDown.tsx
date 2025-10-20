@@ -35,8 +35,8 @@ export default function UserDropDown() {
     <div className="flex flex-col justify-center items-center gap-1.5 text-[var(--color-black)] dark:text-[var(--color-white)] relative">
       {/* Dropdown Menu */}
       <div
-        className={`w-[160px] bg-[#111] rounded-xl border border-gray-700 p-3 text-[var(--color-black)] dark:text-[var(--color-white)] 
-        transition-all duration-500 ease-in-out origin-bottom
+        className={`w-[160px] dark:bg-[#111] rounded-xl border border-gray-700 p-3 text-[var(--color-black)] dark:text-[var(--color-white)] 
+        transition-all duration-500 ease-in-out origin-bottom bg-[var(--color-gray-secondary)]
         ${
           isOpen
             ? "opacity-100 translate-y-0 scale-y-100"
@@ -61,8 +61,8 @@ export default function UserDropDown() {
               to={item.to}
               className={`block text-right px-3 py-1.5 text-sm rounded-lg text-[var(--color-white)] transition-colors w-full ${
                 location.pathname === item.to
-                  ? "hover:bg-pink-400 hover:text-pink-900"
-                  : "hover:bg-gray-800"
+                  ? "bg-pink-300 text-pink-900"
+                  : "dark:hover:bg-gray-800 hover:bg-gray-500"
               }`}
             >
               {item.title}

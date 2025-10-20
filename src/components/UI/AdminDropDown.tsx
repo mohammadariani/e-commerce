@@ -34,12 +34,12 @@ export default function AdminDropDown() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center gap-1.5 text-[var(--color-black)] dark:text-[var(--color-white)] relative">
+    <div className="flex flex-col justify-center items-center gap-1.5  dark:text-white text-black relative">
 
       {/* Dropdown Menu */}
       <div
-        className={`w-[160px] bg-[#111] rounded-xl border border-gray-700 p-3 text-[var(--color-black)] dark:text-[var(--color-white)] 
-        transition-all duration-500 ease-in-out origin-bottom
+        className={`w-[160px] dark:bg-[#111] rounded-xl border border-gray-700 p-3 text-[var(--color-black)] dark:text-[var(--color-white)] 
+        transition-all duration-500 ease-in-out origin-bottom bg-[var(--color-gray-secondary)]
         ${isOpen ? "opacity-100 translate-y-0 scale-y-100" : "opacity-0 -translate-y-3 scale-y-0"} `}
       >
         <div className="flex flex-col space-y-1"
@@ -59,7 +59,7 @@ export default function AdminDropDown() {
               className={`block text-right px-3 py-1.5 text-sm rounded-lg transition-colors w-full ${
                 location.pathname === item.to
                   ? "bg-pink-300 text-pink-900"
-                  : "hover:bg-gray-800"
+                  : "dark:hover:bg-gray-800 hover:bg-gray-500"
               }`}
             >
               {item.title}
