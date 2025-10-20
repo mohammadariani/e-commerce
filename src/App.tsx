@@ -27,7 +27,7 @@ function App() {
           <Route index element={<Login />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
-          <Route path="user/home" element={<HomePageUser />} />
+          <Route path="home" element={<HomePageUser />} />
           <Route path="products" element={<UserShopPage />} />
           <Route path="products/:productId" element={<ProductPage />} />
           <Route path="user/basket" element={<UserCard />} />
