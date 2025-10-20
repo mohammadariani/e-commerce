@@ -39,7 +39,7 @@ const AdminUsersTable = () => {
     try {
       await deleteUserApi(id);
       toast.success("✅ کاربر با موفقیت حذف شد!");
-      await fetchUsers(); 
+      await fetchUsers();
     } catch (error) {
       console.error("❌ Error deleting user:", error);
       toast.error("خطا در حذف کاربر!");
@@ -77,11 +77,21 @@ const AdminUsersTable = () => {
         >
           <thead>
             <tr>
-              <th className="text-right border-b pb-2 border-[var(--color-gray)]">ID</th>
-              <th className="text-right border-b pb-2 border-[var(--color-gray)]">نام</th>
-              <th className="text-right border-b pb-2 border-[var(--color-gray)]">ایمیل</th>
-              <th className="text-center border-b pb-2 border-[var(--color-gray)]">ادمین</th>
-              <th className="text-center border-b pb-2 border-[var(--color-gray)]">عملیات</th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)]">
+                ID
+              </th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)]">
+                نام
+              </th>
+              <th className="text-right border-b pb-2 border-[var(--color-gray)]">
+                ایمیل
+              </th>
+              <th className="text-center border-b pb-2 border-[var(--color-gray)]">
+                ادمین
+              </th>
+              <th className="text-center border-b pb-2 border-[var(--color-gray)]">
+                عملیات
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -92,9 +102,15 @@ const AdminUsersTable = () => {
                 name={user.username}
                 email={user.email}
                 isAdmin={user.isAdmin}
-                editUser={() => {}}
-                deleteUser={() => deleteUser(user._id, user.isAdmin)}
-                changeRole={() => changeRole(user._id, user.isAdmin)}
+                editUser={(id, field, value) =>
+                  setUsers((prev) =>
+                    prev.map((u) =>
+                      u._id === id ? { ...u, [field]: value } : u
+                    )
+                  )
+                }
+                deleteUser={(id, isAdmin) => deleteUser(id, isAdmin)}
+                changeRole={(id, isAdmin) => changeRole(id, isAdmin)}
               />
             ))}
           </tbody>
