@@ -1,5 +1,4 @@
 ///create by mohammad ariani///
-
 import { Link } from "react-router-dom";
 
 const AdminOrdersTableRow = ({ order }) => {
@@ -40,11 +39,11 @@ const AdminOrdersTableRow = ({ order }) => {
         />
       </td>
 
-      <td className="py-4 px-2 text-sm font-medium text-[var(--color-text-main)] text-right">
+      <td className="py-4 px-2 text-sm font-medium text-[var(--color-text-main)] text-center">
         {order.name}
       </td>
 
-      <td className="py-4 px-2 text-sm text-[var(--color-gray)] dark:text-gray-400">
+      <td className="py-4 px-2 text-sm text-[var(--color-gray)] text-gray-500 dark:text-gray-400">
         {order.date}
       </td>
 
@@ -53,7 +52,7 @@ const AdminOrdersTableRow = ({ order }) => {
       </td>
 
       <td className="py-4 px-2 text-sm font-semibold text-[var(--color-text-main)]">
-        ${order.price}
+        {order.price}
       </td>
 
       <td className="py-4 px-2">
@@ -77,7 +76,10 @@ const AdminOrdersTableRow = ({ order }) => {
       </td>
 
       <td className="py-4 px-2">
-        <Link to={`/admin/orders/${order._id}`} className="bg-primary hover:bg-pink-800 text-white text-xs font-semibold py-1 px-3 rounded-full transition-colors">
+        <Link
+          to={`/admin/orders/${order.id}`}
+          className="bg-pink-600  hover:bg-pink-800 text-white text-xs font-semibold py-1 px-3 rounded-full transition-colors"
+        >
           جزئیات
         </Link>
       </td>

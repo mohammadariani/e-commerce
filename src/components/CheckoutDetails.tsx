@@ -25,38 +25,38 @@ const CheckoutDetails = ({
   isDelivered,
 }: Details) => {
   return (
-    <div className="w-[25%] flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6">
       <div className="flex flex-col gap-6">
         <h2 className="font-medium text-xl text-[var(--color-black)] dark:text-[var(--color-white)]">
           آدرس دریافت
         </h2>
         <div className="flex flex-col gap-4">
           <p className="text-[var(--button-primary)]  text-sm">
-            شماره سفارش :{' '}
+            شماره سفارش :{" "}
             <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">
               {OrderNumber}
             </span>
           </p>
           <p className="text-[var(--button-primary)]  text-sm">
-            نام :{' '}
+            نام :{" "}
             <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">
               {name}
             </span>
           </p>
           <p className="text-[var(--button-primary)]  text-sm">
-            ایمیل :{' '}
+            ایمیل :{" "}
             <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">
               {email}
             </span>
           </p>
           <p className="text-[var(--button-primary)]  text-sm">
-            آدرس :{' '}
+            آدرس :{" "}
             <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">
               {address}
             </span>
           </p>
           <p className="text-[var(--button-primary)]  text-sm">
-            روش پرداخت :{' '}
+            روش پرداخت :{" "}
             <span className="dark:text-[var(--color-white)] text-[var(--color-black)]">
               {howToPay}
             </span>
@@ -66,12 +66,12 @@ const CheckoutDetails = ({
       <div
         className={`w-full py-2 px-2 rounded-md border dark:border-[#CED2D7] ${
           isDelivered
-            ? 'bg-[var(--color-success-button)]'
-            : 'bg-[var(--color-isDelivered-status)]'
+            ? "bg-[var(--color-success-button)]"
+            : "bg-[var(--color-isDelivered-status)]"
         }`}
       >
         <p className="text-[var(--color-black)] dark:text-[var(--color-white)] text-center">
-          {isDelivered ? 'ارسال‌شده' : 'ارسال‌نشده'}
+          {isDelivered ? "ارسال‌شده" : "ارسال‌نشده"}
         </p>
       </div>
       {/* 3 */}
@@ -93,7 +93,7 @@ const CheckoutDetails = ({
             هزینه ارسال :
           </p>
           <span className="text-[var(--color-black)] dark:text-[var(--color-white)]">
-            {tax} تومان{' '}
+            {tax} تومان{" "}
           </span>
         </div>
         <div className="flex justify-between">
