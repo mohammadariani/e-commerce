@@ -43,7 +43,7 @@ const AdminOrdersTableRow = ({ order }) => {
         {order.name}
       </td>
 
-      <td className="py-4 px-2 text-sm text-[var(--color-gray)] dark:text-gray-400">
+      <td className="py-4 px-2 text-sm text-[var(--color-gray)] text-gray-500 dark:text-gray-400">
         {order.date}
       </td>
 

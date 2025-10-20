@@ -66,13 +66,12 @@ export default function AdminAllOrders() {
     fetchAllOrders();
   }, []);
 
-
   const indexOfLastOrder = currentPage * ordersPerPage;
   const indexOfFirstOrder = indexOfLastOrder - ordersPerPage;
   const currentOrders = tableData.slice(indexOfFirstOrder, indexOfLastOrder);
   const totalPages = Math.ceil(tableData.length / ordersPerPage);
 
-  const handleNextPage = ()  => {
+  const handleNextPage = () => {
     if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
   };
 
@@ -82,7 +81,7 @@ export default function AdminAllOrders() {
 
   return (
     <div
-      className="min-h-screen p-8"
+      className="min-h-screen p-8 "
       style={{
         backgroundColor: "var(--color-bg-page)",
         color: "var(--color-text-main)",
@@ -93,7 +92,7 @@ export default function AdminAllOrders() {
           className="overflow-x-auto rounded-lg shadow-xl"
           style={{ backgroundColor: "var(--color-table-bg)" }}
         >
-          <table className="w-full text-center border-collapse table-fixed">
+          <table className="w-full text-black dark:text-white text-center border-collapse table-fixed">
             <thead>
               <tr className="text-sm border-[var(--color-table-border)]">
                 <th className="w-[60px] py-3 px-2 font-medium text-[var(--color-text-main)]">
@@ -102,7 +101,7 @@ export default function AdminAllOrders() {
                 <th className="w-[150px] py-3 px-2 font-medium text-center text-[var(--color-text-main)] break-words whitespace-normal">
                   نام محصول
                 </th>
-                <th className="w-[120px] py-3 px-2 font-medium text-[var(--color-text-main)]">
+                <th className="w-[120px] py-3 px-2 font-medium dark:text-[var(--color-text-main)]">
                   تاریخ
                 </th>
                 <th className="w-[120px] py-3 px-2 font-medium text-[var(--color-text-main)]">
@@ -145,7 +144,7 @@ export default function AdminAllOrders() {
           قبلی
         </button>
 
-        <span className="text-gray-300">
+        <span className="text-gray-600 dark:text-gray-200">
           صفحه {currentPage} از {totalPages}
         </span>
 
