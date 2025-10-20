@@ -1,8 +1,8 @@
 // ✔️
 // import { CiHeart } from 'react-icons/ci';
-import { useState } from 'react';
-import { FaHeart } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { useState } from "react";
+import { FaHeart } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 interface ProductCardProps {
   productId: number;
@@ -24,7 +24,7 @@ const ProductCard = (props: ProductCardProps) => {
 
   const [isFavorited, setIsFavorited] = useState(() => {
     const saved = localStorage.getItem(storageKey);
-    return saved !== null ? saved === 'true' : productIsFavorited;
+    return saved !== null ? saved === "true" : productIsFavorited;
   });
 
   const handleFavoriteToggle = () => {
@@ -35,17 +35,17 @@ const ProductCard = (props: ProductCardProps) => {
   return (
     <Link
       to={`/products/${productId}`}
-      className=" relative grid w-[350px] h-[296px] gap-2 mt-6 mb-6  rounded-3xl  my-6 cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out  bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
+      className=" relative grid w-full max-w-[350px] h-[296px] gap-2 rounded-3xl cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
     >
-      {/* DONE size of image  */}
+      {/*  size of image  */}
       <img
-        className="w-full  h-[296px] mx-auto dark:bg-[var(] object-cover rounded-xl "
+        className="w-full  h-[296px] mx-auto dark:bg-[var(] object-fit rounded-xl "
         src={productImg}
-        alt={'photos of ' + productName}
+        alt={"photos of " + productName}
       />
       <div className="flex justify-between items-center ">
         <h3 className="text-[var(--color-bg-dark)] dark:text-[var(--color-white)] truncate max-w-[190px]">
-          {productName}{' '}
+          {productName}{" "}
         </h3>
         <p className="bg-[var(--color-pink-secondry)] rounded-xl text-[var(--color-bg-dark] dark:text-[(var(--color-white)] text-center py-1 px-2 my-1   ">
           {productPrice.toLocaleString()} تومان

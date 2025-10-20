@@ -1,4 +1,8 @@
 import { Link } from "react-router-dom";
+import { FaShoppingCart } from "react-icons/fa";
+import { FiHeart } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import getProductCategory from "../api/requests/productCategory";
 
 type ProductCardProps = {
   image: string;
@@ -6,27 +10,45 @@ type ProductCardProps = {
   brand: string;
   price: number | string;
   description: string;
+  id: string
 };
 
-import { FaShoppingCart } from "react-icons/fa";
-import { FiHeart } from "react-icons/fi";
 
 const ProductsPageProductCard = ({
+  key,
+  id,
   image,
   title,
   brand,
   price,
   description,
+  categoryId
 }: ProductCardProps) => {
+  const [category, setCategory] = useState<{_id: string, name: string} | null>(null);
+
+useEffect(() => {
+  async function fetchCategory() {
+    try {
+      const data = await getProductCategory(categoryId);
+      console.log(data);
+      setCategory(data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  fetchCategory();
+},[brand]);
+
   return (
     <Link
-      to="/products/1"
+      to={`/products/${id}`}
+      state={id}
       className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit"
     >
       <div className="relative">
         <img src={image} alt={title} className="w-full h-[200px] object-cover" />
         <span className="absolute bottom-2 right-2 bg-[var(--color-pink-secondry)] text-white text-xs px-2 py-1 rounded-full">
-          {brand}
+          {category?.name || "loading"}
         </span>
         <button className="absolute top-2 right-2 text-gray-400 hover:text-[var(--color-pink-secondry)] transition">
           <FiHeart size={20} />
@@ -36,8 +58,8 @@ const ProductsPageProductCard = ({
       <div className="dark:bg-[#2C2F39] dark:text-white p-3 bg-[var(--color-gray-card)] text-black flex flex-col justify-between min-h-[150px]">
         <div>
           <div className="flex flex-row-reverse justify-between">
-            <p className="text-[var(--color-pink-secondry)] text-sm font-semibold mb-1">
-              {price} تومان
+            <p className="text-[var(--color-pink-primary)] text-sm font-semibold mb-1">
+              {price.toLocaleString()} تومان
             </p>
             <h3 className="text-lg font-semibold mb-1">{title}</h3>
           </div>

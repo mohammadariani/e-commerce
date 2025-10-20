@@ -1,5 +1,7 @@
 ///create by mohammad ariani///
 
+import { Link } from "react-router-dom";
+
 const AdminOrdersTableRow = ({ order }) => {
   const getPaymentStatusClasses = (status) => {
     switch (status) {
@@ -75,9 +77,9 @@ const AdminOrdersTableRow = ({ order }) => {
       </td>
 
       <td className="py-4 px-2">
-        <button className="bg-primary hover:bg-pink-800 text-white text-xs font-semibold py-1 px-3 rounded-full transition-colors">
+        <Link to={`/admin/orders/${order._id}`} className="bg-primary hover:bg-pink-800 text-white text-xs font-semibold py-1 px-3 rounded-full transition-colors">
           جزئیات
-        </button>
+        </Link>
       </td>
     </tr>
   );

@@ -62,7 +62,7 @@ const HomePageUserEspecialGrid = () => {
         </Button>
       </div>
 
-      <div className="grid grid-cols-4 gap-y-6 ">
+      <div className="grid grid-cols-4 gap-y-15 mt-4">
         {Array.isArray(products) &&
           products.slice(0, 4).map((product: any) => (
             <ProductCard
@@ -74,7 +74,6 @@ const HomePageUserEspecialGrid = () => {
               productIsFavorited={product.isFavorited || false} 
             />
           ))}
-
         <div></div>
         {Array.isArray(products) &&
           products.slice(4, 6).map((product: any) => (
