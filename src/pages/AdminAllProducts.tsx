@@ -3,7 +3,6 @@ import toast from "react-hot-toast";
 import AdminProductCard from "../components/AdminProductCard";
 import { getAllProductsPagination } from "../api/requests/products";
 
-
 interface Product {
   id: number;
   image: string;
@@ -14,23 +13,24 @@ interface Product {
   date: string;
 }
 
-
 const AdminAllProducts: React.FC = () => {
+  // state‌ها
   const [products, setProducts] = useState<Product[]>([]);
   const [page, setPage] = useState<number>(1);
   const [size] = useState<number>(6);
   const [totalPages, setTotalPages] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(true);
 
-
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
       try {
         const data = await getAllProductsPagination(size, page);
+
         if (!data || !data.products) {
           throw new Error("داده‌ای یافت نشد");
         }
+
         setProducts(data.products);
         setTotalPages(data.total || 1);
       } catch (error) {
@@ -44,13 +44,9 @@ const AdminAllProducts: React.FC = () => {
     fetchProducts();
   }, [page, size]);
 
-
   const handlePageChange = (newPage: number) => {
-    if (newPage >= 1 && newPage <= totalPages) {
-      setPage(newPage);
-    }
+    if (newPage >= 1 && newPage <= totalPages) setPage(newPage);
   };
-
 
   if (loading) {
     return (
@@ -60,17 +56,26 @@ const AdminAllProducts: React.FC = () => {
     );
   }
 
-
   return (
     <div className="flex flex-col justify-center items-center mt-10">
       <div className="grid grid-cols-2 gap-9 w-[90%] max-w-7xl mx-auto">
         {products.map((product) => (
-          <AdminProductCard key={product.id} {...product} />
+          <div key={product.id}>
+            <AdminProductCard
+              image={product.image}
+              id={product.id}
+              title={product.title}
+              price={product.price}
+              description={product.description}
+              date={product.date}
+              brand={product.brand}
+            />
+          </div>
         ))}
       </div>
 
-      {/* pagination */}
-      <div className="flex items-center justify-center gap-3 mt-4">
+      {/* 📄 pagination */}
+      <div className="flex items-center justify-center gap-3 mt-20 mb-10">
         <button
           onClick={() => handlePageChange(page - 1)}
           disabled={page === 1}
