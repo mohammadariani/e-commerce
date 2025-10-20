@@ -58,25 +58,35 @@ const AdminEditProduct = () => {
     fetchProduct();
   }, [productId, reset]);
 
+  // FIXME
   const onSubmit = async (data: FormData) => {
     try {
-      const response = await api.put(`/products/${productId}`, {
-        ...data,
+      const payload = {
+        name: data.name,
         price: Number(data.price),
-        quantity: Number(data.quantity),
-        balance: Number(data.balance),
+        brand: data.brand,
+        description: data.description,
+        countToBuy: Number(data.quantity),
+        stock: Number(data.balance),
         image: imagePreview || product?.image || '',
-      });
+      };
+      console.log('Sending payload:', payload);
+      const response = await api.put(`/products/${productId}`, payload);
       console.log('API Response:', response.data);
       if (response.status === 200) {
         toast.success('ادیت با موفقیت انجام شد 🎉');
-        reset(data);
+        reset({
+          ...data,
+          price: data.price,
+          quantity: data.quantity,
+          balance: data.balance,
+        });
       } else {
-        toast.error('خطا در به‌روزرسانی محصول');
+        toast.error(`خطا در به‌روزرسانی محصول: ${response.status}`);
       }
-    } catch (error) {
-      console.error('خطا در ارتباط با سرور:', error);
-      toast.error('خطا در ارتباط با سرور');
+    } catch (error: any) {
+      console.error('خطا در ارتباط با سرور:', error.message || error);
+      toast.error(`خطا در ارتباط با سرور: ${error.message || 'ناشناخته'}`);
     }
   };
 
@@ -120,19 +130,15 @@ const AdminEditProduct = () => {
       onSubmit={handleSubmit(onSubmit, onError)}
     >
       <div className="flex flex-col w-[50%] justify-center gap-4">
-        <div className="relative flex items-center justify-center border-2 border-dashed w-full border-gray-300 rounded-lg bg-white h-32 cursor-pointer hover:border-gray-400 transition">
+        <div className="relative flex items-center justify-center border-2 border-dashed w-full border-gray-300 rounded-lg bg-white h-64 cursor-pointer hover:border-gray-400 transition">
           <img
-            className="w-full h-full object-contain rounded-lg"
-            src={
-              imagePreview ||
-              product?.image ||
-              'https://via.placeholder.com/800x480'
-            }
+            className="w-[80%] h-[80%] object-contain rounded-lg"
+            src={imagePreview || product?.image || 'https://via.placeholder.com/800x480'}
             alt="Product"
           />
           <input
             type="file"
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
+            className="absolute inset-0 w-fit h-fit opacity-0 cursor-pointer focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
             accept="image/*"
             onChange={handleImageChange}
           />
@@ -145,9 +151,7 @@ const AdminEditProduct = () => {
             className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
             type="text"
           />
-          {errors.name && (
-            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
-          )}
+          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
         </div>
         <div className="flex gap-7 w-full">
           <div className="flex flex-col w-full gap-3">
@@ -164,9 +168,7 @@ const AdminEditProduct = () => {
               placeholder="قیمت محصول را وارد کنید"
               type="text"
             />
-            {errors.price && (
-              <p className="text-red-500 text-sm mt-1">{errors.price.message}</p>
-            )}
+            {errors.price && <p className="text-red-500 text-sm mt-1">{errors.price.message}</p>}
           </div>
           <div className="flex flex-col w-full gap-3">
             <label className="text-black dark:text-white">برند</label>
@@ -176,9 +178,7 @@ const AdminEditProduct = () => {
               placeholder="برند محصول را وارد کنید"
               type="text"
             />
-            {errors.brand && (
-              <p className="text-red-500 text-sm mt-1">{errors.brand.message}</p>
-            )}
+            {errors.brand && <p className="text-red-500 text-sm mt-1">{errors.brand.message}</p>}
           </div>
         </div>
         <div className="flex flex-col gap-3">
