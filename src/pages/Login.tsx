@@ -33,7 +33,7 @@ const Login = () => {
       }
       if (response.status === 200) {
         toast.success(`خوش آمدید ${response.data.username} 🙂`);
-        Navigate("/user/home");
+        Navigate("/home");
       }
       console.log(response.data);
 

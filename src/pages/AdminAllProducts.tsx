@@ -4,7 +4,7 @@ import AdminProductCard from "../components/AdminProductCard";
 import { getAllProductsPagination } from "../api/requests/products";
 
 interface Product {
-  id: number;
+  _id: string;
   image: string;
   title: string;
   brand: string;
@@ -14,7 +14,7 @@ interface Product {
 }
 
 const AdminAllProducts: React.FC = () => {
-  // state‌ها
+
   const [products, setProducts] = useState<Product[]>([]);
   const [page, setPage] = useState<number>(1);
   const [size] = useState<number>(6);
@@ -60,11 +60,11 @@ const AdminAllProducts: React.FC = () => {
     <div className="flex flex-col justify-center items-center mt-10">
       <div className="grid grid-cols-2 gap-9 w-[90%] max-w-7xl mx-auto">
         {products.map((product) => (
-          <div key={product.id}>
+          <div key={product._id}>
             <AdminProductCard
               image={product.image}
-              id={product.id}
-              title={product.title}
+              _id={product._id}
+              name={product.name}
               price={product.price}
               description={product.description}
               date={product.date}

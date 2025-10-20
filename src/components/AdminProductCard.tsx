@@ -1,8 +1,9 @@
 import Button from "./UI/Button";
+
 interface Products {
-  id: number;
+  _id: string;
   image: string;
-  title: string;
+  name: string;
   brand: string;
   price: string;
   description: string;
@@ -10,37 +11,49 @@ interface Products {
 }
 
 const AdminProductCard = ({
-  id,
+  _id,
   image,
-  title,
-  brand,
+  name,
   price,
   description,
   date,
 }: Products) => {
   return (
-    <div className="flex flex-row dark:bg-[var(--color-gray-primary)] bg-[var(--color-gray-lite)] p-6 rounded-md gap-7 ">
-      <div className="w-1/4 h-40">
-        <img className="w-40 h-full  object-contain" src={image} alt="product" />
+    <div className="flex flex-row dark:bg-[var(--color-gray-primary)] bg-[var(--color-gray-card)] p-6 rounded-md gap-7 h-56">
+      {/* تصویر */}
+      <div className="w-44 h-full flex items-center justify-center bg-[#0f172a]/30 rounded-md overflow-hidden">
+        <img
+          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          src={image}
+          alt="product"
+        />
       </div>
-      <div className="flex flex-col  gap-3">
+
+      {/* محتوا */}
+      <div className="flex flex-col justify-between flex-1 overflow-hidden">
+        {/* نام و تاریخ */}
         <div className="flex justify-between items-center">
-          <h2 className=" font-medium text-2xl align-middle text-[var(--color-black)] dark:text-[var(--color-white)]  ">{title}</h2>
-          <p className="text-[var(--color-gray-card)] text-xs">
-            {date}
-          </p>
+          <h2 className="font-medium text-xl align-middle text-[var(--color-black)] dark:text-[var(--color-white)] truncate">
+            {name}
+          </h2>
+          <p className="text-[var(--color-gray-card)] text-xs whitespace-nowrap">{date}</p>
         </div>
-        <div className="mb-3">
-          <p className="w-[80%] text-[var(--color-gray-card)] text-sm font-medium">
-            {description}
-          </p>
+
+        {/* توضیحات */}
+        <div className="dark:text-[var(--color-gray-card)] text-black  text-sm font-medium line-clamp-2 overflow-hidden">
+          {description}
         </div>
-        <div className="flex justify-between items-center">
+
+        {/* دکمه و قیمت */}
+        <div className="flex justify-between items-center mt-2">
           <Button
+            to={`/admin/allproduct/edit/${_id}`}
             children="مشاهده بیشتر"
             className="bg-[var(--button-primary)] rounded-md px-2 py-2"
           />
-          <p className="dark:text-[var(--color-white)] text-[var(--color-black)]">{price} تومان</p>
+          <p className="dark:text-[var(--color-white)] text-[var(--color-black)]">
+            {price.toLocaleString()} تومان
+          </p>
         </div>
       </div>
     </div>
