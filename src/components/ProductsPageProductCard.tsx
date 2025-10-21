@@ -3,6 +3,7 @@ import { FaShoppingCart } from "react-icons/fa";
 import { FiHeart } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import getProductCategory from "../api/requests/productCategory";
+import { useFavContext } from "../context/useFavContext";
 
 type ProductCardProps = {
   image: string;
@@ -10,9 +11,9 @@ type ProductCardProps = {
   brand: string;
   price: number | string;
   description: string;
-  id: string
+  id: string;
+  categoryId?: string;
 };
-
 
 const ProductsPageProductCard = ({
   key,
@@ -22,22 +23,28 @@ const ProductsPageProductCard = ({
   brand,
   price,
   description,
-  categoryId
+  categoryId,
 }: ProductCardProps) => {
-  const [category, setCategory] = useState<{_id: string, name: string} | null>(null);
+  const [category, setCategory] = useState<{
+    _id: string;
+    name: string;
+  } | null>(null);
+  const { fav, addToFav } = useFavContext();
 
-useEffect(() => {
-  async function fetchCategory() {
-    try {
-      const data = await getProductCategory(categoryId);
-      console.log(data);
-      setCategory(data);
-    } catch (error) {
-      console.log(error);
+  const isFavorite = fav?.some((item: any) => item._id === id);
+
+  useEffect(() => {
+    async function fetchCategory() {
+      try {
+        const data = await getProductCategory(categoryId);
+        console.log(data);
+        setCategory(data);
+      } catch (error) {
+        console.log(error);
+      }
     }
-  }
-  fetchCategory();
-},[brand]);
+    fetchCategory();
+  }, [brand]);
 
   return (
     <Link
@@ -46,12 +53,36 @@ useEffect(() => {
       className=" rounded-lg shadow-sm overflow-hidden hover:shadow-md transition w-full h-fit"
     >
       <div className="relative">
-        <img src={image} alt={title} className="w-full h-[200px] object-cover" />
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-[200px] object-cover"
+        />
         <span className="absolute bottom-2 right-2 bg-[var(--color-pink-secondry)] text-white text-xs px-2 py-1 rounded-full">
           {category?.name || "loading"}
         </span>
-        <button className="absolute top-2 right-2 text-gray-400 hover:text-[var(--color-pink-secondry)] transition">
-          <FiHeart size={20} />
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const product = {
+              _id: id,
+              name: title,
+              image,
+              price,
+              brand,
+              description,
+              category: categoryId,
+            };
+            addToFav(product);
+          }}
+          className={`absolute top-2 right-2 transition ${
+            isFavorite
+              ? "text-red-500 hover:text-red-600"
+              : "text-gray-400 hover:text-[var(--color-pink-secondry)]"
+          }`}
+        >
+          <FiHeart size={20} fill={isFavorite ? "currentColor" : "none"} />
         </button>
       </div>
 

@@ -4,10 +4,14 @@ import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import Button from "../UI/Button";
 import toast from "react-hot-toast";
 import { logOutUser } from "../../api/requests/logout";
+import { useFavContext } from "../../context/useFavContext";
 
 export default function UserDropDown() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+
+  const {clearFav} = useFavContext();
+
 
   const menuItems = [
     { id: 1, title: "پروفایل", to: "/user/profile" },
@@ -24,6 +28,7 @@ export default function UserDropDown() {
         if (data.status === 200) {
           toast.success("با موفقیت از حساب خود خارج شدید");
           localStorage.clear();
+          clearFav()
         }
       } catch (err) {
         toast.error("خروج از حساب با مشکل مواجه شد");
