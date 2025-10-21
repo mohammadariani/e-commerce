@@ -5,11 +5,12 @@ import { FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 interface ProductCardProps {
-  productId: number;
+  productId: number | string;
   productName: string;
   productImg: string;
   productIsFavorited: boolean;
   productPrice: number;
+  onFavoriteClick?: () => void;
 }
 const ProductCard = (props: ProductCardProps) => {
   const {
@@ -18,6 +19,7 @@ const ProductCard = (props: ProductCardProps) => {
     productImg,
     productIsFavorited,
     productPrice,
+    onFavoriteClick,
   } = props;
 
   const storageKey = `favorite-${productId}`;
@@ -28,9 +30,15 @@ const ProductCard = (props: ProductCardProps) => {
   });
 
   const handleFavoriteToggle = () => {
-    const newState = !isFavorited;
-    setIsFavorited(newState);
-    localStorage.setItem(storageKey, newState.toString());
+    if (onFavoriteClick) {
+      // اگر onFavoriteClick prop موجود باشه، از context استفاده کن
+      onFavoriteClick();
+    } else {
+      // وگرنه از local state استفاده کن
+      const newState = !isFavorited;
+      setIsFavorited(newState);
+      localStorage.setItem(storageKey, newState.toString());
+    }
   };
   return (
     <Link
