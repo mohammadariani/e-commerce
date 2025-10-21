@@ -18,6 +18,8 @@ import ProductPage from "./pages/ProductPage";
 import AdminAllProducts from "./pages/AdminAllProducts";
 import UserSingleOrder from "./pages/UserSingleOrder";
 import AdminSingleOrderPage from "./pages/AdminSingleOrderPage";
+import PrivateRoute from "./layout/PrivateRoute";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -28,21 +30,24 @@ function App() {
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route path="home" element={<HomePageUser />} />
-          <Route path="products" element={<UserShopPage />} />
-          <Route path="products/:productId" element={<ProductPage />} />
-          <Route path="user/basket" element={<UserCard />} />
+          <Route path="products" element={<PrivateRoute><UserShopPage /></PrivateRoute>} />
+          <Route path="products/:productId" element={<PrivateRoute><ProductPage /></PrivateRoute>} />
+          <Route path="user/basket" element={<PrivateRoute><UserCard /></PrivateRoute>} />
           <Route path="user/profile" element={<UserProfile />} />
-          <Route path="user/orders" element={<UserOrders />} />
-          <Route path="user/orders/:id" element={<UserSingleOrder />} />
+          <Route path="user/orders" element={<PrivateRoute><UserOrders /></PrivateRoute>} />
+          <Route path="user/orders/:id" element={<PrivateRoute><UserSingleOrder /></PrivateRoute>} />
           <Route path="user/favorites" element={<FavoritePage />} />
-          <Route path="user/shopping-progress" element={<ShoppingProgress />} />
-          <Route path="user/checkout" element={<UserCheckout />} />
-          <Route path="admin/dashboard" element={<AdminDashboard />} />
-          <Route path="admin/product-create" element={<AdminProductCreate />} />
-          <Route path="admin/users" element={<AdminUsersTable />} />
-          <Route path="admin/orders" element={<AdminAllOrders />} />
-          <Route path="admin/orders/:orderId" element={<AdminSingleOrderPage />} />
-          <Route path="admin/allproduct" element={<AdminAllProducts />} />
+          <Route path="user/shopping-progress" element={<PrivateRoute><ShoppingProgress /></PrivateRoute>} />
+          <Route path="user/checkout" element={<PrivateRoute><UserCheckout /></PrivateRoute>} />
+          <Route path="admin/dashboard" element={<PrivateRoute adminOnly><AdminDashboard /></PrivateRoute>} />
+          <Route path="admin/product-create" element={<PrivateRoute adminOnly><AdminProductCreate /></PrivateRoute>} />
+          <Route path="admin/users" element={<PrivateRoute adminOnly><AdminUsersTable /></PrivateRoute>} />
+          <Route path="admin/orders" element={<PrivateRoute adminOnly><AdminAllOrders /></PrivateRoute>} />
+          <Route path="admin/orders/:orderId" element={<PrivateRoute adminOnly><AdminSingleOrderPage /></PrivateRoute>} />
+          <Route path="admin/allproduct" element={<PrivateRoute adminOnly><AdminAllProducts  /></PrivateRoute>} />
+
+
+          <Route path="not_found" element={<NotFound/>}/>
         </Route>
       </Routes>
     </>
