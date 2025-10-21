@@ -1,26 +1,29 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { toast } from 'react-hot-toast';
-import { type ChangeEvent } from 'react';
-import { useForm, type FieldErrors } from 'react-hook-form';
-import api from '../api/axios';
-import getSingleProducts from '../api/requests/singleProduct';
+import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { toast } from "react-hot-toast";
+import { useForm, type FieldErrors } from "react-hook-form";
+import api from "../api/axios";
+import getSingleProducts from "../api/requests/singleProduct";
+import { allCategories } from "../api/requests/getAllCategories";
 
 type FormData = {
   name: string;
   price: string;
-  brand: string;
   description: string;
   quantity: string;
   balance: string;
+  category: string;
   image?: string;
 };
 
 const AdminEditProduct = () => {
   const { productId } = useParams();
   const navigate = useNavigate();
-  const [product, setProduct] = useState<FormData | null>(null);
+  const [categories, setCategories] = useState<{ _id: string; name: string }[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [loading, setLoading] = useState(true);
+
   const {
     register,
     handleSubmit,
@@ -28,101 +31,133 @@ const AdminEditProduct = () => {
     reset,
   } = useForm<FormData>();
 
+  // ===================== دریافت دسته‌بندی‌ها =====================
   useEffect(() => {
-    const fetchProduct = async () => {
-      if (!productId) {
-        toast.error('آیدی محصول نامعتبر است');
-        return;
-      }
+    const fetchCategories = async () => {
       try {
-        const data = await getSingleProducts(productId);
-        if (data._id !== productId) {
-          throw new Error('آیدی محصول مطابقت ندارد');
-        }
-        const productData = {
-          name: data.name || '',
-          price: data.price?.toString() || '0',
-          brand: data.brand || '',
-          description: data.description || '',
-          quantity: data.countToBuy?.toString() || '0',
-          balance: data.stock?.toString() || '0',
-          image: data.image || '',
-        };
-        setProduct(productData);
-        reset(productData);
+        const res = await allCategories();
+        const categoriesData = res.data || res;
+        if (!Array.isArray(categoriesData)) throw new Error("داده‌های دسته‌بندی معتبر نیستند");
+        setCategories(categoriesData);
       } catch (error) {
-        console.error('Error fetching product:', error);
-        toast.error('خطا در بارگذاری محصول');
+        console.error("❌ خطا در دریافت دسته‌بندی‌ها:", error);
+        toast.error("مشکل در دریافت دسته‌بندی‌ها");
       }
     };
-    fetchProduct();
-  }, [productId, reset]);
+    fetchCategories();
+  }, []);
 
-  // FIXME
+  // ===================== دریافت محصول =====================
+  useEffect(() => {
+    if (!productId) return;
+    if (categories.length === 0) return; // صبر تا دسته‌بندی‌ها آماده شوند
+
+    const fetchProduct = async () => {
+      try {
+        const data = await getSingleProducts(productId);
+        if (!data || !data._id) {
+          toast.error("محصول یافت نشد");
+          setLoading(false);
+          return;
+        }
+
+        const matchedCategory = categories.find(
+          (cat) => cat._id === data.category || cat.name === data.category
+        );
+
+        const productData: FormData = {
+          name: data.name || "",
+          price: data.price?.toString() || "0",
+          description: data.description || "",
+          quantity: data.quantity?.toString() || data.countInStock?.toString() || "0",
+          balance: data.countInStock?.toString() || "0",
+          category: matchedCategory?._id || "",
+          image: data.image || "",
+        };
+
+        reset(productData);
+        setImagePreview(data.image || "https://via.placeholder.com/800x480");
+        setLoading(false);
+      } catch (error) {
+        console.error("❌ خطا در دریافت محصول:", error);
+        toast.error("خطا در بارگذاری محصول");
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [productId, categories]); // ✅ حذف reset از dependency list
+
+  // ===================== تغییر تصویر =====================
+  const handleImageChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      const objectUrl = URL.createObjectURL(file);
+      setImagePreview(objectUrl);
+    }
+  }, []);
+
+  // ===================== ارسال فرم =====================
   const onSubmit = async (data: FormData) => {
     try {
-      const payload = {
-        name: data.name,
-        price: Number(data.price),
-        brand: data.brand,
-        description: data.description,
-        countToBuy: Number(data.quantity),
-        stock: Number(data.balance),
-        image: imagePreview || product?.image || '',
-      };
-      console.log('Sending payload:', payload);
-      const response = await api.put(`/products/${productId}`, payload);
-      console.log('API Response:', response.data);
-      if (response.status === 200) {
-        toast.success('ادیت با موفقیت انجام شد 🎉');
-        reset({
-          ...data,
-          price: data.price,
-          quantity: data.quantity,
-          balance: data.balance,
-        });
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("price", data.price);
+      formData.append("description", data.description);
+      formData.append("quantity", data.quantity);
+      formData.append("countInStock", data.balance || data.quantity);
+      formData.append("category", data.category);
+
+      // ✅ اگر عکس جدید انتخاب شده بود
+      if (imageFile) {
+        formData.append("image", imageFile);
+      }
+
+      const response = await api.put(`/products/${productId}`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
+      if (response.status >= 200 && response.status < 300) {
+        toast.success("ویرایش محصول با موفقیت انجام شد 🎉");
+
+        // ✅ اگر عکس جدید آپلود شده بود، عکس جدید را نمایش بده
+        if (imageFile) {
+          const newImageUrl = URL.createObjectURL(imageFile);
+          setImagePreview(newImageUrl);
+          setImageFile(null);
+        }
+
+        reset(data);
       } else {
         toast.error(`خطا در به‌روزرسانی محصول: ${response.status}`);
       }
     } catch (error: any) {
-      console.error('خطا در ارتباط با سرور:', error.message || error);
-      toast.error(`خطا در ارتباط با سرور: ${error.message || 'ناشناخته'}`);
+      console.error("❌ خطا در ارتباط با سرور:", error);
+      toast.error(`خطا در ارتباط با سرور: ${error.message || "ناشناخته"}`);
     }
   };
 
+  // ===================== مدیریت خطاهای فرم =====================
   const onError = (errors: FieldErrors<FormData>) => {
     Object.values(errors)
       .filter((error) => error.message)
-      .forEach((error) => {
-        if (error.message) {
-          toast.error(error.message);
-        }
-      });
+      .forEach((error) => toast.error(error.message));
   };
 
-  const handleImageChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  }, []);
-
+  // ===================== حذف محصول =====================
   const handleDelete = async () => {
     try {
       await api.delete(`/products/${productId}`);
-      toast.success('محصول با موفقیت حذف شد 🎉');
-      setTimeout(() => {
-        navigate('/admin/allproduct');
-      }, 3000);
+      toast.success("محصول با موفقیت حذف شد 🎉");
+      setTimeout(() => navigate("/admin/allproduct"), 2500);
     } catch (error) {
-      console.error('خطا در حذف محصول:', error);
-      toast.error('خطا در حذف محصول');
+      console.error("❌ خطا در حذف محصول:", error);
+      toast.error("خطا در حذف محصول");
     }
   };
+
+  if (loading) return <p className="text-center py-12">در حال بارگذاری...</p>;
 
   return (
     <form
@@ -130,119 +165,117 @@ const AdminEditProduct = () => {
       onSubmit={handleSubmit(onSubmit, onError)}
     >
       <div className="flex flex-col w-[50%] justify-center gap-4">
-        <div className="relative flex items-center justify-center border-2 border-dashed w-full border-gray-300 rounded-lg bg-white h-64 cursor-pointer hover:border-gray-400 transition">
+        {/* تصویر */}
+        <div className="relative flex items-center justify-center border-2 border-dashed w-full border-gray-300 dark:border-[var(--color-gray-card)] rounded-lg bg-white dark:bg-[var(--color-gray-textArea)] h-64 cursor-pointer hover:border-gray-400 dark:hover:border-[var(--color-gray-secondary)] transition">
           <img
             className="w-[80%] h-[80%] object-contain rounded-lg"
-            src={imagePreview || product?.image || 'https://via.placeholder.com/800x480'}
+            src={imagePreview ?? "https://via.placeholder.com/800x480"}
             alt="Product"
           />
           <input
             type="file"
-            className="absolute inset-0 w-fit h-fit opacity-0 cursor-pointer focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)]"
             accept="image/*"
             onChange={handleImageChange}
+            className="absolute inset-0 opacity-0 cursor-pointer"
           />
         </div>
+
+        {/* سایر فیلدها */}
         <div className="flex flex-col gap-2">
           <label className="text-black dark:text-white">نام</label>
           <input
-            {...register('name', { required: 'نام محصول را وارد کنید' })}
+            {...register("name", { required: "نام محصول را وارد کنید" })}
             placeholder="نام محصول را وارد کنید"
-            className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
-            type="text"
+            autoComplete="off"
+            className="p-2 w-full h-10 rounded-[8px] border border-[var(--color-gray-secondary)] dark:border-[var(--color-gray-card)] dark:bg-[var(--color-gray-textArea)] dark:text-[var(--color-white)] text-[var(--color-black)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink-primary)]"
           />
-          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+          {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
         </div>
-        <div className="flex gap-7 w-full">
-          <div className="flex flex-col w-full gap-3">
+
+        <div className="flex gap-5 w-full">
+          <div className="flex flex-col w-full gap-2">
             <label className="text-black dark:text-white">قیمت</label>
             <input
-              {...register('price', {
-                required: 'قیمت را وارد کنید',
-                pattern: {
-                  value: /^\d+$/,
-                  message: 'قیمت باید عدد باشد',
-                },
+              {...register("price", {
+                required: "قیمت را وارد کنید",
+                pattern: { value: /^\d+$/, message: "قیمت باید عدد باشد" },
               })}
-              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
-              placeholder="قیمت محصول را وارد کنید"
-              type="text"
+              placeholder="مثلاً 250000"
+              autoComplete="off"
+              className="p-2 w-full h-10 rounded-[8px] border border-[var(--color-gray-secondary)] dark:border-[var(--color-gray-card)] dark:bg-[var(--color-gray-textArea)] dark:text-[var(--color-white)] text-[var(--color-black)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink-primary)]"
             />
-            {errors.price && <p className="text-red-500 text-sm mt-1">{errors.price.message}</p>}
+            {errors.price && <p className="text-red-500 text-sm">{errors.price.message}</p>}
           </div>
-          <div className="flex flex-col w-full gap-3">
-            <label className="text-black dark:text-white">برند</label>
-            <input
-              {...register('brand', { required: 'برند را وارد کنید' })}
-              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
-              placeholder="برند محصول را وارد کنید"
-              type="text"
-            />
-            {errors.brand && <p className="text-red-500 text-sm mt-1">{errors.brand.message}</p>}
-          </div>
-        </div>
-        <div className="flex flex-col gap-3">
-          <label className="text-black dark:text-white">توضیحات</label>
-          <textarea
-            {...register('description', {
-              required: 'توضیحات محصول را وارد کنید',
-            })}
-            className="h-[143px] rounded-[8px] p-2 focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
-            placeholder="توضیحات محصول را وارد کنید"
-          />
-          {errors.description && (
-            <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
-          )}
-        </div>
-        <div className="flex w-full gap-3">
-          <div className="flex flex-col w-full gap-3">
-            <label className="text-black dark:text-white">تعداد قابل خرید</label>
-            <input
-              {...register('quantity', {
-                required: 'تعداد قابل خرید را وارد کنید',
-                pattern: {
-                  value: /^\d+$/,
-                  message: 'تعداد باید عدد باشد',
-                },
-              })}
-              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
-              type="number"
-              placeholder="تعداد خرید را وارد کنید"
-            />
-            {errors.quantity && (
-              <p className="text-red-500 text-sm mt-1">{errors.quantity.message}</p>
-            )}
-          </div>
-          <div className="flex flex-col w-full gap-3">
+
+          <div className="flex flex-col w-full gap-2">
             <label className="text-black dark:text-white">موجودی</label>
             <input
-              {...register('balance', {
-                required: 'موجودی را انتخاب کنید',
-                pattern: {
-                  value: /^\d+$/,
-                  message: 'موجودی باید عدد باشد',
-                },
+              {...register("balance", {
+                required: "موجودی را وارد کنید",
+                pattern: { value: /^\d+$/, message: "موجودی باید عدد باشد" },
               })}
-              className="p-2 w-full h-10 rounded-[8px] focus:outline-none focus:ring-3 focus:ring-[var(--color-pink-primary)] dark:border-1 dark:border-[var(--color-gray-card)] text-[var(--color-black)] border-1 border-[var(--color-gray-secondary)] dark:text-[var(--color-white)] dark:bg-[var(--color-gray-textArea)]"
-              type="number"
-              placeholder="موجودی"
+              placeholder="مثلاً 100"
+              autoComplete="off"
+              className="p-2 w-full h-10 rounded-[8px] border border-[var(--color-gray-secondary)] dark:border-[var(--color-gray-card)] dark:bg-[var(--color-gray-textArea)] dark:text-[var(--color-white)] text-[var(--color-black)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink-primary)]"
             />
-            {errors.balance && (
-              <p className="text-red-500 text-sm mt-1">{errors.balance.message}</p>
-            )}
+            {errors.balance && <p className="text-red-500 text-sm">{errors.balance.message}</p>}
           </div>
         </div>
-        <div className="flex gap-5">
+
+        <div className="flex gap-5 w-full">
+          <div className="flex flex-col w-full gap-2">
+            <label className="text-black dark:text-white">تعداد قابل خرید</label>
+            <input
+              {...register("quantity", {
+                required: "تعداد قابل خرید را وارد کنید",
+                pattern: { value: /^\d+$/, message: "تعداد باید عدد باشد" },
+              })}
+              placeholder="مثلاً 10"
+              autoComplete="off"
+              className="p-2 w-full h-10 rounded-[8px] border border-[var(--color-gray-secondary)] dark:border-[var(--color-gray-card)] dark:bg-[var(--color-gray-textArea)] dark:text-[var(--color-white)] text-[var(--color-black)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink-primary)]"
+            />
+            {errors.quantity && <p className="text-red-500 text-sm">{errors.quantity.message}</p>}
+          </div>
+
+          <div className="flex flex-col w-full gap-2">
+            <label className="text-black dark:text-white">دسته‌بندی</label>
+            <select
+              {...register("category", { required: "دسته‌بندی را انتخاب کنید" })}
+              className="p-2 w-full h-10 rounded-[8px] border border-[var(--color-gray-secondary)] dark:border-[var(--color-gray-card)] dark:bg-[var(--color-gray-textArea)] dark:text-[var(--color-white)] text-[var(--color-black)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink-primary)]"
+            >
+              <option value="">انتخاب کنید...</option>
+              {categories.map((cat) => (
+                <option key={cat._id} value={cat._id}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+            {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label className="text-black dark:text-white">توضیحات</label>
+          <textarea
+            {...register("description", { required: "توضیحات را وارد کنید" })}
+            placeholder="توضیحات محصول را وارد کنید"
+            autoComplete="off"
+            className="p-2 rounded-[8px] h-32 border border-[var(--color-gray-secondary)] dark:border-[var(--color-gray-card)] dark:bg-[var(--color-gray-textArea)] dark:text-[var(--color-white)] text-[var(--color-black)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink-primary)]"
+          />
+          {errors.description && <p className="text-red-500 text-sm">{errors.description.message}</p>}
+        </div>
+
+        <div className="flex gap-5 mt-4">
           <button
             type="submit"
-            className="bg-[var(--color-success-button)] hover:bg-[var(--color-success-button-hover)] hover:cursor-pointer rounded-[8px] p-2 text-white"
+            className="bg-green-700 hover:bg-green-600 text-white cursor-pointer rounded-[8px] p-2 px-4 transition-colors"
           >
             بروزرسانی محصول
           </button>
           <button
             type="button"
             onClick={handleDelete}
-            className="bg-[var(--color-isDelivered-status)] hover:bg-[var(--button-primary)] hover:cursor-pointer rounded-[8px] p-2 text-white"
+            className="bg-red-700 hover:bg-red-600 text-white cursor-pointer rounded-[8px] p-2 px-4 transition-colors"
           >
             حذف محصول
           </button>
