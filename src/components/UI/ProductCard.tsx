@@ -5,11 +5,12 @@ import { FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 interface ProductCardProps {
-  productId: number;
+  productId: number | string;
   productName: string;
   productImg: string;
   productIsFavorited: boolean;
   productPrice: number;
+  onFavoriteClick?: () => void;
 }
 const ProductCard = (props: ProductCardProps) => {
   const {
@@ -18,6 +19,7 @@ const ProductCard = (props: ProductCardProps) => {
     productImg,
     productIsFavorited,
     productPrice,
+    onFavoriteClick,
   } = props;
 
   const storageKey = `favorite-${productId}`;
@@ -27,15 +29,23 @@ const ProductCard = (props: ProductCardProps) => {
     return saved !== null ? saved === "true" : productIsFavorited;
   });
 
+  const currentFavoriteState = onFavoriteClick
+    ? productIsFavorited
+    : isFavorited;
+
   const handleFavoriteToggle = () => {
-    const newState = !isFavorited;
-    setIsFavorited(newState);
-    localStorage.setItem(storageKey, newState.toString());
+    if (onFavoriteClick) {
+      onFavoriteClick();
+    } else {
+      const newState = !isFavorited;
+      setIsFavorited(newState);
+      localStorage.setItem(storageKey, newState.toString());
+    }
   };
   return (
     <Link
       to={`/products/${productId}`}
-      className=" relative grid w-full max-w-[350px] h-[296px] gap-2 rounded-3xl cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
+      className=" relative grid w-full max-w-[350px] my-3 h-[296px] gap-2 rounded-3xl cursor-pointer hover:shadow-lg hover:scale-101 transition-all duration-200 ease-in-out bg-[var(--color-white)] dark:bg-[var(--color-bg-dark)]"
     >
       {/*  size of image  */}
       <img
@@ -58,7 +68,7 @@ const ProductCard = (props: ProductCardProps) => {
             handleFavoriteToggle();
           }}
         >
-          {isFavorited ? (
+          {currentFavoriteState ? (
             <FaHeart className=" absolute right-5 top-5 fill-[var(--color-pink-secondry)] cursor-pointer hover:fill-[var(--button-primary)] scale-125 hover:scale-105 transition-all duration-200 ease-in-out" />
           ) : (
             <FaHeart className="absolute right-5 top-5  fill-[var(--color-gray)] cursor-pointer hover:fill-[var(--button-primary)] scale-125  hover:scale-105 transition-all duration-200 ease-in-out" />

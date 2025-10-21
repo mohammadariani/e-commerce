@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 import { FaStar, FaRegHeart } from "react-icons/fa";
 import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
 import { FiShoppingCart } from "react-icons/fi";
 import { CiShoppingBasket } from "react-icons/ci";
 import getSingleProducts from "../api/requests/singleProduct";
+import { FaHeart } from "react-icons/fa";
 import getProductCategory from "../api/requests/productCategory";
 import StarRating from "./UI/StarRating";
+import { useFavContext } from "../context/useFavContext";
 type SingleProductInformationProps = {
   id: string;
 };
@@ -21,11 +23,13 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
   const [countInStock, setCountInStock] = useState("");
   const [numReviews, setnumReviews] = useState("");
   const [brand, setBrand] = useState("");
+  const [product, setProduct] = useState(null);
 
   useEffect(() => {
     const fetchProduct = async (id: string) => {
       try {
         const data = await getSingleProducts(id);
+        setProduct(data);
         setImage(data.image);
         setName(data.name);
         setDescreption(data.description);
@@ -49,6 +53,15 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
     fetchProduct(id);
   }, [id]);
 
+  const { addToFav, fav } = useFavContext();
+
+  const isInFav = fav.some((item) => item._id === product?._id);
+  console.log(isInFav);
+
+  const handleFavorites = () => {
+    addToFav(product);
+  };
+
   return (
     <div className="flex flex-col md:flex-row  items-center rounded-2xl p-6 md:p-10 gap-10 text-black dark:text-white">
       <div className="w-full md:w-1/2 flex justify-center">
@@ -68,7 +81,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
             className="pl-5 text-gray-400 hover:text-pink-500 transition cursor-pointer"
             title="Add to favorites"
           >
-            <FaRegHeart size={22} />
+            {isInFav ? <FaHeart className="text-pink-500" size={22} onClick={() => handleFavorites()} /> : <FaRegHeart size={22} onClick={() => handleFavorites()} />}
           </button>
         </div>
 
@@ -102,7 +115,8 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
               <span className="font-semibold">برند :</span> {brand}
             </p>
             <p className="flex items-center gap-2">
-              <BsInfoCircle /> زمان بروز رسانی : {new Date(updatedAt).toLocaleDateString("fa-IR")}
+              <BsInfoCircle /> زمان بروز رسانی :{" "}
+              {new Date(updatedAt).toLocaleDateString("fa-IR")}
             </p>
             <p className="flex items-center gap-2">
               <FaStar /> نظرات : {numReviews}
