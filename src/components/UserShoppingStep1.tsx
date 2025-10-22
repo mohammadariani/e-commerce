@@ -28,25 +28,25 @@ const UserShoppingStep1 = ({
   postcode,
 }: UserShoppingStep1Props) => {
   const { setCheckoutInfo } = useCartContext();
-  
+
   const handleStep = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // بررسی پر بودن فیلدها
     if (!address || !city || !country || !postcode) {
       alert("لطفاً تمام فیلدها را پر کنید");
       return;
     }
-    
+
     // ذخیره اطلاعات در context
     setCheckoutInfo({
       address,
       city,
       country,
       postcode,
-      paymentMethod: "درگاه پرداخت پاسارگاد"
+      paymentMethod: "درگاه پرداخت پاسارگاد",
     });
-    
+
     setStep(2);
   };
   return (
@@ -80,6 +80,7 @@ const UserShoppingStep1 = ({
             required
           />
           <Input
+            className="dark:bg-[#141516] dark:text-white"
             label="شهر"
             name="city"
             value={city}

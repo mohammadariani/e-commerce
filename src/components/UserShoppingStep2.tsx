@@ -13,14 +13,15 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
 
   const shippingCost: number = 10000;
   const taxRate = 0.09; // 9% مالیات
-  
-  // محاسبه قیمت‌های واقعی
-  const subtotal = cart.reduce((total, item) => total + (item.price * item.orderedQuantity), 0);
+
+  const subtotal = cart.reduce(
+    (total, item) => total + item.price * item.orderedQuantity,
+    0
+  );
   const tax = Math.round(subtotal * taxRate);
   const totalPrice = subtotal + shippingCost + tax;
 
   const handleCompleteOrder = async () => {
-    // بررسی وجود محصول در سبد خرید
     if (!cart || cart.length === 0) {
       toast.error("سبد خرید شما خالی است!");
       return;
@@ -52,18 +53,17 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
       };
 
       console.log("📤 Sending order data:", orderData);
-      
+
       const response = await makeOrder(orderData);
-      
+
       console.log("✅ Order response:", response);
       toast.success("سفارش با موفقیت ثبت شد!");
-      
+
       clearCart();
       navigate("/user/orders");
-      
     } catch (error) {
       console.error("❌ Error making order:", error);
-      
+
       // بهتر handling کردن خطاها
       if (error.response) {
         const errorMessage = error.response.data?.message || "خطا در ثبت سفارش";
@@ -99,9 +99,9 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
 
       <div className="flex justify-between w-[1536px] items-center my-[50px]">
         <table className=" w-full text-sm text-gray-700 table-fixed">
-          <thead className="w-full text-gray-900">
+          <thead className="w-full text-gray-900 dark:text-white">
             <tr className="  w-full">
-              <th className="px-4 py-2 text-right">عکس</th>
+              <th className="px-4 py-2 text-right ">عکس</th>
               <th className="px-4 py-2 text-right">نام محصول</th>
               <th className="px-4 py-2 text-center">تعداد</th>
               <th className="px-4 py-2 text-left">قیمت</th>
@@ -131,7 +131,9 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
           </div>
           <div className="flex flex-col gap-3">
             <h2>آدرس دریافت</h2>
-            <p>آدرس: {address}, {city}</p>
+            <p>
+              آدرس: {address}, {city}
+            </p>
             <p>کد پستی: {postcode}</p>
           </div>
           <div className="flex  w-[20%]  flex-col gap-1.5">
@@ -158,15 +160,15 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
         </div>
         <Button
           className={`rounded-2xl h-[48px] text-white transition-colors ${
-            isSubmitting 
-              ? 'bg-gray-400 cursor-not-allowed' 
-              : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'
+            isSubmitting
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-pink-500 hover:bg-pink-600 cursor-pointer"
           }`}
           type="button"
           onClick={() => handleCompleteOrder()}
           disabled={isSubmitting}
         >
-          {isSubmitting ? 'در حال ثبت...' : 'ثبت سفارش'}
+          {isSubmitting ? "در حال ثبت..." : "ثبت سفارش"}
         </Button>
       </div>
     </div>
