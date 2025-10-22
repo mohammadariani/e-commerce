@@ -11,7 +11,7 @@ interface RegisterFormData {
   password: string;
   repassword: string;
 }
-const Login = () => {
+const Register = () => {
   const {
     control,
     handleSubmit,
@@ -41,8 +41,7 @@ const Login = () => {
       console.log(response);
 
       navigate("/login");
-      toast.success(`خوش آمدید 🙂`);
-      console.log("فرم ورود ارسال شد:", data);
+      toast.success("ثبت نام با موفقیت انجام شد :)")
     } catch (err) {
       toast.error("خطا در ورود :( لطفاً مجدداً تلاش کنید");
     }
@@ -187,4 +186,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Register;
