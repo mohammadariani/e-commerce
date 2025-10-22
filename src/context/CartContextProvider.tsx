@@ -1,18 +1,12 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect } from "react";
 import { CartContext } from "./cartContext";
-import toast from "react-hot-toast";
+
 interface CartProviderProps {
   children: ReactNode;
 }
-type CartItem = {
-  _id: string;
-  name: string;
-  price: number;
-  image: string;
-  orderedQuantity: number;
-};
+
 const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
     const exists = cart.find((item) => item._id === product._id);
@@ -31,7 +25,7 @@ const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   };
 
   const removeFromCart = (id: string | number) => {
-    setCart((prev) => prev.filter((item) => item._id !== id));
+    setCart((prev) => prev.filter((item) => item.id !== id));
   };
 
   const clearCart = () => setCart([]);
@@ -51,9 +45,13 @@ const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     <CartContext.Provider
       value={{
         cart,
+        checkoutInfo,
+        setCheckoutInfo,
         addToCart,
         removeFromCart,
         clearCart,
+        increaseQuantity,
+        decreaseQuantity,
       }}
     >
       {children}
