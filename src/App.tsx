@@ -30,13 +30,13 @@ function App() {
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route path="home" element={<HomePageUser />} />
-          <Route path="products" element={<PrivateRoute><UserShopPage /></PrivateRoute>} />
-          <Route path="products/:productId" element={<PrivateRoute><ProductPage /></PrivateRoute>} />
+          <Route path="products" element={<UserShopPage />} />
+          <Route path="products/:productId" element={<ProductPage />} />
           <Route path="user/basket" element={<PrivateRoute><UserCard /></PrivateRoute>} />
-          <Route path="user/profile" element={<UserProfile />} />
+          <Route path="user/profile" element={<PrivateRoute><UserProfile /></PrivateRoute>} />
           <Route path="user/orders" element={<PrivateRoute><UserOrders /></PrivateRoute>} />
           <Route path="user/orders/:id" element={<PrivateRoute><UserSingleOrder /></PrivateRoute>} />
-          <Route path="user/favorites" element={<FavoritePage />} />
+          <Route path="user/favorites" element={<PrivateRoute><FavoritePage /></PrivateRoute>} />
           <Route path="user/shopping-progress" element={<PrivateRoute><ShoppingProgress /></PrivateRoute>} />
           <Route path="user/checkout" element={<PrivateRoute><UserCheckout /></PrivateRoute>} />
           <Route path="admin/dashboard" element={<PrivateRoute adminOnly><AdminDashboard /></PrivateRoute>} />
@@ -48,6 +48,7 @@ function App() {
 
 
           <Route path="not_found" element={<NotFound/>}/>
+          <Route path="*" element={<NotFound/>}/>
         </Route>
       </Routes>
     </>
