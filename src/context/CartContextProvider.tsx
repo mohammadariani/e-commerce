@@ -1,19 +1,36 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { CartContext } from "./cartContext";
-
-
+import toast from "react-hot-toast";
 interface CartProviderProps {
   children: ReactNode;
 }
-
+type CartItem = {
+  _id: string;
+  name: string;
+  price: number;
+  image: string;
+  orderedQuantity: number;
+};
 const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState<CartItem[]>([]);
 
   const addToCart = (product) => {
-    setCart((prev) => [...prev, product]);
+    const exists = cart.find((item) => item._id === product._id);
+    if (exists) {
+      setCart((prevCart) =>
+        prevCart.map((item) =>
+          item._id === product._id
+            ? { ...item, orderedQuantity: item.orderedQuantity + 1 }
+            : item
+        )
+      );
+      toast.success("به سبد خرید اضافه شد");
+    } else {
+      setCart((prevCart) => [...prevCart, { ...product, orderedQuantity: 1 }]);
+    }
   };
 
-  const removeFromCart = (id : string | number) => {
+  const removeFromCart = (id: string | number) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
   };
 
