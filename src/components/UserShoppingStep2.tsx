@@ -8,10 +8,9 @@ import { useCartContext } from "../context/useCartContext";
 import toast from "react-hot-toast";
 import { makeOrder } from "../api/requests/orderUser";
 const UserShoppingStep2 = ({ address, city, postcode }) => {
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
-
-  const { cart, checkoutInfo , clearCart } = useCartContext();
+  const { cart, checkoutInfo, clearCart } = useCartContext();
 
   const shippingCost: number = 10000;
 
@@ -32,23 +31,19 @@ const UserShoppingStep2 = ({ address, city, postcode }) => {
       },
     };
 
-
     try {
       const response = await makeOrder(orderData);
       toast.success("سفارش با موفقیت ثبت شد!");
       clearCart();
-      navigate("/user/my-orders")
-
+      navigate("/user/my-orders");
     } catch (error) {
       console.error("❌ Error making order:", error);
       toast.error("مشکلی در ثبت سفارش پیش آمد!");
     }
   };
 
-
-
   return (
-    <div className="flex flex-col  items-center gap-3">
+    <div className="flex flex-col  items-center gap-3 text-black dark:text-white">
       <div className="flex justify-center items-center gap-4 mt-[60px]">
         <div className="flex flex-col gap-3 items-center">
           <div className="text-[16px] text-green-500">خلاصه خرید</div>
