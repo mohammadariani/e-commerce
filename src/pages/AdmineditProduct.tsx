@@ -209,7 +209,7 @@ export default function AdminEditProduct() {
                 ×
               </div>
               <img
-                className="w-[800px] h-[480px] object-cover rounded-lg"
+                className="w-[800px] h-[480px] object-contain rounded-lg"
                 src={imagePreview}
                 alt="Preview"
               />
