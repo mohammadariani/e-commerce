@@ -158,12 +158,6 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
           >
             افزودن به سبد خرید
           </button>
-          <Link
-            to={`/products`}
-            className="bg-[#0CC143] hover:bg-pink-700 transition text-white px-6 py-2 rounded-xl font-medium"
-          >
-            انتقال به سبد خرید
-          </Link>
         </div>
       </div>
     </div>
