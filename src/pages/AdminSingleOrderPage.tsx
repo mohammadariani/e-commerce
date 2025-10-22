@@ -141,8 +141,8 @@ const AdminSingleOrderPage = () => {
       <div className="w-1/3">
         <AdminCheckoutDetails
           OrderNumber={singleOrder._id}
-          name={singleOrder.user.username}
-          email={singleOrder.user.email}
+          name={singleOrder.user?.username || "کاربر ناشناس"}
+          email={singleOrder.user?.email || "- - - -"}
           address={`${singleOrder.shippingAddress.city}-${singleOrder.shippingAddress.address}`}
           howToPay={singleOrder.isPaid ? `پرداخت شده` : `در انتظار پرداخت`}
           price={singleOrder.itemsPrice.toLocaleString()}
