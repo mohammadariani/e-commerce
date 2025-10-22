@@ -1,9 +1,11 @@
 interface CartItemProps {
-  card: {
-    src: string;
-    title: string;
-    cost: number;
-    brand: string;
+  cards: {
+    _id: string;
+    name: string;
+    price: number;
+    image: string;
+    orderedQuantity: number;
+    category?: string;
   };
   count: number;
   onIncrement: () => void;
@@ -12,26 +14,26 @@ interface CartItemProps {
 }
 
 const CartItem = ({
-  card,
+  cards,
   count,
   onIncrement,
   onDecrement,
   onDelete,
 }: CartItemProps) => {
-  const { src, title, cost, brand } = card;
+  const { image, name, price, category } = cards;
 
   return (
-    <div className="flex items-center justify-between gap-[32px]">
+    <div className="flex items-center justify-between gap-[32px] text-black dark:text-white">
       <div className="flex items-center justify-center gap-2">
         <img
-          src={src}
-          alt={title}
+          src={image}
+          alt={name}
           className="w-full max-w-[88px] h-auto rounded"
         />
         <div>
-          <div className="text-[var(--color-pink-secondry)]">{title}</div>
-          <div>{brand}</div>
-          <div>{cost}</div>
+          <div className="text-[var(--color-pink-secondry)]">{name}</div>
+          <div>{category}</div>
+          <div>{price}</div>
         </div>
       </div>
       <div className="flex items-center gap-[16px]">
