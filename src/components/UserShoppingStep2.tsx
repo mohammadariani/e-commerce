@@ -3,7 +3,50 @@ import Button from "./UI/Button";
 import iphoneImage from "../assets/images/iphone.svg";
 import ipadImage from "../assets/images/ipad.svg";
 import imacImage from "../assets/images/imac.svg";
-const UserShoppingStep2 = () => {
+import { useNavigate } from "react-router-dom";
+import { useCartContext } from "../context/useCartContext";
+import toast from "react-hot-toast";
+import { makeOrder } from "../api/requests/orderUser";
+const UserShoppingStep2 = ({ address, city, postcode }) => {
+
+    const navigate = useNavigate();
+
+  const { cart, checkoutInfo , clearCart } = useCartContext();
+
+  const shippingCost: number = 10000;
+
+  const handleCompleteOrder = async () => {
+    const orderItems = cart.map((item) => ({
+      _id: item._id,
+      name: item.name,
+      qty: Number(item.quantity),
+    }));
+
+    const orderData = {
+      orderItems,
+      paymentMethod: "Cash",
+      shippingAddress: {
+        address,
+        city,
+        postalCode: postcode,
+      },
+    };
+
+
+    try {
+      const response = await makeOrder(orderData);
+      toast.success("سفارش با موفقیت ثبت شد!");
+      clearCart();
+      navigate("/user/my-orders")
+
+    } catch (error) {
+      console.error("❌ Error making order:", error);
+      toast.error("مشکلی در ثبت سفارش پیش آمد!");
+    }
+  };
+
+
+
   return (
     <div className="flex flex-col  items-center gap-3">
       <div className="flex justify-center items-center gap-4 mt-[60px]">
@@ -91,9 +134,9 @@ const UserShoppingStep2 = () => {
           </div>
         </div>
         <Button
-          className="rounded-2xl h-[48px] bg-[#DB2777] text-white"
+          className="rounded-2xl h-[48px] bg-pink-500 text-white cursor-pointer hover:bg-pink-600"
           type="button"
-          onClick={() => alert("Clicked!")}
+          onClick={() => handleCompleteOrder()}
         >
           ثبت سفارش
         </Button>
