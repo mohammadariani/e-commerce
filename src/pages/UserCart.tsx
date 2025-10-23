@@ -28,7 +28,7 @@ export const UserCard = () => {
   const handleShopProggress = () => {};
   return (
     <div className="mt-[120px] mx-[285px]">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-7">
         {cart.map((card) => (
           <CartItem
             key={card._id}
@@ -42,11 +42,11 @@ export const UserCard = () => {
       </div>
       <div className="flex flex-col mt-4 text-black dark:text-white">
         <div>تعداد : ({totalCount})</div>
-        <div>قیمت : {totalPrice} تومان</div>
+        <div>قیمت : {totalPrice.toLocaleString()} تومان</div>
         <Link
           to={`/user/shopping-progress`}
           onClick={handleShopProggress}
-          className=" text-[var(--color-white)] bg-[var(--color-pink-secondry)] py-[8px] px-[32px] cursor-pointer w-[608px] h-[48px] rounded-full mt-2"
+          className=" text-[var(--color-white)] text-center bg-[var(--color-pink-secondry)] py-[8px] px-[32px] cursor-pointer w-[608px] rounded-full mt-2"
         >
           تکمیل خرید
         </Link>
