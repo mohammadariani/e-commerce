@@ -7,7 +7,6 @@ import { uploadimage } from '../api/requests/AdminCreateProduct';
 import { deleteProduct, updateProduct } from '../api/requests/AdminProductAction';
 import { allCategories } from '../api/requests/getAllCategories';
 
-// تعریف Type برای Form Data
 interface ProductFormData {
   name: string;
   price: number;

@@ -20,6 +20,7 @@ import UserSingleOrder from "./pages/UserSingleOrder";
 import AdminSingleOrderPage from "./pages/AdminSingleOrderPage";
 import PrivateRoute from "./layout/PrivateRoute";
 import NotFound from "./pages/NotFound";
+import AdminEditProduct from "./pages/AdmineditProduct";
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
           <Route path="admin/orders" element={<PrivateRoute adminOnly><AdminAllOrders /></PrivateRoute>} />
           <Route path="admin/orders/:orderId" element={<PrivateRoute adminOnly><AdminSingleOrderPage /></PrivateRoute>} />
           <Route path="admin/allproduct" element={<PrivateRoute adminOnly><AdminAllProducts  /></PrivateRoute>} />
+          <Route path="admin/allproduct/edit/:productId" element={<PrivateRoute adminOnly><AdminEditProduct  /></PrivateRoute>} />
 
 
           <Route path="not_found" element={<NotFound/>}/>
