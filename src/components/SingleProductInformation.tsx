@@ -124,7 +124,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
             </p>
             <p className="flex items-center gap-2">
               <FaStar />
-              <span className="font-semibold">امتیاز :</span> {rating}
+              <span className="font-semibold">امتیاز :</span> {Number(rating).toFixed(2)}
             </p>
           </div>
 

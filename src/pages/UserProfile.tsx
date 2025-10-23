@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Input from "../components/UI/Input";
 import { getUserProfile, updateUserProfile } from "../api/requests/userProfile";
+import { Link } from "react-router-dom";
 
 export default function UserProfileUpdate() {
   const [formData, setFormData] = useState({
@@ -112,12 +113,13 @@ export default function UserProfileUpdate() {
         />
 
         <div className="flex justify-between items-center mt-6">
-          <button
+          <Link
+            to="/user/orders"
             type="button"
             className="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-md text-sm"
           >
             سفارشات من
-          </button>
+          </Link>
 
           <button
             type="submit"
