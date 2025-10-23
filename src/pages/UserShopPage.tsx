@@ -87,7 +87,7 @@ export default function UserShopPage() {
 
   return (
     <div className="h-screen flex justify-center gap-2">
-      <div className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] h-[850px] ml-15 mt-4 flex flex-col gap-3 items-center w-[15%] rounded-xl">
+      <div className="bg-[var(--color-gray)] dark:bg-[var(--color-bg-dark)] h-[850px] ml-15 mt-4 flex flex-col gap-3 items-center w-[15%] rounded-xl ">
         <div className="w-[90%] flex flex-col gap-2">
           <div className="mt-4 px-2 py-3 rounded-full bg-[var(--color-white)] dark:bg-[var(--color-black)]">
             <p className="text-center text-black dark:text-[var(--color-white)]">
@@ -143,7 +143,7 @@ export default function UserShopPage() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-30">
+      <div className="flex flex-col w-[60%] gap-30">
         <div className="max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 mt-5">
           {paginatedProducts.map((product) => (
             <ProductsPageProductCard
