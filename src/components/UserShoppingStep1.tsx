@@ -1,5 +1,6 @@
 import { type ChangeEvent } from "react";
 import Input from "./UI/Input";
+import { useCartContext } from "../context/useCartContext";
 
 interface UserShoppingStep1Props {
   handleAddressChange: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -26,7 +27,26 @@ const UserShoppingStep1 = ({
   country,
   postcode,
 }: UserShoppingStep1Props) => {
-  const handleStep = () => {
+  const { setCheckoutInfo } = useCartContext();
+
+  const handleStep = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // بررسی پر بودن فیلدها
+    if (!address || !city || !country || !postcode) {
+      alert("لطفاً تمام فیلدها را پر کنید");
+      return;
+    }
+
+    // ذخیره اطلاعات در context
+    setCheckoutInfo({
+      address,
+      city,
+      country,
+      postcode,
+      paymentMethod: "درگاه پرداخت پاسارگاد",
+    });
+
     setStep(2);
   };
   return (
@@ -49,7 +69,7 @@ const UserShoppingStep1 = ({
 
       <div className=" flex flex-col  ">
         <div className=""></div>
-        <form className="flex flex-col gap-4 w-[640px]">
+        <form className="flex flex-col gap-4 w-[640px]" onSubmit={handleStep}>
           <h2 className="font-semibold">خرید</h2>
           <Input
             label="آدرس"
@@ -60,6 +80,7 @@ const UserShoppingStep1 = ({
             required
           />
           <Input
+            className="dark:bg-[#141516] dark:text-white"
             label="شهر"
             name="city"
             value={city}
@@ -93,8 +114,8 @@ const UserShoppingStep1 = ({
             </div>
           </div>
           <button
-            onClick={handleStep}
-            className="bg-[#DB2777] rounded-4xl h-[48px] cursor-pointer"
+            type="submit"
+            className="bg-[#DB2777] rounded-4xl h-[48px] cursor-pointer text-white hover:bg-[#BE185D] transition-colors"
           >
             ادامه
           </button>
