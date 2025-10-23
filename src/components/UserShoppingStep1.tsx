@@ -32,13 +32,11 @@ const UserShoppingStep1 = ({
   const handleStep = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // بررسی پر بودن فیلدها
     if (!address || !city || !country || !postcode) {
       alert("لطفاً تمام فیلدها را پر کنید");
       return;
     }
 
-    // ذخیره اطلاعات در context
     setCheckoutInfo({
       address,
       city,
@@ -110,7 +108,7 @@ const UserShoppingStep1 = ({
             </div>
             <div className="flex gap-2">
               <input type="radio" className="accent-pink-600" />
-              <p>درگاه پرداخت پاسارگاد</p>
+              <p className="text-black dark:text-white">درگاه پرداخت پاسارگاد</p>
             </div>
           </div>
           <button
