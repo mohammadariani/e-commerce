@@ -17,6 +17,7 @@
     --color-darkGray-bgCard: #303233;
     --color-sending-button: #00b8d9;
     --color-success-button: #22c55e;
+    --color-success-button-hover: #28e46d;
     --color-notSent-button: #ffc400e1;
     --color-isDelivered-status: #b71d18;
     --color-bg-dark-status-tape: #1f2937;
@@ -120,7 +121,6 @@ body {
   margin-right: auto;
 }
 
-
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -136,5 +136,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ec4899; 
+  background: #ec4899;
 }

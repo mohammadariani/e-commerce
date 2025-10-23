@@ -38,7 +38,7 @@ const ShoppingProgress = () => {
           postcode={postcode}
         />
       )}
-      {step === 2 && <UserShoppingStep2 />}
+      {step === 2 && <UserShoppingStep2 address={address} city={city} postcode={postcode} />}
     </>
   );
 };
