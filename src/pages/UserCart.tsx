@@ -1,78 +1,55 @@
 import { useState } from "react";
 import CartItem from "../components/CartItem";
-import Button from '../components/UI/Button';
-
-
-
+import Button from "../components/UI/Button";
+import { useCartContext } from "../context/useCartContext";
+import { Link } from "react-router-dom";
 export const UserCard = () => {
-const [cards, setCards] = useState([
-  {
-    src: "/public/refurb-iphone-14-pro-spaceblack-202404.png",
-    title: "Apple iPhone 14 Pro",
-    brand: "Apple",
-    cost: 10000,
-  },
-  {
-    src: "/public/refurb-iphone-14-pro-spaceblack-202404.png",
-    title: "Apple iPhone 14 Pro Gold",
-    brand: "Apple",
-    cost: 12000,
-  },
-  {
-    src: "/public/refurb-iphone-14-pro-spaceblack-202404.png",
-    title: "Apple iPhone 14 Pro Silver",
-    brand: "Apple",
-    cost: 11000,
-  },
-]);
+  const { removeFromCart, cart, increaseQuantity, decreaseQuantity } =
+    useCartContext();
 
-
-  const [counts, setCounts] = useState(cards.map(() => 0));
-
-  const handleIncrement = (index: number) => {
-    const newCounts = [...counts];
-    newCounts[index]++;
-    setCounts(newCounts);
+  const handleIncrement = (id: string) => {
+    increaseQuantity(id);
   };
 
-  const handleDecrement = (index: number) => {
-    const newCounts = [...counts];
-    if (newCounts[index] > 0) newCounts[index]--;
-    setCounts(newCounts);
+  const handleDecrement = (id: string) => {
+    decreaseQuantity(id);
   };
 
-  const handleDelete = (index: number) => {
-    const newCards = cards.filter((_, i) => i !== index);
-    const newCounts = counts.filter((_, i) => i !== index);
-    setCards(newCards);
-    setCounts(newCounts);
+  const handleDelete = (id: string) => {
+    removeFromCart(id);
   };
 
+  const totalPrice = cart.reduce((accumulator, currentValue) => {
+    return accumulator + currentValue.price * currentValue.orderedQuantity;
+  }, 0);
 
-  const totalPrice = counts.reduce((sum, c, i) => sum + c * cards[i].cost, 0);
+  const totalCount = cart.reduce((acc, item) => acc + item.orderedQuantity, 0);
 
-  const totalCount = counts.reduce((sum, c) => sum + c, 0);
-
+  const handleShopProggress = () => {};
   return (
     <div className="mt-[120px] mx-[285px]">
-      <div className="flex flex-col gap-4">
-        {cards.map((card, index) => (
+      <div className="flex flex-col gap-7">
+        {cart.map((card) => (
           <CartItem
-            key={index}
-            card={card}
-            count={counts[index]}
-            onIncrement={() => handleIncrement(index)}
-            onDecrement={() => handleDecrement(index)}
-            onDelete={() => handleDelete(index)}
+            key={card._id}
+            cards={card}
+            count={card.orderedQuantity}
+            onIncrement={() => handleIncrement(card._id)}
+            onDecrement={() => handleDecrement(card._id)}
+            onDelete={() => handleDelete(card._id)}
           />
         ))}
       </div>
-      <div className="flex flex-col mt-4">
+      <div className="flex flex-col mt-4 text-black dark:text-white">
         <div>تعداد : ({totalCount})</div>
-        <div>قیمت : {totalPrice} تومان</div>
-        <Button className=" text-[var(--color-white)] bg-[var(--color-pink-secondry)] py-[8px] px-[32px] cursor-pointer w-[608px] h-[48px] rounded-full mt-2">
+        <div>قیمت : {totalPrice.toLocaleString()} تومان</div>
+        <Link
+          to={`/user/shopping-progress`}
+          onClick={handleShopProggress}
+          className=" text-[var(--color-white)] text-center bg-[var(--color-pink-secondry)] py-[8px] px-[32px] cursor-pointer w-[608px] rounded-full mt-2"
+        >
           تکمیل خرید
-        </Button>
+        </Link>
       </div>
     </div>
   );

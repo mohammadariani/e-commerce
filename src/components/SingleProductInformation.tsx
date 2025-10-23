@@ -1,4 +1,4 @@
-import  { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaStar, FaRegHeart } from "react-icons/fa";
 import { BsInfoCircle, BsShopWindow } from "react-icons/bs";
 import { FiShoppingCart } from "react-icons/fi";
@@ -8,6 +8,8 @@ import { FaHeart } from "react-icons/fa";
 import getProductCategory from "../api/requests/productCategory";
 import StarRating from "./UI/StarRating";
 import { useFavContext } from "../context/useFavContext";
+import { useCartContext } from "../context/useCartContext";
+import { Link } from "react-router-dom";
 type SingleProductInformationProps = {
   id: string;
 };
@@ -24,7 +26,7 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
   const [numReviews, setnumReviews] = useState("");
   const [brand, setBrand] = useState("");
   const [product, setProduct] = useState(null);
-
+  const { addToCart, cart } = useCartContext();
   useEffect(() => {
     const fetchProduct = async (id: string) => {
       try {
@@ -52,6 +54,15 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
     };
     fetchProduct(id);
   }, [id]);
+
+  const currentCartItem = cart?.find((item) => item._id === product?._id);
+  const currentQuantityInCart = currentCartItem
+    ? currentCartItem.orderedQuantity
+    : 0;
+
+  const handleCartSubmit = () => {
+    addToCart(product);
+  };
 
   const { addToFav, fav } = useFavContext();
 
@@ -81,7 +92,15 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
             className="pl-5 text-gray-400 hover:text-pink-500 transition cursor-pointer"
             title="Add to favorites"
           >
-            {isInFav ? <FaHeart className="text-pink-500" size={22} onClick={() => handleFavorites()} /> : <FaRegHeart size={22} onClick={() => handleFavorites()} />}
+            {isInFav ? (
+              <FaHeart
+                className="text-pink-500"
+                size={22}
+                onClick={() => handleFavorites()}
+              />
+            ) : (
+              <FaRegHeart size={22} onClick={() => handleFavorites()} />
+            )}
           </button>
         </div>
 
@@ -130,14 +149,13 @@ const SingleProductInformation = ({ id }: SingleProductInformationProps) => {
         </div>
 
         <div className="flex items-center gap-4 mt-6">
-          <select className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none">
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-          </select>
-          <button className="bg-pink-600 hover:bg-pink-700 transition text-white px-6 py-2 rounded-xl font-medium">
+          <div className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none">
+            <span>{currentQuantityInCart}</span>
+          </div>
+          <button
+            onClick={handleCartSubmit}
+            className="bg-pink-600 hover:bg-pink-700 transition text-white px-6 py-2 rounded-xl font-medium"
+          >
             افزودن به سبد خرید
           </button>
         </div>
