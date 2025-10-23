@@ -5,6 +5,7 @@ import { getAllProductsPagination } from "../api/requests/products";
 import HandlePagePagination from "../components/handlePagePagination";
 import { getListCategory } from "../api/requests/filter";
 import Input from "../components/UI/Input";
+import { DiVim } from "react-icons/di";
 
 export default function UserShopPage() {
   const [products, setProducts] = useState([]);
@@ -157,14 +158,17 @@ export default function UserShopPage() {
               categoryId={product.category}
             />
           ))}
-
         </div>
-
-        <HandlePagePagination
-          page={page}
-          totalPages={totalPages}
-          handlePageChange={handlePageChange}
-        />
+        {paginatedProducts.length > 0 && (
+          <HandlePagePagination
+            page={page}
+            totalPages={totalPages}
+            handlePageChange={handlePageChange}
+          />
+        )}
+        {paginatedProducts.length === 0 && (
+          <div className="text-center text-pink-500 text-2xl">محصولی بر اساس فیلتر ها وجود ندارد</div>
+        )}
       </div>
     </div>
   );
