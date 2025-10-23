@@ -14,7 +14,9 @@ const SingleProductsshowComments = ({ currentProductId  }) => {
   }, [currentProductId]);
 
   if(comments.length === 0){
-    return <div className="text-center mt-5 text-xl text-pink-500">هنوز نظری برای این محصول ثبت نشده است !!</div>
+    return       <div className="text-center text-pink-600 bg-pink-100 dark:bg-pink-900/20 p-6 rounded-xl mt-4">
+           هنوز نظری برای این محصول ثبت نشده است
+      </div>
   }
 
 
